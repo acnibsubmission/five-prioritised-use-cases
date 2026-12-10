@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indian Bank · Enterprise AI · F1–F5 Solution Walkthrough</title>
+<title>Indian Bank · Enterprise AI · Solution Walkthrough · RFP ask and next five priorities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -41,6 +41,7 @@ button{font:inherit}
 .sh-main{flex:1;display:flex;min-height:0}
 .sh-nav{width:232px;flex:none;background:var(--s-panel);border-right:1px solid var(--s-line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
 .nav-h{font-size:12px;font-weight:600;color:var(--s-ink2);padding:0 10px 8px}
+.nav-g{padding-top:14px}.nav-g:first-child{padding-top:0}
 .uc-btn{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:0;background:none;color:var(--s-ink);text-align:left;cursor:pointer;width:100%}
 .uc-btn:hover:not([disabled]){background:var(--s-acc-bg)}
 .uc-btn.on{background:var(--s-acc-bg);box-shadow:inset 3px 0 0 var(--s-acc)}
@@ -319,10 +320,10 @@ body.shot .shot-tools{display:flex}
 .seg2 button.on{background:#0176D3;color:#fff}
 .tat{display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
 .tat div{display:grid;place-items:center}
-.heat{display:grid;gap:4px;font-size:12px}
-.heat div{padding:14px 6px;border-radius:5px;text-align:center;font-weight:600}
-.kpi{display:grid;gap:12px}
-.kpi .card .v{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.sf-t a,.sfa{color:#0176D3;font-weight:500}
+.tl .it{display:flex;gap:10px;padding:8px 0;position:relative}
+.tl .it:not(:last-child)::before{content:"";position:absolute;left:12px;top:32px;bottom:-8px;border-left:2px solid #DDDBDA}
+.tl .dot2{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:none;z-index:1}
 </style>
 </head>
 <body>
@@ -332,14 +333,14 @@ body.shot .shot-tools{display:flex}
   <div class="right">AI use case walkthrough for the RFP response · illustrative data only</div>
 </header>
 <div class="sh-main">
-  <nav class="sh-nav" id="nav" aria-label="Use cases"><div class="nav-h">Use cases</div></nav>
+  <nav class="sh-nav" id="nav" aria-label="Use cases"></nav>
   <main class="sh-stage">
     <div class="sh-steps">
       <div><div class="sh-uc" id="ucName"></div><div class="sh-sub" id="ucSub"></div></div>
       <div class="pills" id="pills" role="tablist" aria-label="Steps"></div>
     </div>
     <div class="wrap" id="wrap"><div class="scale" id="scale"><div class="cv" id="cv"></div></div></div>
-    <div class="sh-bar" style="display:none;">
+    <div class="sh-bar">
       <div class="cap">Caption <b id="capText"></b><button class="btn sm" id="copyCap">Copy</button></div>
       <button class="btn" id="prev">Previous</button>
       <button class="btn pri" id="next">Next</button>
@@ -373,6 +374,594 @@ const SEC=(t,b)=>`<div class="ai-sec"><b>${t}</b><div>${b}</div></div>`;
 const CONF=v=>`<div class="row" style="gap:6px"><div class="meter" style="width:60px;flex:none"><i style="width:${v}%"></i></div><span class="xs muted">${v}%</span></div>`;
 </script>
 <script>
+/* ================= U1 · Agentic Customer Onboarding =================
+   Sample case: Ananya Raghavan, sole proprietor of Raghavan Textiles, T. Nagar, Chennai
+   Application IB-CA-2026-0048213 · Current Account (Business Plus) */
+const U1={id:'U1',short:'Onboarding',name:'Agentic Customer Onboarding',sub:'Customer onboarding experience and Bank operations workbench',steps:[
+
+/* ---------- Step 1 ---------- */
+{t:'Account Selection and Application Initiation',cap:'AI-guided account selection and application initiation',file:'Account_Selection',
+ctl:{ai:'Detects intent, tailors the journey',bank:'Customer chooses the product',sys:'Mobile Banking, product catalogue',next:'Customer details and documents'},
+render:()=>`<div class="g" style="grid-template-columns:360px 1fr 410px">
+${PHONE(`
+  <div class="ph-title">Open an account</div>
+  <div class="ph-lbl">I am applying as</div>
+  <div class="opts"><div class="opt">Individual</div><div class="opt on">Sole proprietor</div><div class="opt">Partnership firm</div><div class="opt">Company or LLP</div></div>
+  <div class="ph-lbl">Choose an account</div>
+  <div class="acct"><div class="row sb"><b>Savings Account</b><span class="radio"></span></div><div class="xs muted">Personal savings, digital debit card, UPI</div></div>
+  <div class="acct on"><div class="row sb"><b>Current Account – Business Plus</b><span class="radio on"></span></div><div class="xs muted">Business collections, GST payments, cash deposits at any branch</div><span class="tag-ai">✦ Suggested for your business</span></div>
+  <div class="bub a"><span class="who">✦ IB Assistant</span>For your textile shop, a Current Account handles business collections and GST payments. Start with Business Plus?</div>
+  <div class="bub me">Yes, open the Current Account</div>
+  <div class="consent"><span class="cbx on">✓</span>I consent to Indian Bank processing my details.</div>
+  <div class="ph-btn" style="margin-top:auto">Start application</div>`,'Open an account · new customer')}
+<div class="col">
+  <div class="card">
+    <div class="row sb" style="margin-bottom:10px"><h3 class="h3" style="margin:0">Application initiated</h3>${OK('Draft created')}</div>
+    ${KV([['Application reference','<span class="mono">IB-CA-2026-0048213</span>'],['Applicant','Ananya Raghavan (new to bank)'],['Applicant category','Sole proprietorship – Raghavan Textiles'],['Product selected','Current Account – Business Plus'],['Channel','Indian Bank Mobile Banking'],['Home branch','T. Nagar, Chennai (suggested from PIN 600017)'],['Started','25 Nov 2026, 10:42']])}
+  </div>
+  <div class="card f1">
+    <h3>Journey configured for this applicant</h3>
+    <div class="stepper" style="margin-bottom:12px"><span class="on">Selection</span><span>Details and documents</span><span>Verification</span><span>KYC and risk</span><span>Decision</span><span>Activation</span></div>
+    <table class="tbl">
+      <tr><th>Requirement</th><th>Why it applies</th><th>Collected through</th></tr>
+      <tr><td class="b5">Proprietor PAN</td><td class="ink2">Mandatory for all current accounts</td><td>Upload or DigiLocker</td></tr>
+      <tr><td class="b5">Aadhaar (OVD)</td><td class="ink2">Identity and residential address</td><td>DigiLocker / eKYC with consent</td></tr>
+      <tr><td class="b5">GST registration (REG-06)</td><td class="ink2">Proof of business activity</td><td>Upload, verified with GSTN</td></tr>
+      <tr><td class="b5">Video KYC (V-CIP)</td><td class="ink2">Non-face-to-face onboarding</td><td>Scheduled with a Bank officer</td></tr>
+      <tr><td class="b5">Initial funding ₹10,000</td><td class="ink2">Product minimum balance</td><td>UPI after activation</td></tr>
+    </table>
+  </div>
+</div>
+${AI('What the AI is doing',`
+  ${SEC('Intent detected',`<div class="row sb"><span>Business current account</span>${CONF(93)}</div>`)}
+  ${SEC('Applicant type inferred','Sole proprietor, from “my textile shop” with no partners mentioned. Confirmed by the customer on screen.')}
+  ${SEC('Products ranked for fit',`<div class="li"><span class="b6">1</span><span>Current – Business Plus<br><span class="xs muted">collections, GST payments, cash deposits</span></span></div><div class="li"><span class="b6">2</span><span>Current – Standard<br><span class="xs muted">lower monthly balance requirement</span></span></div><div class="li"><span class="b6">3</span><span>Savings Account<br><span class="xs muted">for personal use only</span></span></div>`)}
+  ${SEC('Journey tailored','Asks for 2 business documents instead of 6 generic ones and hides 11 fields that do not apply to a sole proprietor.')}
+  <div class="ai-note">The customer makes the product choice. Suggestions are explained on screen and logged with the application.</div>`)}
+</div>`},
+
+/* ---------- Step 2 ---------- */
+{t:'Customer Details and Document Collection',cap:'Dynamic application form with AI extraction from uploaded documents',file:'Details_and_Documents',
+ctl:{ai:'Classifies documents, extracts fields',bank:'Customer confirms flagged fields',sys:'DigiLocker, DMS',next:'Identity and entity verification'},
+render:()=>`<div class="g" style="grid-template-columns:360px 1fr 390px">
+${PHONE(`
+  <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="ph-title">Your details</div>
+  <div class="fld ai-f"><label>Full name <span class="aim">✦ from PAN</span></label><div>Ananya Raghavan</div></div>
+  <div class="fld ai-f"><label>Date of birth <span class="aim">✦ from PAN</span></label><div>14 Aug 1989</div></div>
+  <div class="fld"><label>Mobile</label><div class="row sb">+91 98400 •••21 ${OK('OTP')}</div></div>
+  <div class="fld ai-f"><label>Business name <span class="aim">✦ from GST, you confirmed</span></label><div>Raghavan Textiles</div></div>
+  <div class="fld"><label>Business address (declared)</label><div>Shop No. 41, Ranganathan Street, T. Nagar, Chennai 600017</div></div>
+  <div class="ph-lbl">Documents</div>
+  <div class="li" style="padding:4px 0">${IC('ok')}<span>PAN card<br><span class="xs muted">Uploaded photo</span></span></div>
+  <div class="li" style="padding:4px 0">${IC('ok')}<span>Aadhaar<br><span class="xs muted">Fetched from DigiLocker</span></span></div>
+  <div class="li" style="padding:4px 0">${IC('ok')}<span>GST certificate (REG-06)<br><span class="xs muted">Uploaded PDF, 3 pages</span></span></div>
+  <div class="ph-btn" style="margin-top:auto">Continue</div>`,'Application IB-CA-2026-0048213','10:51')}
+<div class="col">
+  <div class="card">
+    <h3>Documents received and classified</h3>
+    <table class="tbl">
+      <tr><th>File</th><th>Classified as</th><th>Quality check</th><th>Status</th></tr>
+      <tr><td class="mono">IMG_2041.jpg</td><td>PAN card (individual)</td><td>Sharp, uncropped, no glare</td><td>${OK('Accepted')}</td></tr>
+      <tr><td class="mono">DigiLocker XML</td><td>Aadhaar eKYC (digitally signed)</td><td>Signature valid</td><td>${OK('Accepted')}</td></tr>
+      <tr><td class="mono">GST_REG06.pdf</td><td>GST registration certificate</td><td>Text layer present, 3 pages</td><td>${OK('Accepted')}</td></tr>
+    </table>
+  </div>
+  <div class="card f1">
+    <h3>Fields extracted <span class="sub">18 fields from 3 documents · 10 shown</span></h3>
+    <table class="tbl">
+      <tr><th>Field</th><th>Extracted value</th><th>Source</th><th>Confidence</th></tr>
+      <tr><td>Name</td><td class="b5">ANANYA RAGHAVAN</td><td>PAN</td><td>${CONF(99)}</td></tr>
+      <tr><td>Father’s name</td><td class="b5">K RAGHAVAN</td><td>PAN</td><td>${CONF(97)}</td></tr>
+      <tr><td>Date of birth</td><td class="b5">14/08/1989</td><td>PAN</td><td>${CONF(99)}</td></tr>
+      <tr><td>Aadhaar</td><td class="b5 mono">XXXX XXXX 7731</td><td>DigiLocker</td><td>${CONF(100)}</td></tr>
+      <tr><td>Residential address</td><td class="b5">12/4 Bazullah Road, T. Nagar, Chennai 600017</td><td>Aadhaar</td><td>${CONF(100)}</td></tr>
+      <tr><td>GSTIN</td><td class="b5 mono">33ABCPR1234K1Z5</td><td>GST certificate</td><td>${CONF(98)}</td></tr>
+      <tr class="hl-row"><td>Trade name</td><td class="b5">RAGHAVAN TEXTILE <span class="xs muted">(customer confirmed “Textiles”)</span></td><td>GST certificate</td><td>${CONF(81)}</td></tr>
+      <tr><td>Constitution</td><td class="b5">Proprietorship</td><td>GST certificate</td><td>${CONF(99)}</td></tr>
+      <tr class="hl-row"><td>Place of business</td><td class="b5">Shop No. 14, Ranganathan Street, T. Nagar</td><td>GST certificate</td><td>${CONF(96)}</td></tr>
+      <tr><td>Registration date</td><td class="b5">01/07/2019</td><td>GST certificate</td><td>${CONF(98)}</td></tr>
+    </table>
+  </div>
+</div>
+${AI('Document intelligence',`
+  ${SEC('Classification','3 of 3 files identified and matched to the checklist. No missing mandatory documents.')}
+  ${SEC('Auto-fill',`<div class="row sb"><span>14 of 18 fields pre-filled</span><span class="b6">78%</span></div><div class="meter" style="flex:none;margin-top:4px"><i style="width:78%"></i></div>`)}
+  <div class="flag"><b>Low-confidence field</b>Trade name read as “Raghavan Textile”. Customer was asked to confirm and chose “Raghavan Textiles”.</div>
+  <div class="flag err"><b>Cross-document difference</b>GST place of business shows door no. 14. The customer declared no. 41. Sent to source verification in the next step.</div>
+  ${SEC('No re-typing','Aadhaar data came signed from DigiLocker, so it was used as-is and not read by OCR.')}
+  <div class="ai-note">The customer reviews every pre-filled field before continuing. Edits are recorded against the extracted value.</div>`)}
+</div>`},
+
+/* ---------- Step 3 ---------- */
+{t:'Identity and Entity Verification',cap:'Cross-source identity and entity verification with discrepancy detection',file:'Identity_Verification',
+ctl:{ai:'Validates against authoritative sources',bank:'Officer requests clarification',sys:'PAN, UIDAI, CKYCR, GSTN, MCA',next:'KYC and risk assessment'},
+render:()=>WIN('Onboarding Operations Workbench','Applications › IB-CA-2026-0048213 › Verification',`
+<div class="col" style="min-height:0">
+  <div><div class="doc-bar"><b class="b5" style="color:var(--ink)">GST_REG06.pdf</b><span>Page 1 of 3</span><span style="margin-left:auto">${B('ai','✦ 9 fields linked')}</span></div>
+  <div class="doc" style="border-radius:0 0 8px 8px;height:590px">
+    <span class="wm">SAMPLE</span>
+    <h4>Government of India</h4>
+    <div class="dsub">Form GST REG-06 · Registration Certificate</div>
+    <table>
+      <tr><td>Registration Number</td><td><span class="hl-t">33ABCPR1234K1Z5</span></td></tr>
+      <tr><td>1. Legal Name</td><td><span class="hl-t">ANANYA RAGHAVAN</span></td></tr>
+      <tr><td>2. Trade Name, if any</td><td><span class="hl-t">RAGHAVAN TEXTILE</span></td></tr>
+      <tr><td>3. Constitution of Business</td><td><span class="hl-t">Proprietorship</span></td></tr>
+      <tr><td>4. Address of Principal Place of Business</td><td><span class="hl-e">Shop No. 14</span>, Ranganathan Street, T. Nagar, Chennai, Tamil Nadu, 600017</td></tr>
+      <tr><td>5. Date of Liability</td><td><span class="hl-t">01/07/2019</span></td></tr>
+      <tr><td>6. Period of Validity</td><td>From 01/07/2019 to Not Applicable</td></tr>
+      <tr><td>7. Type of Registration</td><td><span class="hl-t">Regular</span></td></tr>
+      <tr><td>8. Particulars of Approving Authority</td><td>Signature: digitally signed<br>Name: Assistant Commissioner, Chennai</td></tr>
+    </table>
+    <div style="margin-top:14px;font-size:12px;color:#555">Date of issue of certificate: 03/07/2019</div>
+  </div></div>
+</div>
+<div class="col">
+  <div class="row" style="gap:12px">
+    <div><div class="b6 lg">Ananya Raghavan · Raghavan Textiles</div><div class="sm muted">Sole proprietorship · Current Account – Business Plus · received 10:53</div></div>
+    <div class="row" style="margin-left:auto">${OK('4 verified')}${ERR('1 mismatch')}${NA('1 not applicable')}</div>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="tbl">
+      <tr><th>Check</th><th>Source</th><th>Result</th><th>Status</th></tr>
+      <tr><td class="b5">PAN</td><td>Income Tax PAN verification</td><td>Name matches (100%), PAN active, linked to Aadhaar</td><td>${OK()}</td></tr>
+      <tr><td class="b5">Aadhaar</td><td>UIDAI eKYC (OTP, with consent)</td><td>Name and date of birth match</td><td>${OK()}</td></tr>
+      <tr><td class="b5">CKYC</td><td>CKYC Registry search</td><td>Record found, KYC ID ••••3381, updated 2023</td><td>${OK()}</td></tr>
+      <tr class="hl-row"><td class="b5">GSTIN</td><td>GSTN taxpayer search</td><td>Active, regular taxpayer. Place of business: <b>Shop No. 14</b></td><td>${ERR('Mismatch')}</td></tr>
+      <tr><td class="b5">MCA</td><td>MCA company master data</td><td>Not required for a sole proprietorship</td><td>${NA()}</td></tr>
+    </table>
+  </div>
+  <div class="card f1" style="border-left:3px solid var(--err);display:flex;flex-direction:column;gap:12px">
+    <div class="row sb"><h3 class="h3" style="margin:0">Discrepancy: business address door number</h3>${B('ai','✦ Found by cross-source check')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="card" style="padding:10px 12px"><div class="xs muted">Declared by customer</div><div class="b6">Shop No. <span style="color:var(--err)">41</span>, Ranganathan Street</div></div>
+      <div class="card" style="padding:10px 12px"><div class="xs muted">GST certificate (page 1)</div><div class="b6">Shop No. <span style="color:var(--err)">14</span>, Ranganathan Street</div></div>
+      <div class="card" style="padding:10px 12px"><div class="xs muted">GSTN live record</div><div class="b6">Shop No. <span style="color:var(--err)">14</span>, Ranganathan Street</div></div>
+    </div>
+    <div class="ai" style="flex:none"><div class="ai-b" style="gap:6px"><div><b style="color:var(--teal)">✦ AI assessment:</b> street, locality and PIN match in all three sources. Only the door number differs, and the digits are reversed. This pattern usually indicates a data-entry error, but it cannot be resolved without evidence.</div>
+    <div><b style="color:var(--teal)">✦ Suggested action:</b> ask the customer to confirm the correct address and upload a utility bill or rent agreement for the shop.</div></div></div>
+    <div class="row" style="margin-top:auto"><span class="cb pri">Request clarification from customer</span><span class="cb">View all evidence</span><span class="sm muted" style="margin-left:auto">Status cannot be cleared without supporting proof</span></div>
+  </div>
+</div>`,'grid-template-columns:540px 1fr','SP')},
+
+/* ---------- Step 4 ---------- */
+{t:'KYC and Risk Assessment',cap:'KYC/AML screening, video KYC status and AI-assisted customer risk assessment',file:'KYC_and_Risk',
+ctl:{ai:'Screens, scores risk, summarises',bank:'V-CIP officer; maker validates proof',sys:'AML screening, V-CIP, DMS',next:'Route decision: STP or review'},
+render:()=>WIN('Onboarding Operations Workbench','Applications › IB-CA-2026-0048213 › KYC and risk',`
+<div class="card">
+  <div class="row sb"><h3 class="h3" style="margin:0">Name screening</h3>${WARN('1 to confirm')}</div>
+  <div class="li">${IC('ok')}<span>UN Security Council sanctions list</span><span class="r sm muted">No match</span></div>
+  <div class="li">${IC('ok')}<span>MHA designated individuals (UAPA)</span><span class="r sm muted">No match</span></div>
+  <div class="li">${IC('ok')}<span>Politically exposed persons</span><span class="r sm muted">Not a PEP</span></div>
+  <div class="li">${IC('ok')}<span>Adverse media</span><span class="r sm muted">Nothing relevant</span></div>
+  <div class="li">${IC('warn')}<span>Bank internal negative list: potential match “Ananya R.”<br><span class="xs" style="color:var(--teal)">✦ Likely non-match: listed DOB 1974 and PAN differ. Needs checker confirmation.</span></span></div>
+</div>
+<div class="card">
+  <div class="row sb"><h3 class="h3" style="margin:0">Video KYC (V-CIP)</h3>${OK('Completed')}</div>
+  ${KV([['Session','25 Nov 2026, 11:20–11:31'],['Bank officer','V. Karthik, V-CIP desk (ID IB-VC-0221)'],['Liveness','Passed'],['Face match with Aadhaar photo','96.4%'],['Original PAN shown live','Yes, captured'],['Location','Chennai, India (geo-tagged)'],['Recording','Stored in DMS, ref V-0048213']])}
+</div>
+<div class="ai" style="grid-row:1/3;grid-column:3"><div class="ai-h"><span class="sp">✦</span><span>AI assessment summary</span><em>AI output · advisory</em></div><div class="ai-b">
+  <div>The applicant’s identity is confirmed by PAN, Aadhaar eKYC, CKYC and video KYC. The business is an active GST-registered proprietorship trading since 2019.</div>
+  <div>The door-number mismatch is explained by the customer and supported by an electricity bill for Shop No. 41. A GST amendment has been filed but is not yet reflected on GSTN.</div>
+  <div>One screening hit is a probable false positive and needs human confirmation.</div>
+  ${SEC('Remaining before decision',`<div class="li">${IC('warn')}<span>Maker to validate the electricity bill</span></div><div class="li">${IC('warn')}<span>Checker to confirm the screening non-match</span></div>`)}
+  ${SEC('Recommended route','<span class="b b-ai">✦ Human review (maker–checker)</span>')}
+  <div class="ai-note">Risk category follows the Bank’s KYC policy. The model explains its factors and never assigns the final category itself.</div>
+</div></div>
+<div class="card">
+  <h3>Open requirements</h3>
+  <div class="flag ok" style="margin-bottom:8px"><b>Address discrepancy: proof received 11:40</b>Customer reply: “The GST certificate has the wrong door number. Amendment filed.” Uploaded electricity bill (Oct 2026) for Shop No. 41.<div style="margin-top:5px">${AIB('Name and address match the declaration')} ${PEND('Maker validation')}</div></div>
+  <div class="flag ok"><b>Business premises verification</b>Completed 26 Nov, 10:15 by branch staff. Geo-tagged photos show “Raghavan Textiles” signage at Shop No. 41. ${OK('Done')}</div>
+  <div class="flag info" style="margin-top:8px"><b>Initial funding ₹10,000</b>Collected by UPI once the account is active. Does not block the decision.</div>
+</div>
+<div class="card">
+  <div class="row sb"><h3 class="h3" style="margin:0">Customer risk assessment</h3>${B('warn','Medium · 52 / 100')}</div>
+  <div style="position:relative;height:26px;margin:10px 0 4px">
+    <div style="display:flex;height:10px;border-radius:5px;overflow:hidden"><i style="flex:40;background:#CFE8DA"></i><i style="flex:30;background:#F6DFB4"></i><i style="flex:30;background:#F3C3BE"></i></div>
+    <div style="position:absolute;left:52%;top:-3px;width:3px;height:16px;background:var(--ink);border-radius:2px"></div>
+    <div class="row sb xs muted" style="margin-top:4px"><span>Low</span><span>Medium</span><span>High</span></div>
+  </div>
+  <table class="tbl" style="font-size:12.5px">
+    <tr><td>Cash-intensive retail trade</td><td style="color:var(--err)" class="b6">+14</td><td>Existing CKYC record</td><td style="color:var(--ok)" class="b6">−5</td></tr>
+    <tr><td>New to bank</td><td style="color:var(--err)" class="b6">+8</td><td>GST active, 11 of 12 returns filed</td><td style="color:var(--ok)" class="b6">−7</td></tr>
+    <tr><td>Address discrepancy (proof received)</td><td style="color:var(--err)" class="b6">+6</td><td>Video KYC fully verified</td><td style="color:var(--ok)" class="b6">−6</td></tr>
+    <tr><td>Turnover ₹18–22 lakh a month</td><td style="color:var(--err)" class="b6">+4</td><td class="b6">Base score 38, final score</td><td class="b6">52</td></tr>
+  </table>
+</div>`,'grid-template-columns:1fr 1fr 400px;grid-template-rows:auto minmax(0,1fr)','SP')},
+
+/* ---------- Step 5 ---------- */
+{t:'STP and Maker-Checker Decision',cap:'Straight-through processing check and authorised maker-checker decision',file:'STP_and_Maker_Checker',
+ctl:{ai:'Checks STP rules, recommends',bank:'Maker reviews; checker authorises',sys:'Onboarding workbench, audit log',next:'Account creation and activation'},
+init:root=>{
+  const st=root.querySelector('#u1stamp'),btns=root.querySelectorAll('[data-dec]');
+  const map={ap:['Approved','Authorised by checker · 26 Nov 2026, 12:22',''],rt:['Returned to maker','Checker comment required · audit logged','ret'],rj:['Rejected','Reason code required · audit logged','rej']};
+  btns.forEach(b=>b.addEventListener('click',()=>{const m=map[b.dataset.dec];btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');st.className='stamp '+m[2];st.innerHTML=`${m[0]}<small>${m[1]}</small>`;}));
+},
+render:()=>WIN('Onboarding Operations Workbench','Applications › IB-CA-2026-0048213 › Decision',`
+<div class="card" style="opacity:.92">
+  <div class="row sb"><h3 class="h3" style="margin:0">Route A · Straight-through processing</h3>${B('neu','Not eligible')}</div>
+  <div class="li">${IC('ok')}<span>Documents complete and readable</span></div>
+  <div class="li">${IC('ok')}<span>Video KYC completed</span></div>
+  <div class="li">${IC('err')}<span>All source checks clean <span class="xs muted">· 1 address mismatch, cleared on alternate proof</span></span></div>
+  <div class="li">${IC('err')}<span>No screening matches <span class="xs muted">· 1 potential match open</span></span></div>
+  <div class="li">${IC('err')}<span>Customer risk Low <span class="xs muted">· assessed Medium (52)</span></span></div>
+</div>
+<div class="card" style="border:2px solid var(--navy)">
+  <div class="row sb"><h3 class="h3" style="margin:0">Route B · Maker–checker review</h3>${B('navy','Route selected')}</div>
+  <div class="sm ink2" style="margin-bottom:8px">Triggered by 3 exceptions under the Bank’s STP policy. Review SLA: 4 business hours.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">  ${KV([['Maker','S. Priya, Officer, T. Nagar branch'],['Checker','M. Rajesh, Branch Manager'],['Evidence pack','11 items, assembled by AI'],['Queue time','1 h 12 min (within SLA)']])}<div class="col" style="gap:6px"><div class="b6 sm">Exceptions to review</div><div class="flag" style="padding:6px 10px">Address taken from alternate proof</div><div class="flag" style="padding:6px 10px">Screening potential match</div><div class="flag" style="padding:6px 10px">Medium customer risk</div></div></div>
+</div>
+<div class="ai" style="grid-column:1/2">
+  <div class="ai-h"><span class="sp">✦</span><span>AI recommendation</span><em>Advisory · not a decision</em></div>
+  <div class="ai-b">
+    <div class="row sb"><span class="b6 lg" style="color:var(--teal)">Approve with conditions</span>${CONF(88)}</div>
+    <div class="li">${IC('info','1')}<span>Accept Shop No. 41 as business address on the electricity bill and the GST amendment application</span></div>
+    <div class="li">${IC('info','2')}<span>Treat “Ananya R.” as a non-match: different DOB and PAN</span></div>
+    <div class="li">${IC('info','3')}<span>Follow up: confirm GST amendment on GSTN by 26 Dec 2026</span></div>
+    <div class="li">${IC('info','4')}<span>Apply standard Medium-risk monitoring profile</span></div>
+    <div class="ai-note">This recommendation cannot open an account. Only an authorised Bank user can approve.</div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0">
+  ${BANK('Maker review · S. Priya',`
+    <div class="li">${IC('ok')}<span>Electricity bill validated against declared address</span></div>
+    <div class="li">${IC('ok')}<span>Screening hit reviewed: non-match</span></div>
+    <div class="li">${IC('ok')}<span>Risk category accepted: Medium</span></div>
+    <div class="card" style="padding:8px 10px;font-size:12.5px">“Bill and premises photos confirm Shop No. 41. GST amendment ARN noted. Recommend approval.”</div>
+    <div class="row sb sm"><span class="muted">Submitted 26 Nov, 12:05</span>${OK('Submitted')}</div>`,'Maker')}
+  ${BANK('Checker decision · M. Rajesh',`
+    <div class="sm ink2">Reviewed the AI recommendation, the maker’s findings and all 11 evidence items.</div>
+    <div class="row wrapx"><button class="cb okb on" data-dec="ap">Approve</button><button class="cb" data-dec="rt">Return to maker</button><button class="cb" data-dec="rj">Reject</button></div>
+    <div id="u1stamp" class="stamp">Approved<small>Authorised by checker · 26 Nov 2026, 12:22</small></div>
+    <div class="xs muted" style="margin-top:auto">User ID, timestamp and an evidence snapshot are written to the audit trail.</div>`,'Authorised decision')}
+</div>`,'grid-template-columns:560px 1fr;grid-template-rows:auto minmax(0,1fr)','MR')},
+
+/* ---------- Step 6 ---------- */
+{t:'Account Creation and Activation',cap:'Orchestrated CIF and account creation, service activation and customer notification',file:'Account_Activation',
+ctl:{ai:'Orchestrates hand-offs, monitors',bank:'CBS creates CIF and account',sys:'CBS, card, IB/MB, UPI, notifications',next:'Account active, customer notified'},
+render:()=>`<div class="g" style="grid-template-columns:1fr 360px">
+${WIN('Account Services Orchestration','Applications › IB-CA-2026-0048213 › Activation',`
+<div class="card" style="padding:0">
+  <table class="tbl">
+    <tr><th style="width:34px"></th><th>Hand-off</th><th>System</th><th>Response</th><th>Time</th><th>Status</th></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Approved application received</td><td>Onboarding workbench</td><td>Checker approval, evidence pack sealed</td><td class="mono">12:22:04</td><td>${OK('Done')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Customer ID (CIF) created</td><td>CBS</td><td class="mono">CIF 7012445891</td><td class="mono">12:22:09</td><td>${OK('Done')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Current account opened</td><td>CBS</td><td><span class="mono">XXXX XXXX 8842</span> · Business Plus</td><td class="mono">12:22:12</td><td>${OK('Done')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Debit card requested</td><td>Card management</td><td>RuPay Business · 1 retry after timeout</td><td class="mono">12:22:41</td><td>${OK('Done')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Internet and mobile banking</td><td>IB / MB platform</td><td>User created, first login completed</td><td class="mono">12:24:30</td><td>${OK('Done')}</td></tr>
+    <tr><td>${IC('info')}</td><td class="b5">Cheque book (25 leaves)</td><td>Cheque book vendor</td><td>Print request queued, dispatch in 3 days</td><td class="mono">12:22:50</td><td>${PEND('Queued')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Initial funding ₹10,000</td><td>UPI / CBS</td><td>Credit received, account status Active</td><td class="mono">12:31:02</td><td>${OK('Active')}</td></tr>
+    <tr><td>${IC('ok')}</td><td class="b5">Customer notified</td><td>SMS, email, app</td><td>Welcome kit and account details sent</td><td class="mono">12:31:05</td><td>${OK('Sent')}</td></tr>
+  </table>
+</div>
+<div style="display:grid;grid-template-columns:1fr 380px;gap:14px;min-height:0">
+  <div class="col">
+    <div class="row sb"><span class="b6">CBS account opening response</span>${PLAN('Simulated · planned integration')}</div>
+<div class="code f1"><span class="c">// POST /cbs/v1/accounts  (illustrative)</span>
+{
+  <span class="k">"requestRef"</span>: <span class="s">"IB-CA-2026-0048213"</span>,
+  <span class="k">"cifId"</span>: <span class="s">"7012445891"</span>,
+  <span class="k">"accountNo"</span>: <span class="s">"XXXXXXXX8842"</span>,
+  <span class="k">"product"</span>: <span class="s">"CA-BUSINESS-PLUS"</span>,
+  <span class="k">"homeBranch"</span>: <span class="s">"T NAGAR CHENNAI"</span>,
+  <span class="k">"riskCategory"</span>: <span class="s">"MEDIUM"</span>,
+  <span class="k">"status"</span>: <span class="s">"SUCCESS"</span>
+}</div>
+  </div>
+  ${AI('Orchestration agent',`
+    <div>Sequenced 8 hand-offs after the checker’s approval. Nothing ran before it.</div>
+    <div>Retried the card request once after a timeout. No manual step was needed.</div>
+    <div>Wrote a personalised welcome message for the customer.</div>
+    ${SEC('Follow-up task created','Confirm the GST address amendment on GSTN by <b>26 Dec 2026</b>. Assigned to S. Priya.')}`,'AI orchestration')}
+</div>`,'grid-template-rows:auto minmax(0,1fr)','SP')}
+${PHONE(`
+  <div class="card" style="padding:10px 12px;border-radius:14px;box-shadow:0 6px 16px -8px rgba(16,24,40,.3)"><div class="row sb xs muted"><span class="b6" style="color:var(--ink)">Indian Bank</span><span>now</span></div><div class="sm">Your Current Account XXXX8842 is active. Welcome to Indian Bank, Ananya.</div></div>
+  <div style="background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;margin-top:4px">
+    <div class="xs" style="opacity:.8">Raghavan Textiles · Current – Business Plus</div>
+    <div class="mono" style="color:#fff;margin:4px 0 10px;font-size:13px">XXXX XXXX 8842</div>
+    <div class="xs" style="opacity:.8">Available balance</div><div style="font-size:24px;font-weight:600">₹10,000.00</div>
+    <div style="margin-top:8px"><span class="b" style="background:rgba(255,255,255,.18);color:#fff">● Active</span></div>
+  </div>
+  <div class="opts" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="opt" style="text-align:center">Business UPI QR</div><div class="opt" style="text-align:center">Pay GST</div><div class="opt" style="text-align:center">Statements</div>
+  </div>
+  <div class="ph-lbl">Getting started</div>
+  <div class="li" style="padding:4px 0">${IC('ok')}<span class="sm">Debit card on its way, 5–7 days</span></div>
+  <div class="li" style="padding:4px 0">${IC('info')}<span class="sm">Cheque book dispatch in 3 days</span></div>
+  <div class="bub a"><span class="who">✦ IB Assistant</span>Once your GST address update is approved, upload the new certificate here. I’ll remind you on 20 Dec.</div>
+  <div class="ph-btn" style="margin-top:auto">Go to my account</div>`,'Welcome, Ananya','12:31')}
+</div>`}
+]};
+/* ================= U2 · Property Due Diligence and Lending Risk =================
+   Sample case: Home loan HL/CHN/2026/11842 · Borrowers Suresh Kumar Iyer and Lakshmi S. Iyer
+   Property: Plot 27, S.No. 142/3B, Sholinganallur Village, Chengalpattu District · Seller R. Venkatesan */
+const U2CASE='LOS › Home Loans › HL/CHN/2026/11842';
+const U2T=[
+ {id:'t1',docs:[['ok','Settlement deed 1124/1991 (Tamil original)'],['info','Machine translation, pending advocate check'],['ok','Patta history extract, 1991']],from:'Muniappa Gounder',to:'Kannan Pillai',type:'Settlement deed',no:'1124/1991',date:'12 Mar 1991',cls:'',
+  facts:[['Document','Settlement deed 1124/1991, SRO Sholinganallur'],['Executant','Muniappa Gounder (father)'],['Beneficiary','Kannan Pillai (son)'],['Extent','2,400 sq ft, part of S.No. 142/3B'],['Language','Tamil · machine-translated for review']],
+  checks:[['ok','Root of title (mother deed) on file'],['ok','Before 30-year search period, EC not required'],['warn','Translation to be confirmed by panel advocate']],
+  ex:'…the said Muniappa Gounder, out of love and affection, settles the property described in the schedule below upon his son <span class="hl-t">Kannan Pillai</span>, who shall enjoy the same absolutely…'},
+ {id:'t2',docs:[['ok','Sale deed 2210/1998, 9 pages'],['ok','EC entry, 04 Jun 1998']],from:'Kannan Pillai',to:'S. Rajalakshmi',type:'Sale deed',no:'2210/1998',date:'04 Jun 1998',cls:'',
+  facts:[['Document','Sale deed 2210/1998, SRO Sholinganallur'],['Vendor','Kannan Pillai'],['Purchaser','S. Rajalakshmi'],['Consideration','₹2,10,000'],['Extent','2,400 sq ft']],
+  checks:[['ok','Recital traces title to settlement deed 1124/1991'],['ok','Entry found in EC 1996–2026'],['ok','Vendor name matches previous owner']],
+  ex:'…the vendor, having acquired the property under settlement deed No. <span class="hl-t">1124/1991</span>, hereby conveys the same unto <span class="hl-t">S. Rajalakshmi</span> for a consideration of ₹2,10,000…'},
+ {id:'t3',docs:[['ok','Death certificate, S. Rajalakshmi'],['err','Legal heir certificate (Tahsildar)'],['err','Death certificate, M. Murugesan (husband)']],from:'S. Rajalakshmi',to:'M. Prakash & M. Deepa',type:'Succession',no:'No deed',date:'17 Jan 2006',cls:'gap',
+  facts:[['Event','Death of S. Rajalakshmi, 17 Jan 2006'],['Devolved to','M. Prakash (son), M. Deepa (daughter)'],['Death certificate','On file, issued by Greater Chennai Corp.'],['Legal heir certificate','<span style="color:var(--err)" class="b6">Not provided</span>'],['Source of heirship','Recital in sale deed 4471/2009 only']],
+  checks:[['ok','Death certificate verified'],['err','No legal heir or succession certificate on file'],['err','Cannot confirm there are no other legal heirs (e.g. spouse)']],
+  ex:'…the property <span class="hl-e">devolved upon the vendors as the only legal heirs</span> of the late S. Rajalakshmi, who died intestate on 17-01-2006…<br><span class="xs muted" style="font-family:var(--sans)">Excerpt from sale deed 4471/2009, page 2</span>'},
+ {id:'t4',docs:[['ok','Sale deed 4471/2009, 14 pages'],['ok','EC entry, 22 Sep 2009'],['ok','Patta transfer to R. Venkatesan, 2010']],from:'M. Prakash & M. Deepa',to:'R. Venkatesan',type:'Sale deed',no:'4471/2009',date:'22 Sep 2009',cls:'',
+  facts:[['Document','Sale deed 4471/2009, SRO Sholinganallur'],['Vendors','M. Prakash, M. Deepa (both signed)'],['Purchaser','R. Venkatesan'],['Consideration','₹18,50,000'],['Extent','2,400 sq ft · Patta shows 2,360 sq ft']],
+  checks:[['ok','Entry found in EC 1996–2026'],['ok','Both co-owners executed the deed'],['warn','Extent differs from patta by 40 sq ft']],
+  ex:'…the vendors do hereby convey Plot No. 27 in S.No. 142/3B, measuring <span class="hl">2,400 sq ft</span>, unto <span class="hl-t">R. Venkatesan</span>, free from all encumbrances…'},
+ {id:'t5',docs:[['ok','Draft sale agreement, 10 Nov 2026'],['ok','EC entries: mortgage 2012, release 2017'],['ok','Release deed 3390/2017']],from:'R. Venkatesan',to:'Suresh & Lakshmi Iyer',type:'Proposed sale',no:'Agreement 2026',date:'10 Nov 2026',cls:'pr',
+  facts:[['Document','Sale agreement dated 10 Nov 2026 (draft)'],['Vendor','R. Venkatesan'],['Purchasers','Suresh Kumar Iyer, Lakshmi S. Iyer'],['Consideration','₹85,00,000'],['Charge history','Mortgage 2012, released 2017']],
+  checks:[['ok','Vendor matches current owner in EC and patta'],['ok','2012 mortgage released (deed 3390/2017)'],['info','Sale deed to be registered at disbursement']],
+  ex:'…the vendor agrees to sell and the purchasers agree to purchase the schedule property for a total consideration of <span class="hl-t">₹85,00,000</span>…'}
+];
+function u2Evidence(t){
+  return `<div class="card f1" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0">
+    <div class="col" style="gap:10px">
+      <div class="row sb"><span class="b6 lg">${t.type} · ${t.date}</span>${t.cls==='gap'?ERR('Missing ownership link'):t.cls==='pr'?PEND('Proposed'):OK('Link verified')}</div>
+      <div class="sm ink2">${t.from} → ${t.to}</div>
+      ${KV(t.facts)}
+      <div class="col" style="gap:0;margin-top:4px">${t.checks.map(([k,c])=>`<div class="li">${IC(k)}<span>${c}</span></div>`).join('')}</div>
+    </div>
+    <div class="col" style="gap:0">
+      <div class="doc-bar"><b class="b5" style="color:var(--ink)">Source evidence</b><span>${t.no}</span></div>
+      <div class="doc" style="border-radius:0 0 8px 8px;font-size:13.5px;line-height:1.7;min-height:130px">${t.ex}</div>
+      <div class="b6 sm" style="margin:14px 0 4px">Records for this transfer</div>
+      ${t.docs.map(([k,d])=>`<div class="li">${IC(k)}<span>${d}</span><span class="r xs muted">${k==='err'?'Not on file':k==='info'?'In review':'On file'}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+const U2={id:'U2',short:'Property',name:'Property Due Diligence and Lending Risk',sub:'Legal scrutiny, document intelligence and risk workbench',steps:[
+
+/* ---------- Step 1 ---------- */
+{t:'Property Case Initiation',cap:'Property legal-scrutiny case initiated from LOS with AI-generated document checklist',file:'Property_Case_Initiation',
+ctl:{ai:'Builds the checklist, checks uploads',bank:'Branch officer uploads documents',sys:'LOS, DMS',next:'AI document intelligence'},
+render:()=>WIN('Legal Scrutiny Workbench',U2CASE,`
+<div class="card" style="grid-column:1/-1;display:flex;align-items:center;gap:28px;padding:12px 16px">
+  <div><div class="xs muted">Loan reference</div><div class="b6 mono" style="font-size:14px">HL/CHN/2026/11842</div></div>
+  <div><div class="xs muted">Borrowers</div><div class="b6">Suresh Kumar Iyer, Lakshmi S. Iyer</div></div>
+  <div><div class="xs muted">Loan amount</div><div class="b6">₹60,00,000 · Home loan, 20 years</div></div>
+  <div><div class="xs muted">Branch</div><div class="b6">Sholinganallur, Chennai</div></div>
+  <div style="margin-left:auto" class="stepper"><span class="on">Initiation</span><span>Documents</span><span>Title</span><span>Registry</span><span>Risk</span><span>Report</span></div>
+</div>
+<div class="col">
+  <div class="card">
+    <h3>Property</h3>
+    ${KV([['Address','Plot No. 27, Lakshmi Nagar, Sholinganallur, Chennai 600119'],['Survey number','S.No. 142/3B, Sholinganallur Village'],['District','Chengalpattu, Tamil Nadu'],['Type','Independent house on freehold plot'],['Land extent','2,400 sq ft (as per title deed)'],['Built-up area','1,850 sq ft, ground + 1, built 2014'],['Seller','R. Venkatesan'],['Sale consideration','₹85,00,000']])}
+  </div>
+  <div class="card f1">
+    <h3>Site sketch <span class="sub">from layout plan, not to scale</span></h3>
+    <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:1fr 1.4fr 34px;gap:4px;height:170px;font-size:11.5px;color:var(--ink3);text-align:center">
+      <div style="display:grid;place-items:center;font-weight:600;color:var(--ink2)">N ↑</div>
+      <div style="border:1px dashed #C7CFDA;display:grid;place-items:center">Plot 26 (north)</div>
+      <div></div>
+      <div style="border:1px dashed #C7CFDA;display:grid;place-items:center">S.No. 142/4 (west)</div>
+      <div style="border:2px solid var(--navy);background:#EAF0F8;color:var(--navy);display:grid;place-items:center;font-weight:600">Plot 27<br>2,400 sq ft</div>
+      <div style="border:1px dashed #C7CFDA;display:grid;place-items:center">Plot 28 (east)</div>
+      <div style="grid-column:1/-1;background:#EEF1F5;display:grid;place-items:center">30 ft road (south)</div>
+    </div>
+  </div>
+</div>
+<div class="card" style="padding:0;display:flex;flex-direction:column">
+  <div class="row sb" style="padding:12px 16px 8px"><h3 class="h3" style="margin:0">Document checklist <span class="sub">Tamil Nadu, independent house, 30-year search</span></h3><span class="sm b6">11 of 12 received</span></div>
+  <table class="tbl">
+    <tr><th>Document</th><th>Received</th><th>Status</th></tr>
+    <tr><td>Sale agreement, 2026 (draft)</td><td>18 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Sale deed 4471/2009, seller’s title</td><td>18 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Sale deed 2210/1998, prior title</td><td>18 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Settlement deed 1124/1991, mother deed</td><td>18 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Encumbrance certificate, 1996–2026</td><td>19 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Patta and chitta extract</td><td>19 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Approved building plan and completion</td><td>19 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Property tax receipts, 2024–2026</td><td>19 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Death certificate, S. Rajalakshmi</td><td>19 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Valuation report, Valuer A</td><td>20 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr><td>Valuation report, Valuer B</td><td>20 Nov</td><td>${OK('Uploaded')}</td></tr>
+    <tr class="hl-row"><td>FMB sketch (survey map)</td><td>–</td><td>${PEND('Requested from Taluk')}</td></tr>
+  </table>
+</div>
+${AI('Case set-up',`
+  ${SEC('Checklist generated','12 documents selected from the Bank’s legal-scrutiny rules for an independent house in Tamil Nadu with a 30-year title search.')}
+  ${SEC('Received so far',`<div class="row sb"><span>11 of 12 documents</span><span class="b6">92%</span></div><div class="meter" style="flex:none;margin-top:4px"><i style="width:92%"></i></div>`)}
+  <div class="flag info"><b>Why a death certificate?</b>The seller’s title includes a transfer after an owner’s death. The AI added this item from the 2009 deed recital.</div>
+  <div class="flag"><b>Pending</b>FMB sketch requested from the Taluk office. Expected in 3 working days. Analysis can start now.</div>
+  <div class="ai-note">Panel advocate K. Meenakshi assigned automatically by district and workload.</div>`)}
+`,'grid-template-columns:420px 1fr 380px;grid-template-rows:auto minmax(0,1fr)','BO')},
+
+/* ---------- Step 2 ---------- */
+{t:'AI Document Intelligence',cap:'AI classification, field extraction and quality checks across property documents',file:'Document_Intelligence',
+ctl:{ai:'Classifies, extracts, flags quality',bank:'Advocate reviews flagged items',sys:'DMS, LOS',next:'Title genealogy'},
+render:()=>WIN('Legal Scrutiny Workbench',U2CASE+' › Documents',`
+<div class="card" style="padding:10px;display:flex;flex-direction:column;gap:6px">
+  <div class="h3" style="padding:2px 4px 4px;margin:0">Classified documents</div>
+  ${[['Sale deed','4471/2009 · 14 pages',98,1],['Sale deed','2210/1998 · 9 pages',97],['Settlement deed','1124/1991 · Tamil · 6 pages',91],['Encumbrance certificate','1996–2026 · 5 pages',88,0,'warn'],['Patta and chitta','Patta No. 1873',99],['Building plan','CMDA approval, 2013',96],['Tax receipts','4 receipts',99],['Death certificate','S. Rajalakshmi',99],['Valuation report','Valuer A · 12 pages',97],['Valuation report','Valuer B · 11 pages',94,0,'warn'],['Sale agreement','Draft · 2026',98]].map(([a,b,c,sel,f])=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;${sel?'background:#EAF0F8;box-shadow:inset 3px 0 0 var(--navy)':''}"><div style="flex:1;min-width:0"><div class="sm b5">${a}</div><div class="xs muted">${b}</div></div>${f?IC('warn'):''}<span class="xs muted">${c}%</span></div>`).join('')}
+</div>
+<div class="col" style="gap:0;min-height:0">
+  <div class="doc-bar"><b class="b5" style="color:var(--ink)">Sale deed 4471/2009</b><span>Page 2 of 14</span><span style="margin-left:auto">${B('ai','✦ 11 fields linked')}</span></div>
+  <div class="doc f1" style="border-radius:0 0 8px 8px;font-size:13.5px;line-height:1.75">
+    <span class="wm">SAMPLE</span>
+    <h4>SALE DEED</h4><div class="dsub">Document No. <span class="hl-t">4471/2009</span> · Sub-Registrar Office, <span class="hl-t">Sholinganallur</span> · Registered <span class="hl-t">22-09-2009</span></div>
+    <p>This deed of sale is executed by <span class="hl-t">M. Prakash</span>, son of late S. Rajalakshmi, and <span class="hl-t">M. Deepa</span>, daughter of late S. Rajalakshmi, hereinafter called the VENDORS, in favour of <span class="hl-t">R. Venkatesan</span>, son of P. Ramasamy, hereinafter called the PURCHASER.</p>
+    <p style="margin-top:8px">WHEREAS the schedule property was purchased by S. Rajalakshmi under sale deed No. <span class="hl-t">2210/1998</span>, and on her death on 17-01-2006 <span class="hl">devolved upon the vendors as her only legal heirs</span>;</p>
+    <p style="margin-top:8px">NOW in consideration of <span class="hl-t">₹18,50,000</span> paid in full, the vendors convey the property described below.</p>
+    <p style="margin-top:8px">The vendors covenant that the property is free from all encumbrances, charges and claims, and that they have full right to convey it.</p>
+    <p style="margin-top:10px"><b>SCHEDULE</b>: Plot No. <span class="hl-t">27</span> in S.No. <span class="hl-t">142/3B</span>, Sholinganallur Village, measuring <span class="hl-t">2,400 sq ft</span>. Bounded on the north by Plot 26, south by 30 ft road, east by Plot 28, west by S.No. 142/4.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;font-size:12px;color:#444"><div>Vendors:<br>1. M. Prakash<br>2. M. Deepa</div><div>Witnesses:<br>1. S. Ganesan, Sholinganallur<br>2. T. Murali, Perungudi</div></div>
+  </div>
+</div>
+<div class="col">
+  <div class="card" style="padding:0">
+    <div class="h3" style="padding:12px 14px 6px;margin:0">Extracted fields</div>
+    <table class="tbl tight" style="font-size:12.5px">
+      <tr><td class="muted">Registered on</td><td class="b5">22 Sep 2009</td><td>${CONF(99)}</td></tr>
+      <tr><td class="muted">Vendors</td><td class="b5">M. Prakash, M. Deepa</td><td>${CONF(97)}</td></tr>
+      <tr><td class="muted">Purchaser</td><td class="b5">R. Venkatesan</td><td>${CONF(99)}</td></tr>
+      <tr><td class="muted">Prior title</td><td class="b5">Sale deed 2210/1998</td><td>${CONF(96)}</td></tr>
+      <tr><td class="muted">Survey / plot</td><td class="b5">142/3B · Plot 27</td><td>${CONF(98)}</td></tr>
+      <tr><td class="muted">Extent</td><td class="b5">2,400 sq ft</td><td>${CONF(98)}</td></tr>
+      <tr><td class="muted">Consideration</td><td class="b5">₹18,50,000</td><td>${CONF(99)}</td></tr>
+      <tr class="hl-row"><td class="muted">Title basis</td><td class="b5">Succession, legal heirs</td><td>${CONF(93)}</td></tr>
+    </table>
+  </div>
+  ${AI('Quality and completeness',`
+    <div class="flag"><b>EC page 3 is low resolution</b>Read at 78% confidence. Request a clearer copy.</div>
+    <div class="flag"><b>Valuer B, page 6 unsigned</b>Certification page not signed. Ask the valuer to re-submit.</div>
+    <div class="flag info"><b>Tamil settlement deed</b>Machine-translated and marked for the advocate to confirm.</div>
+    <div class="flag err"><b>Title by succession</b>The 2009 deed relies on legal heirship. No heirship document is on file.</div>`,'AI output')}
+</div>`,'grid-template-columns:270px 1fr 450px','KM')},
+
+/* ---------- Step 3 ---------- */
+{t:'Title Genealogy and Ownership Verification',cap:'AI-assisted title genealogy and ownership verification',file:'Title_Genealogy',
+ctl:{ai:'Builds ownership chain, finds gaps',bank:'Panel advocate validates the chain',sys:'DMS, EC records',next:'External registry and legal checks'},
+init:root=>{
+  const btns=root.querySelectorAll('.gconn'),ev=root.querySelector('#u2ev');
+  btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ev.innerHTML=u2Evidence(U2T.find(t=>t.id===b.dataset.t));}));
+},
+render:()=>{
+  const nodes=[['Muniappa Gounder','Before 1991','Original holder'],['Kannan Pillai','1991 – 1998','Settlement from father'],['S. Rajalakshmi','1998 – 2006','Died 17 Jan 2006'],['M. Prakash & M. Deepa','2006 – 2009','Legal heirs (claimed)'],['R. Venkatesan','2009 – present','Current owner · seller','cur'],['Suresh & Lakshmi Iyer','Proposed 2026','Borrowers','prop']];
+  let chain='';nodes.forEach((n,i)=>{chain+=`<div class="gnode ${n[3]||''}"><h4>${n[0]}</h4><span class="per">${n[1]}</span><span class="xs ink2">${n[2]}</span>${i===4?'<span class="xs" style="color:var(--ink3)">Mortgage 2012 · released 2017</span>':''}</div>`;
+    if(i<5){const t=U2T[i];chain+=`<button class="gconn ${t.cls} ${t.id==='t3'?'sel':''}" data-t="${t.id}"><span class="gp">${t.type}<small>${t.no}</small></span><span class="ln"></span><span class="xs muted">${t.date.slice(-4)}</span></button>`;}});
+  return WIN('Legal Scrutiny Workbench',U2CASE+' › Title chain',`
+<div class="card" style="grid-column:1/-1">
+  <div class="row sb" style="margin-bottom:10px"><h3 class="h3" style="margin:0">Ownership chain <span class="sub">Select a transfer to see its deed and evidence</span></h3>
+    <div class="row">${OK('4 links verified')}${ERR('1 missing link')}${PEND('1 proposed')}</div></div>
+  <div class="gen">
+    <div class="band root" style="grid-column:1/4">Root of title (mother deed)</div>
+    <div class="band win30" style="grid-column:4/12">30-year search period · Nov 1996 to Nov 2026</div>
+    ${chain}
+  </div>
+</div>
+<div id="u2ev" style="display:flex;min-height:0">${u2Evidence(U2T[2])}</div>
+${AI('Title analysis',`
+  ${SEC('Chain built from','5 deeds, 1 EC (1996–2026), patta and death certificate. Each owner is matched by name, father’s name and schedule.')}
+  <div class="flag err"><b>Missing ownership link, 2006</b>Transfer from S. Rajalakshmi to her children rests only on a recital. A legal heir certificate is needed.</div>
+  <div class="flag"><b>Possible unlisted heir</b>Deed 2210/1998 names her husband, M. Murugesan. He is not mentioned as deceased or as a co-heir in 2009.</div>
+  <div class="flag ok"><b>Encumbrance history</b>2012 mortgage by R. Venkatesan released by deed 3390/2017.</div>`,'AI output')}
+`,'grid-template-columns:1fr 420px;grid-template-rows:auto minmax(0,1fr)','KM');}},
+
+/* ---------- Step 4 ---------- */
+{t:'External Registry and Legal Verification',cap:'Verification against land records, encumbrance, CERSAI, RERA and litigation sources',file:'Registry_and_Legal_Verification',
+ctl:{ai:'Queries sources, reconciles results',bank:'Advocate reviews exceptions',sys:'Land records, SRO EC, CERSAI, RERA, eCourts',next:'Property risk assessment'},
+render:()=>WIN('Legal Scrutiny Workbench',U2CASE+' › External checks',`
+<div class="row" style="grid-column:1/-1;gap:12px">
+  ${[['Verified','6','ok'],['Pending','1','info'],['Needs review','2','warn']].map(([a,b,c])=>`<div class="card" style="display:flex;align-items:center;gap:12px;padding:10px 16px;min-width:180px"><span class="ic ${c}" style="width:30px;height:30px;border-radius:15px;font-size:14px">${b}</span><span class="b6">${a}</span></div>`).join('')}
+  <div class="sm muted" style="margin-left:auto">Last run 21 Nov 2026, 15:08 · all source connections shown are planned integrations</div>
+</div>
+<div class="card" style="padding:0">
+  <table class="tbl roomy">
+    <tr><th>Source</th><th>What was checked</th><th>Result</th><th>Status</th></tr>
+    <tr><td class="b5">Encumbrance certificate<br><span class="xs muted">SRO Sholinganallur</span></td><td>All transactions 1996–2026 on S.No. 142/3B, Plot 27</td><td>4 entries. Match deeds 2210/1998 and 4471/2009, mortgage 2012 and release 2017</td><td>${OK()}</td></tr>
+    <tr class="hl-row"><td class="b5">State land records<br><span class="xs muted">Patta and chitta</span></td><td>Owner name and land extent</td><td>Patta 1873 in name of R. Venkatesan. Extent <b>2,360 sq ft</b> vs 2,400 in deed</td><td>${WARN('Variance')}</td></tr>
+    <tr><td class="b5">Survey records<br><span class="xs muted">FMB sketch</span></td><td>Boundaries and sub-division</td><td>Requested from Taluk office on 20 Nov</td><td>${PEND()}</td></tr>
+    <tr><td class="b5">CERSAI</td><td>Charges on property and on seller</td><td>No subsisting charge. 1 satisfied charge (2012, released 2017)</td><td>${OK()}</td></tr>
+    <tr><td class="b5">RERA</td><td>Whether part of a registered project</td><td>Not in any registered project. Individual plotted house</td><td>${OK('Not applicable')}</td></tr>
+    <tr class="hl-row"><td class="b5">eCourts</td><td>Cases naming the seller or the property</td><td>1 civil suit O.S. 412/2019 names “R. Venkatesan”. Father’s name and address differ</td><td>${WARN('Possible match')}</td></tr>
+    <tr><td class="b5">Local body</td><td>Property tax and building approval</td><td>Tax paid to H1 2026–27. CMDA plan approval matches built-up area</td><td>${OK()}</td></tr>
+    <tr><td class="b5">Guideline value<br><span class="xs muted">Registration dept.</span></td><td>Government guideline rate for the street</td><td>₹2,550 per sq ft, ₹61.2 lakh for 2,400 sq ft</td><td>${OK()}</td></tr>
+    <tr><td class="b5">Death registry</td><td>Death certificate of S. Rajalakshmi</td><td>Registration number and date confirmed</td><td>${OK()}</td></tr>
+  </table>
+</div>
+<div class="col">
+  ${AI('Reconciliation',`
+    ${SEC('Across all sources','Owner name is consistent from EC to patta to tax records. The chain in Step 3 is confirmed except for the 2006 succession.')}
+    <div class="flag"><b>Extent variance, 40 sq ft (1.7%)</b>Common after re-survey. Confirm with the FMB sketch before sanction.</div>
+    <div class="flag"><b>eCourts suit is likely a different person</b>Plaint lists father “K. Rangan”, address in Ambattur. Seller’s father is P. Ramasamy. Needs advocate confirmation.</div>
+    <div class="ai-note">The AI shows each source’s raw response next to its conclusion so the advocate can check it.</div>`,'AI output')}
+  <div class="card"><h3>Evidence captured</h3>
+    <div class="li">${IC('ok')}<span>EC extract, 5 pages, digitally signed</span></div>
+    <div class="li">${IC('ok')}<span>CERSAI search report CSR-2026-118823</span></div>
+    <div class="li">${IC('ok')}<span>eCourts case status page O.S. 412/2019</span></div>
+  </div>
+</div>`,'grid-template-columns:1fr 400px;grid-template-rows:auto minmax(0,1fr)','KM')},
+
+/* ---------- Step 5 ---------- */
+{t:'Property Risk Assessment',cap:'AI-generated property risk register with valuation comparison and recommended actions',file:'Property_Risk_Assessment',
+ctl:{ai:'Builds risk register, recommends',bank:'Legal officer reviews each item',sys:'LOS, DMS',next:'Officer review and scrutiny report'},
+render:()=>WIN('Legal Scrutiny Workbench',U2CASE+' › Risk assessment',`
+<div class="card" style="padding:0;display:flex;flex-direction:column">
+  <div class="row sb" style="padding:12px 16px 8px"><h3 class="h3" style="margin:0">Risk register <span class="sub">generated by AI · 5 items</span></h3>
+    <div class="row sm"><span class="typ-v">Verified discrepancy</span><span class="typ-p">Potential issue, needs review</span><span class="typ-r">Resolved</span></div></div>
+  <table class="tbl roomy">
+    <tr><th>Severity</th><th>Type</th><th>Finding</th><th>Evidence</th><th>Recommended action</th></tr>
+    <tr><td><span class="sev h">High</span></td><td><span class="typ-v">Verified</span></td><td class="b5">No legal heir certificate for the 2006 succession of S. Rajalakshmi</td><td class="sm">Deed 4471/2009 p.2 · death certificate</td><td class="sm">Obtain legal heir certificate. Confirm status of husband M. Murugesan</td></tr>
+    <tr><td><span class="sev m">Medium</span></td><td><span class="typ-v">Verified</span></td><td class="b5">Extent 2,400 sq ft in deed vs 2,360 sq ft in patta</td><td class="sm">Deed schedule · patta 1873</td><td class="sm">Obtain FMB sketch and panel surveyor report</td></tr>
+    <tr><td><span class="sev m">Medium</span></td><td><span class="typ-p">Potential</span></td><td class="b5">Civil suit O.S. 412/2019 with a similar name to the seller</td><td class="sm">eCourts status page</td><td class="sm">Seller affidavit and advocate search of the plaint</td></tr>
+    <tr><td><span class="sev l">Low</span></td><td><span class="typ-p">Potential</span></td><td class="b5">Valuations differ by 9.5% between Valuer A and B</td><td class="sm">Both valuation reports</td><td class="sm">Use the lower value for LTV. No further action if within limit</td></tr>
+    <tr><td><span class="sev l">Low</span></td><td><span class="typ-r">Resolved</span></td><td class="b5">2012 mortgage on the property</td><td class="sm">EC · release deed 3390/2017 · CERSAI</td><td class="sm">None. Release verified</td></tr>
+  </table>
+  <div style="padding:14px 16px 4px;border-top:1px solid var(--line2)"><div class="b6 sm" style="margin-bottom:8px">Property risk indicators</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+    ${[['Title chain','High','err','1 missing link in 2006'],['Land extent','Medium','warn','40 sq ft variance'],['Litigation','Medium','warn','1 name match to check'],['Valuation','Low','info','9.5% between valuers'],['Encumbrance','Clear','ok','2012 charge released'],['Approvals and tax','Clear','ok','Plan approved, tax paid']].map(([a,b,c,d])=>`<div class="card" style="padding:10px 12px;border-top:3px solid var(--${c})"><div class="xs muted">${a}</div><div class="b6" style="color:var(--${c})">${b}</div><div class="xs ink2" style="margin-top:3px">${d}</div></div>`).join('')}
+    </div></div>
+  <div style="margin-top:auto;padding:12px 16px;border-top:1px solid var(--line2);display:flex;gap:18px;align-items:center">
+    <span class="b6">Overall property risk</span><span class="b b-warn" style="font-size:13px">Medium–High until item 1 is cleared</span>
+    <span class="sm muted" style="margin-left:auto">Items 1 and 2 must be resolved before sanction. Items 3 and 4 before disbursement.</span>
+  </div>
+</div>
+<div class="col">
+  <div class="card">
+    <h3>Valuation comparison</h3>
+    <div class="col" style="gap:9px">
+      ${[['Guideline value',61.2,'#B8C4D4'],['Valuer B',79.0,'#2563B0'],['Sale agreement',85.0,'#7C93B5'],['Valuer A',86.5,'#0B3A6E']].map(([a,v,c])=>`<div class="hb"><span>${a}</span><span class="tr"><i style="width:${v/90*100}%;background:${c}"></i></span><span class="b6" style="text-align:right">₹${v.toFixed(1)} L</span></div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+      <div class="card" style="padding:9px 12px"><div class="xs muted">LTV on lower value</div><div class="b6 lg">75.9%</div><div class="xs" style="color:var(--ok)">Within 80% limit</div></div>
+      <div class="card" style="padding:9px 12px"><div class="xs muted">Valuer variance</div><div class="b6 lg">9.5%</div><div class="xs" style="color:var(--warn)">Above 7.5% review trigger</div></div>
+    </div>
+  </div>
+  ${AI('How the AI classified these',`
+    <div><b>Verified discrepancy</b> means two documents or sources state different facts, and both sources were confirmed.</div>
+    <div><b>Potential issue</b> means a signal that may not apply to this property, such as a name match, and needs a person to judge it.</div>
+    ${SEC('Recommended verification sequence',`<div class="li">${IC('info','1')}<span>Legal heir certificate and husband’s status</span></div><div class="li">${IC('info','2')}<span>FMB sketch and surveyor report</span></div><div class="li">${IC('info','3')}<span>Seller affidavit on O.S. 412/2019</span></div>`)}
+    <div class="ai-note">Severity follows the Bank’s legal-scrutiny matrix. The legal officer can change any rating, with a reason.</div>`,'AI output · advisory')}
+</div>`,'grid-template-columns:1fr 430px','KM')},
+
+/* ---------- Step 6 ---------- */
+{t:'Officer Review and Scrutiny Report',cap:'Officer review of findings and AI-drafted legal scrutiny report with approval workflow',file:'Scrutiny_Report',
+ctl:{ai:'Drafts report, tracks conditions',bank:'Advocate opines; legal officer approves',sys:'LOS, DMS',next:'Sanction with conditions precedent'},
+init:root=>{const st=root.querySelector('#u2st'),bs=root.querySelectorAll('[data-d]');const m={ap:['Approved with conditions','R. Balasubramanian · 24 Nov 2026, 16:40',''],rt:['Returned to advocate','Reason recorded · audit logged','ret']};bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=m[b.dataset.d];st.className='stamp '+v[2];st.innerHTML=`${v[0]}<small>${v[1]}</small>`;}));},
+render:()=>WIN('Legal Scrutiny Workbench',U2CASE+' › Review and report',`
+<div class="card" style="display:flex;flex-direction:column;gap:2px">
+  <h3>Findings and officer comments</h3>
+  ${[['h','Legal heir certificate missing','Query raised with seller. Certificate applied for at Taluk office.','Condition before sanction'],['m','Extent variance 40 sq ft','FMB received 23 Nov. Shows 2,372 sq ft. Accept; sanction on patta extent.','Resolved'],['m','eCourts name match','Plaint reviewed. Different person. Seller affidavit obtained.','Resolved'],['l','Valuer variance 9.5%','Lower value adopted for LTV.','Resolved'],['l','2012 mortgage','Release verified.','Resolved']].map(([s,a,b,c])=>`<div class="li" style="flex-direction:column;gap:3px;padding:9px 0"><div class="row sb" style="width:100%"><span class="row"><span class="sev ${s}">${({h:'High',m:'Medium',l:'Low'})[s]}</span><span class="b6">${a}</span></span>${c==='Resolved'?OK('Resolved'):WARN(c)}</div><div class="sm ink2"><b style="color:var(--navy)">Officer:</b> ${b}</div></div>`).join('')}
+</div>
+<div class="col" style="gap:0;min-height:0">
+  <div class="doc-bar"><b class="b5" style="color:var(--ink)">Legal scrutiny report · Draft v3</b>${B('ai','✦ AI-drafted, officer-edited')}<span style="margin-left:auto">Page 1 of 6</span></div>
+  <div class="doc f1" style="border-radius:0 0 8px 8px;font-size:13px;line-height:1.6">
+    <span class="wm">DRAFT</span>
+    <h4>Report on Title · HL/CHN/2026/11842</h4>
+    <div class="dsub">Plot No. 27, S.No. 142/3B, Sholinganallur Village, Chengalpattu District</div>
+    <p><b>1. Documents scrutinised.</b> Settlement deed 1124/1991, sale deeds 2210/1998 and 4471/2009, EC 1996–2026, patta 1873, FMB sketch, CMDA approval, tax receipts, death certificate and two valuation reports.</p>
+    <p style="margin-top:6px"><b>2. Flow of title.</b> Muniappa Gounder → Kannan Pillai (1991) → S. Rajalakshmi (1998) → M. Prakash and M. Deepa by succession (2006) → R. Venkatesan (2009).</p>
+    <p style="margin-top:6px"><b>3. Encumbrances.</b> Mortgage of 2012 released in 2017. No subsisting charge on EC or CERSAI.</p>
+    <p style="margin-top:6px"><b>4. Opinion.</b> The seller has a clear and marketable title, <span class="hl">subject to production of the legal heir certificate of the late S. Rajalakshmi</span> showing M. Prakash and M. Deepa as her only legal heirs.</p>
+    <p style="margin-top:6px"><b>5. Conditions precedent.</b> (a) Legal heir certificate; (b) original title deeds deposited; (c) sale deed registered with the Bank’s charge noted.</p>
+    <p style="margin-top:6px"><b>6. Searches conducted.</b> EC, CERSAI, patta, FMB, eCourts and local body records. Results annexed with dates of search.</p>
+    <p style="margin-top:6px"><b>7. Valuation.</b> Lower of two valuations, ₹79.0 lakh, adopted. LTV 75.9%.</p>
+    <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#444"><div>K. Meenakshi, Advocate<br>Panel advocate, Chennai</div><div style="text-align:right">Date: 23 Nov 2026<br>Place: Chennai</div></div>
+    <p style="margin-top:10px;font-size:11.5px;color:#555">Each statement links to its source page in the DMS evidence pack.</p>
+  </div>
+</div>
+<div class="col">
+  ${BANK('Approval workflow',`
+    <div class="li">${IC('ok')}<span><b>AI draft report</b><br><span class="xs muted">Generated 22 Nov, 11:05 · v1</span></span></div>
+    <div class="li">${IC('ok')}<span><b>Panel advocate opinion</b><br><span class="xs muted">K. Meenakshi · edited and signed 23 Nov · v3</span></span></div>
+    <div class="li">${IC('ok')}<span><b>Legal officer approval</b><br><span class="xs muted">R. Balasubramanian, Zonal Office Chennai South</span></span></div>
+    <div class="li">${IC('info')}<span><b>Sanctioning authority</b><br><span class="xs muted">Next, with 1 condition precedent</span></span></div>
+    <div class="row"><button class="cb okb on" data-d="ap">Approve with conditions</button><button class="cb" data-d="rt">Return to advocate</button></div>
+    <div id="u2st" class="stamp">Approved with conditions<small>R. Balasubramanian · 24 Nov 2026, 16:40</small></div>`,'Bank decision')}
+  ${AI('Report assistant',`
+    <div>Drafted sections 1–3 from verified evidence and section 4 from the risk register.</div>
+    <div>Tracks 1 open condition and will alert the branch when the certificate is uploaded.</div>
+    <div class="ai-note">The opinion is the advocate’s. The AI does not sign or approve.</div>`,'AI output')}
+</div>`,'grid-template-columns:400px 1fr 360px','RB')}
+]};
+
 /* ===== CRM-style helpers (U4, U5) ===== */
 const SF=(app,tabs,on,body,style='')=>`<div class="sf"><div class="sf-g"><span class="mark">IB</span><b style="font-size:13.5px">Indian Bank CRM</b><div class="sf-search">Search leads, cases and more…</div><span class="xs" style="color:#747474">Illustrative environment</span><span class="sf-ico"></span><span class="sf-ico"></span><span class="av" style="background:#0176D3">AR</span></div>
 <div class="sf-n"><div class="waffle">${'<i></i>'.repeat(9)}</div><span class="sf-app">${app}</span>${tabs.map((t,i)=>`<span class="sf-tab ${i===on?'on':''}">${t}</span>`).join('')}</div>
@@ -382,6 +971,570 @@ const PATH=(st,cur,extra={})=>`<div class="sf-path">${st.map((s,i)=>`<span class
 const LEADTABS=['Home','Leads','Contacts','Campaigns','Tasks','Reports'];
 const LEADHDR=(stage,score='86 · High',btns=['Follow','Edit','Convert'])=>SFREC('L','#F88962','Lead','Karthik Subramanian',btns,[['Product interest','Home Loan'],['Lead source','Website · Dream Home campaign'],['Lead score',score],['Owner','AI Nurture Queue'],['Lead status',stage]]);
 const LPATH=['New','Enriched','Scored','Nurturing','Engaged','Qualified','Converted'];
+
+/* ================= U4 · AI Lead Nurturing =================
+   Sample lead: Karthik Subramanian, existing savings customer, home loan interest, Chennai */
+const U4={id:'U4',short:'Leads',name:'AI Lead Nurturing',sub:'Sales and CRM workbench',steps:[
+
+{t:'Lead Acquisition and Registration',cap:'Multi-channel lead capture with AI validation, de-duplication and CRM registration',file:'Lead_Acquisition',
+ctl:{ai:'Validates, de-duplicates, registers',bank:'Sales team monitors intake',sys:'CRM, campaign, website, branch',next:'Lead enrichment and consent'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div class="sfc" style="padding:0;display:flex;flex-direction:column">
+  <div class="row sb" style="padding:12px 14px"><div><div class="xs" style="color:#5C5C5C">Leads</div><div class="b6 lg">New leads · today <span class="sm" style="font-weight:400;color:#5C5C5C">248 items · sorted by received</span></div></div><span class="sfb brand">New lead</span></div>
+  <table class="sf-t">
+    <tr><th>Name</th><th>Source</th><th>Product</th><th>Validation</th><th>Duplicate check</th><th>Status</th></tr>
+    <tr class="sel"><td class="sfa">Karthik Subramanian</td><td>Website · Dream Home campaign</td><td>Home Loan</td><td>${OK('Valid')}</td><td>Matched existing customer</td><td>${OK('Registered')}</td></tr>
+    <tr><td class="sfa">Divya Ramesh</td><td>Branch · Velachery</td><td>Car Loan</td><td>${OK('Valid')}</td><td>New prospect</td><td>${OK('Registered')}</td></tr>
+    <tr><td class="sfa">Arun Prakash</td><td>Campaign · SMS</td><td>Personal Loan</td><td>${OK('Valid')}</td><td>Merged with lead from 21 Nov</td><td>${B('info','Merged')}</td></tr>
+    <tr><td class="sfa">Fathima Begum</td><td>Partner · Builder</td><td>Home Loan</td><td>${OK('Valid')}</td><td>New prospect</td><td>${OK('Registered')}</td></tr>
+    <tr><td class="sfa">S. Venkat</td><td>Website</td><td>Gold Loan</td><td>${WARN('Mobile invalid')}</td><td>–</td><td>${B('warn','Needs review')}</td></tr>
+    <tr><td class="sfa">Lakshmi Narayanan</td><td>CRM · existing customer</td><td>Credit Card</td><td>${OK('Valid')}</td><td>Matched existing customer</td><td>${OK('Registered')}</td></tr>
+    <tr><td class="sfa">Mohan Raj</td><td>Contact centre</td><td>Home Loan</td><td>${OK('Valid')}</td><td>New prospect</td><td>${OK('Registered')}</td></tr>
+  </table>
+</div>
+<div class="col">
+  <div class="sfc"><h3>Today by channel</h3>${[['Campaigns',96],['Website',71],['Branch',38],['CRM, existing customers',26],['Partners and contact centre',17]].map(([a,v])=>`<div class="hb" style="grid-template-columns:150px 1fr 40px;margin-bottom:7px"><span>${a}</span><span class="tr"><i style="width:${v}%;background:#0176D3"></i></span><span class="b6" style="text-align:right">${v}</span></div>`).join('')}</div>
+  ${AI('Intake agent',`<div class="row sb"><span>Validated</span><b>239 of 248</b></div><div class="row sb"><span>Duplicates merged</span><b>17</b></div><div class="row sb"><span>Matched to existing customers</span><b>64</b></div><div class="row sb"><span>Sent for manual review</span><b>9</b></div><div class="ai-note">Leads with invalid contact details are never auto-contacted.</div>`)}
+</div>`,'grid-template-columns:1fr 400px')},
+
+{t:'Lead Enrichment and Consent',cap:'Lead enriched with customer context, consent, DND and communication preferences',file:'Enrichment_and_Consent',
+ctl:{ai:'Enriches profile, checks eligibility to contact',bank:'Consent records from customer',sys:'CRM, CBS, consent registry, DND',next:'Lead scoring'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div style="grid-column:1/-1">${LEADHDR('Enriched','Not scored yet')}</div>
+<div class="sfc" style="grid-column:1/-1;padding:10px 14px">${PATH(LPATH,1)}</div>
+<div class="sfc"><h3>Customer context <span class="xs" style="font-weight:400;color:#5C5C5C">from CBS and CRM</span></h3>${KV([['Relationship','Savings customer since 2018'],['Account','Salary account, ₹1.1 lakh credit a month'],['Products held','Savings, debit card, 1 FD'],['Prior interactions','Visited home loan page 4 times'],['Stated need','2BHK flat, Pallikaranai, ~₹55 lakh'],['City','Chennai']])}</div>
+<div class="sfc"><h3>Contact eligibility</h3>
+  <div class="li">${IC('ok')}<span>Consent to be contacted for this enquiry</span><span class="r">${OK('Given 24 Nov')}</span></div>
+  <div class="li">${IC('ok')}<span>DND registry check</span><span class="r">${OK('Not on DND')}</span></div>
+  <div class="li">${IC('ok')}<span>WhatsApp opt-in</span><span class="r">${OK('Yes')}</span></div>
+  <div class="li">${IC('ok')}<span>AI voice call consent</span><span class="r">${OK('Yes')}</span></div>
+  <div class="li">${IC('info')}<span>Preferred time and language</span><span class="r sm">Evenings · English, Tamil</span></div></div>
+${AI('Enrichment agent',`<div>Linked the lead to an existing customer record. No duplicate profile created.</div><div>Pulled relationship data the Bank already holds. No external data bought.</div><div>Confirmed the lead can be contacted on 2 channels.</div><div class="ai-note">If consent or DND checks fail, the lead stays in CRM but is not contacted.</div>`)}`,'grid-template-columns:1fr 1fr 380px;grid-template-rows:auto auto minmax(0,1fr)')},
+
+{t:'AI Lead Scoring and Prioritisation',cap:'Explainable AI lead score, intent, propensity and prioritised lead list',file:'Lead_Scoring',
+ctl:{ai:'Scores intent and propensity, explains',bank:'Sales manager reviews priorities',sys:'CRM, analytics platform',next:'Next-best-action plan'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div class="sfc" style="display:flex;flex-direction:column;gap:12px">
+  <h3>Karthik Subramanian · score</h3>
+  <div class="row" style="gap:18px"><div class="big" style="font-size:52px;color:#014486">86</div><div>${B('ok','High priority')}<div class="sm" style="color:#5C5C5C;margin-top:4px">Top 8% of today’s leads</div></div></div>
+  ${KV([['Intent','High · actively comparing'],['Propensity to convert','0.72'],['Segment','Salaried, first home'],['Indicative eligibility','Up to ₹48 lakh']])}
+  <div class="b6">Why this score</div>
+  ${[['Salary account with the Bank',22],['4 visits to home loan pages',18],['Used EMI calculator twice',14],['Property shortlisted',12],['No existing loan obligations',10]].map(([a,v])=>`<div class="hb" style="grid-template-columns:1fr 90px 40px"><span>${a}</span><span class="tr"><i style="width:${v/22*100}%;background:#0176D3"></i></span><span class="b6" style="text-align:right">+${v}</span></div>`).join('')}
+</div>
+<div class="sfc" style="padding:0">
+  <div class="b6 lg" style="padding:12px 14px">High-priority leads · today</div>
+  <table class="sf-t">
+    <tr><th>Lead</th><th>Product</th><th>Score</th><th>Intent</th><th>Segment</th><th>Contactable</th></tr>
+    <tr class="sel"><td class="sfa">Karthik Subramanian</td><td>Home Loan</td><td class="b6">86</td><td>High</td><td>Salaried, first home</td><td>${OK('Yes')}</td></tr>
+    <tr><td class="sfa">Fathima Begum</td><td>Home Loan</td><td class="b6">83</td><td>High</td><td>Self-employed</td><td>${OK('Yes')}</td></tr>
+    <tr><td class="sfa">Lakshmi Narayanan</td><td>Credit Card</td><td class="b6">79</td><td>Medium</td><td>Salaried</td><td>${OK('Yes')}</td></tr>
+    <tr><td class="sfa">Divya Ramesh</td><td>Car Loan</td><td class="b6">77</td><td>High</td><td>Salaried</td><td>${OK('Yes')}</td></tr>
+    <tr><td class="sfa">Mohan Raj</td><td>Home Loan</td><td class="b6">74</td><td>Medium</td><td>Pensioner</td><td>${WARN('Calls only')}</td></tr>
+    <tr><td class="sfa">Arun Prakash</td><td>Personal Loan</td><td class="b6">71</td><td>Medium</td><td>Salaried</td><td>${OK('Yes')}</td></tr>
+  </table>
+  <div style="padding:12px 14px">${AI('Prioritisation',`<div>42 of 239 leads marked high priority. Each score shows its top factors, so the sales team can see why.</div>`)}</div>
+</div>`,'grid-template-columns:440px 1fr')},
+
+{t:'Next-Best-Action Planning',cap:'AI next-best-action plan with channel, approved cadence and compliance checks',file:'Next_Best_Action_Plan',
+ctl:{ai:'Recommends channel, timing, cadence',bank:'Approved cadence rules apply',sys:'CRM, campaign engine',next:'AI voice and digital engagement'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div style="grid-column:1/-1">${LEADHDR('Nurturing')}</div>
+<div class="sfc" style="grid-column:1/-1;padding:10px 14px">${PATH(LPATH,3)}</div>
+<div class="sfc"><h3>Recommended next action</h3>
+  <div class="card" style="border:2px solid #014486;margin-bottom:10px"><div class="row sb"><b class="lg">AI voice call · today, 18:30</b>${AIB('Recommended')}</div><div class="sm ink2" style="margin-top:4px">Customer prefers evenings. High intent makes a conversation better than a message.</div></div>
+  <div class="b6" style="margin-bottom:6px">Approved cadence · Home Loan, high intent</div>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#014486">1</span><span><b>Day 0 · AI voice call</b><br><span class="sm ink2">Understand needs, answer questions</span></span></div>
+    <div class="it"><span class="dot2" style="background:#0176D3">2</span><span><b>Day 0 · WhatsApp</b><br><span class="sm ink2">EMI estimate and document checklist</span></span></div>
+    <div class="it"><span class="dot2" style="background:#7C9CC8">3</span><span><b>Day 2 · Follow-up</b><br><span class="sm ink2">If no reply, one reminder only</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">4</span><span><b>When qualified · RM handover</b><br><span class="sm ink2">Assigned to the nearest home loan RM</span></span></div>
+  </div></div>
+<div class="sfc"><h3>Checks before contact</h3>
+  <div class="li">${IC('ok')}<span>Consent for voice and WhatsApp</span></div>
+  <div class="li">${IC('ok')}<span>Not on DND registry</span></div>
+  <div class="li">${IC('ok')}<span>Within permitted calling hours</span></div>
+  <div class="li">${IC('ok')}<span>Under weekly contact limit (0 of 3)</span></div>
+  <div class="li">${IC('ok')}<span>Approved call script, version 2.3</span></div></div>
+${AI('Planning agent',`<div>Compared 4 possible actions for this lead and picked the one most likely to help.</div><div>Uses only cadences approved by the Bank for this product.</div><div class="ai-note">If any check fails, contact is blocked automatically.</div>`)}`,'grid-template-columns:1.2fr 1fr 360px;grid-template-rows:auto auto minmax(0,1fr)')},
+
+{t:'AI Voice and Digital Engagement',cap:'AI-assisted voice engagement with live transcript, intent, sentiment and objection handling',file:'Voice_and_Digital_Engagement',
+ctl:{ai:'Converses, detects intent and objections',bank:'Customer can ask for a person any time',sys:'Voice platform, WhatsApp, CRM',next:'RM handover'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div class="sfc" style="display:flex;flex-direction:column;gap:8px">
+  <div class="row sb"><h3 style="margin:0">AI voice call · Karthik Subramanian</h3><div class="row">${B('ok','● Live · 04:12')}${B('neu','English')}</div></div>
+  <div class="sm" style="color:#5C5C5C">Call started 18:31 · consent confirmed at start · recorded</div>
+  <div class="col" style="gap:8px;margin-top:4px">
+    <div class="bub a" style="max-width:80%"><span class="who">AI assistant</span>Hello Karthik, this is Indian Bank’s virtual assistant, calling about your home loan enquiry. Is now a good time?</div>
+    <div class="bub me" style="max-width:80%">Yes. I’m looking at a flat for about 55 lakh. How much can I get?</div>
+    <div class="bub a" style="max-width:80%"><span class="who">AI assistant</span>Based on your salary, an indicative amount is up to ₹48 lakh, subject to assessment. The EMI over 20 years would be roughly ₹42,000.</div>
+    <div class="bub me" style="max-width:80%">The processing fee at my other bank was quite high.</div>
+    <div class="bub a" style="max-width:80%"><span class="who">AI assistant</span>I understand. I’ll share our current fee and any festive offer on WhatsApp. Would you like a home loan manager to call you tomorrow?</div>
+    <div class="bub me" style="max-width:80%">Yes, after 6 pm.</div>
+  </div>
+</div>
+<div class="col">
+  ${AI('Live insights',`
+    ${SEC('Intent','<div class="row sb"><span>Ready to apply in 30 days</span>'+CONF(84)+'</div>')}
+    ${SEC('Sentiment','Positive, slightly price-sensitive')}
+    ${SEC('Questions asked','Eligible amount · EMI')}
+    ${SEC('Objection','Processing fee · handled, offer details to send')}
+    ${SEC('Next best action','<span class="b b-ai">✦ RM call tomorrow after 18:00</span>')}`,'Live')}
+  <div class="sfc"><h3>WhatsApp follow-up <span class="xs" style="font-weight:400;color:#5C5C5C">approved template</span></h3><div class="sm">EMI estimate, fee details and document checklist</div><div style="margin-top:8px">${B('ok','✓ Delivered 18:37')}</div></div>
+</div>`,'grid-template-columns:1fr 420px')},
+
+{t:'RM Handover and Lead Outcome',cap:'Qualified lead handed to RM with AI summary, CRM update and outcome tracking',file:'RM_Handover_and_Outcome',
+ctl:{ai:'Summarises, assigns, tracks outcome',bank:'RM owns the conversation and sale',sys:'CRM, LOS',next:'Application in LOS'},
+render:()=>SF('Lead Nurturing',LEADTABS,1,`
+<div style="grid-column:1/-1">${SFREC('L','#F88962','Lead','Karthik Subramanian',['Follow','Edit','Convert'],[['Product interest','Home Loan'],['Lead score','86 · High'],['Owner','Anitha R., Home Loan RM'],['Branch','Velachery, Chennai'],['Lead status','Qualified']])}</div>
+<div class="sfc" style="grid-column:1/-1;padding:10px 14px">${PATH(LPATH,5)}</div>
+${AI('Handover summary for the RM',`<div>Salaried customer since 2018, salary credited here. Wants a ₹55 lakh flat in Pallikaranai. Indicative eligibility ₹48 lakh. Price-sensitive on processing fee. Prefers calls after 6 pm, English or Tamil.</div>${SEC('Suggested approach','Confirm property details, explain fee and festive offer, start the application.')}`)}
+<div class="sfc"><h3>Tasks</h3>
+  <div class="li">${IC('ok')}<span>RM assigned: Anitha R.<br><span class="xs muted">Nearest home loan RM, capacity available</span></span></div>
+  <div class="li">${IC('info')}<span>Call customer · 26 Nov, 18:15<br><span class="xs muted">Owner: Anitha R.</span></span></div>
+  <div class="li">${IC('neu')}<span>Collect documents · 28 Nov</span></div></div>
+<div class="sfc"><h3>Outcome tracking</h3>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>Qualified</b> · 25 Nov<br><span class="sm ink2">After AI call</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>RM call completed</b> · 26 Nov</span></div>
+    <div class="it"><span class="dot2" style="background:#014486">●</span><span><b>Application submitted in LOS</b> · 29 Nov<br><span class="sm ink2">Ref HL/CHN/2026/12207</span></span></div>
+    <div class="it"><span class="dot2" style="background:#C9C9C9">○</span><span><b>Sanction</b><br><span class="sm ink2">Pending</span></span></div>
+  </div></div>`,'grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto minmax(0,1fr)')}
+]};
+/* ================= U3 · Conversational PFM =================
+   Sample customer: Priya Nair, salaried, Bengaluru · Indian Bank savings XX4417 + 2 accounts linked via Account Aggregator */
+const MOB=(left,phone,ai)=>`<div class="g" style="grid-template-columns:1fr 360px 1fr">${`<div class="col">${left}</div>`}${phone}${ai}</div>`;
+const U3={id:'U3',short:'PFM',name:'Conversational PFM',sub:'Customer-facing conversational experience',steps:[
+
+{t:'Customer Access and AA Consent',cap:'Assistant introduction and Account Aggregator consent for linked accounts',file:'Access_and_AA_Consent',
+ctl:{ai:'Introduces itself, explains data use',bank:'Customer grants AA consent',sys:'Mobile Banking, Account Aggregator',next:'Financial overview'},
+render:()=>MOB(`
+  <div class="card"><h3>Consent record</h3>${KV([['Consent ID','<span class="mono">AA-CN-7781-2026</span>'],['Purpose','Personal finance insights'],['Data shared','Balances and transactions'],['Accounts','2 other-bank accounts, 1 credit card'],['Frequency','Once a day'],['Valid until','25 May 2027'],['Status',OK('Active')]])}</div>
+  <div class="card"><h3>Customer controls</h3><div class="li">${IC('ok')}<span>Pause or revoke consent at any time</span></div><div class="li">${IC('ok')}<span>Choose which accounts to include</span></div><div class="li">${IC('ok')}<span>Data used only for the stated purpose</span></div></div>`,
+PHONE(`
+  <div class="ph-title">Hi Priya</div>
+  <div class="bub a"><span class="who">✦ IB Money Assistant</span>I can help you track spending, plan goals and make payments. To give you a full picture, I can include your accounts at other banks through the Account Aggregator.</div>
+  <div class="ph-lbl">Linked accounts</div>
+  <div class="acct"><div class="row sb"><b>Indian Bank Savings ••4417</b>${OK('Primary')}</div></div>
+  <div class="acct"><div class="row sb"><b>Other bank Savings ••2290</b>${OK('Linked')}</div><div class="xs muted">Via Account Aggregator</div></div>
+  <div class="acct"><div class="row sb"><b>Credit card ••8013</b>${OK('Linked')}</div><div class="xs muted">Via Account Aggregator</div></div>
+  <div class="consent"><span class="cbx on">✓</span>I approve sharing for personal finance insights until 25 May 2027.</div>
+  <div class="ph-btn" style="margin-top:auto">Continue to my money</div>`,'Money Assistant','09:15'),
+AI('What the AI is doing',`
+  <div>Introduces what it can do and why it needs linked-account data.</div>
+  <div>Reads no other-bank data until the customer approves the consent on the AA app.</div>
+  <div>Shows consent status in plain language, with a way to revoke it.</div>
+  <div class="ai-note">Consent is managed by the Account Aggregator framework. The assistant only reads data the customer has approved.</div>`))},
+
+{t:'Financial Overview and Categorisation',cap:'Consolidated financial overview with AI categorisation and customer correction',file:'Financial_Overview',
+ctl:{ai:'Categorises transactions, learns corrections',bank:'Customer corrects a category',sys:'CBS, AA data feed',next:'Ask the assistant'},
+render:()=>MOB(`
+  <div class="card"><h3>November so far <span class="sub">3 linked accounts</span></h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div><div class="xs muted">Income</div><div class="b6 lg">₹1,42,000</div></div>
+      <div><div class="xs muted">Spent</div><div class="b6 lg">₹86,450</div></div>
+      <div><div class="xs muted">Total balance</div><div class="b6 lg">₹3,18,240</div></div>
+    </div></div>
+  <div class="card f1"><h3>Spending by category</h3>
+    ${[['Rent',32000,'#0B3A6E'],['Dining out',14820,'#2563B0'],['Groceries',11240,'#4F7FBF'],['Travel',9600,'#7C9CC8'],['Shopping',8350,'#A3B9D9'],['Health',4110,'#0C7A84'],['Other',6330,'#C3CEDD']].map(([a,v,c])=>`<div class="hb" style="margin-bottom:8px"><span>${a}</span><span class="tr"><i style="width:${v/32000*100}%;background:${c}"></i></span><span class="b6" style="text-align:right">₹${v.toLocaleString('en-IN')}</span></div>`).join('')}
+  </div>`,
+PHONE(`
+  <div class="ph-title">Recent transactions</div>
+  ${[['BrewHouse Cafe','Dining out','₹640'],['Metro card top-up','Travel','₹1,000'],['Daily Needs Mart','Groceries','₹2,315']].map(([a,b,c])=>`<div class="acct"><div class="row sb"><b>${a}</b><b>${c}</b></div><div class="xs muted">${b} · ✦ auto</div></div>`).join('')}
+  <div class="acct on"><div class="row sb"><b>Sharma Medicals</b><b>₹1,860</b></div><div class="xs muted">Was: Shopping (auto)</div><div class="ph-lbl">Change category</div><div class="opts"><div class="opt">Shopping</div><div class="opt on">Health</div></div></div>
+  <div class="bub a"><span class="who">✦ IB Money Assistant</span>Done. I’ll file Sharma Medicals under Health from now on.</div>
+  <div class="ph-btn" style="margin-top:auto">Save</div>`,'Money Assistant','09:18'),
+AI('Categorisation',`
+  ${SEC('Transactions categorised','214 of 214 this month, across 3 accounts')}
+  ${SEC('Confidence','96% high confidence · 9 marked for review')}
+  <div class="flag ok"><b>Customer correction learned</b>Sharma Medicals: Shopping → Health. Applied to 3 past transactions and future ones.</div>
+  <div class="ai-note">Corrections apply only to this customer’s view.</div>`))},
+
+{t:'Conversational Financial Insights',cap:'Conversational spending insight with figures, trend chart and source context',file:'Conversational_Insights',
+ctl:{ai:'Answers from the customer’s own data',bank:'Customer asks in natural language',sys:'PFM data store, AA data feed',next:'Goals and nudges'},
+render:()=>MOB(`
+  <div class="card"><h3>Sources used for this answer</h3>
+    <div class="li">${IC('ok')}<span>214 transactions, 1–24 Nov 2026</span></div>
+    <div class="li">${IC('ok')}<span>6-month category history</span></div>
+    <div class="li">${IC('ok')}<span>3 accounts: IB Savings, other-bank Savings, credit card</span></div></div>
+  <div class="card f1"><h3>Dining out, last 6 months</h3>
+    <div class="chart" style="height:180px">${[['Jun',9.1],['Jul',10.4],['Aug',9.8],['Sep',10.9],['Oct',10.7],['Nov',14.8]].map(([m,v],i)=>`<div><span class="b6" style="color:var(--ink)">₹${v}k</span><i class="${i===5?'hi':''}" style="height:${v/15*100}%"></i>${m}</div>`).join('')}</div>
+  </div>`,
+PHONE(`
+  <div class="bub me">Why did I spend more this month?</div>
+  <div class="bub a" style="max-width:100%"><span class="who">✦ IB Money Assistant</span>You’ve spent <b>₹86,450</b> so far, ₹9,200 more than your October average. Most of the increase is <b>dining out</b>, up 38% to ₹14,820.
+    <div class="chart" style="height:80px;margin-top:8px">${[['Jun',9.1],['Jul',10.4],['Aug',9.8],['Sep',10.9],['Oct',10.7],['Nov',14.8]].map(([m,v],i)=>`<div><i class="${i===5?'hi':''}" style="height:${v/15*100}%"></i>${m}</div>`).join('')}</div>
+    <div class="xs muted" style="margin-top:6px">Based on 214 transactions in 3 linked accounts, 1–24 Nov.</div></div>
+  <div class="bub me">Where did the dining money go?</div>
+  <div class="bub a"><span class="who">✦ IB Money Assistant</span>11 weekend orders and 4 restaurant visits. BrewHouse Cafe alone was ₹3,840.</div>
+  <div class="opts" style="margin-top:auto"><div class="opt">Set a dining budget</div><div class="opt">Show all</div></div>`,'Money Assistant','20:04'),
+AI('How the answer is built',`
+  ${SEC('Understood','Question about spending change, this month vs usual')}
+  ${SEC('Computed','Month-to-date total, October average, category change')}
+  ${SEC('Grounded','Every figure is calculated from the customer’s transactions, not generated')}
+  <div class="ai-note">Figures come from a calculation layer. The language model only explains them.</div>`))},
+
+{t:'Financial Goals and Proactive Nudges',cap:'Goal planning with monthly savings target and event-driven nudges',file:'Goals_and_Nudges',
+ctl:{ai:'Plans the goal, times nudges',bank:'Customer sets and accepts the goal',sys:'PFM engine, notifications',next:'Product recommendations'},
+render:()=>MOB(`
+  <div class="card"><h3>Goal plan</h3>${KV([['Goal','Home down payment'],['Target','₹6,00,000'],['Target date','Dec 2028 (25 months)'],['Saved so far','₹1,32,000'],['Monthly saving needed','₹18,700'],['Status',OK('On track')]])}</div>
+  <div class="card f1"><h3>Nudge triggers <span class="sub">customer-approved</span></h3>
+    <div class="li">${IC('ok')}<span>Salary credited → suggest goal transfer</span></div>
+    <div class="li">${IC('ok')}<span>Category budget 80% used → alert</span></div>
+    <div class="li">${IC('ok')}<span>Bill due in 3 days → reminder</span></div>
+    <div class="li">${IC('neu')}<span>Marketing messages <span class="xs muted">· turned off by customer</span></span></div></div>`,
+PHONE(`
+  <div class="card" style="padding:10px 12px;border-radius:14px"><div class="row sb xs muted"><span class="b6" style="color:var(--ink)">Indian Bank</span><span>now</span></div><div class="sm">Salary of ₹1,42,000 received. Move ₹18,700 to your Home goal?</div></div>
+  <div class="ph-title" style="margin-top:4px">Home down payment</div>
+  <div class="big">₹1,32,000 <span class="sm muted" style="font-weight:400">of ₹6,00,000</span></div>
+  <div class="meter" style="flex:none;height:10px"><i style="width:22%;background:var(--navy)"></i></div>
+  <div class="row sb xs muted"><span>22% saved</span><span>Dec 2028</span></div>
+  <div class="bub a"><span class="who">✦ IB Money Assistant</span>Saving ₹18,700 a month keeps you on track. If you cut dining out to ₹10,000, you could reach it 3 months earlier.</div>
+  <div class="ph-btn" style="margin-top:auto">Move ₹18,700 now</div>
+  <div class="ph-btn ghost">Remind me later</div>`,'Money Assistant','09:02'),
+AI('Goal planning',`
+  ${SEC('Calculated','Monthly amount from target, date and current savings')}
+  ${SEC('Timed','Nudge sent within an hour of the salary credit')}
+  ${SEC('Personalised','Linked the goal to the dining trend found earlier')}
+  <div class="ai-note">The transfer still needs the customer’s confirmation and authentication.</div>`))},
+
+{t:'Next-Best-Action Recommendations',cap:'Contextual product suggestions with reasons and optional RM referral',file:'Next_Best_Action',
+ctl:{ai:'Selects suitable products, explains why',bank:'Customer chooses; RM on request',sys:'Product catalogue, CRM',next:'Guided banking actions'},
+render:()=>MOB(`
+  <div class="card"><h3>Signals considered</h3>
+    <div class="li">${IC('info','1')}<span>Regular salary, ₹1.42 lakh a month</span></div>
+    <div class="li">${IC('info','2')}<span>Active home goal, ₹18,700 a month</span></div>
+    <div class="li">${IC('info','3')}<span>₹1.9 lakh idle in savings for 90+ days</span></div>
+    <div class="li">${IC('info','4')}<span>No existing loans with the Bank</span></div></div>
+  <div class="card f1"><h3>Suitability checks</h3>
+    <div class="li">${IC('ok')}<span>Customer has allowed product suggestions</span></div>
+    <div class="li">${IC('ok')}<span>Products match age and income band</span></div>
+    <div class="li">${IC('ok')}<span>No more than 2 suggestions a month</span></div></div>`,
+PHONE(`
+  <div class="ph-title">Suggested for you</div>
+  <div class="acct on"><b>Recurring Deposit for your Home goal</b><div class="xs muted">Earn more than savings on your ₹18,700 a month</div><span class="tag-ai">✦ Why: active goal and regular salary</span></div>
+  <div class="acct"><b>Home loan eligibility check</b><div class="xs muted">See an indicative amount. No impact on credit score</div><span class="tag-ai">✦ Why: home goal, no existing loans</span></div>
+  <div class="bub a"><span class="who">✦ IB Money Assistant</span>Would you like to talk to a relationship manager about buying a home?</div>
+  <div class="ph-btn" style="margin-top:auto">Open Recurring Deposit</div>
+  <div class="ph-btn ghost">Request a call from an RM</div>`,'Money Assistant','09:05'),
+AI('Recommendation logic',`
+  ${SEC('Ranked','2 products out of 14 eligible, by fit with the goal')}
+  ${SEC('Explained','Each suggestion shows the reason in plain words')}
+  ${SEC('RM referral','If requested, a lead is created in CRM with the customer’s consent')}
+  <div class="ai-note">Suggestions are optional. The customer can dismiss them or turn them off.</div>`))},
+
+{t:'Guided Banking Actions',cap:'Assistant-prepared bill payment confirmed by the customer and executed by Bank systems',file:'Guided_Banking_Actions',
+ctl:{ai:'Prepares the payment details',bank:'Customer confirms; Bank authenticates and executes',sys:'BBPS, UPI/CBS, authentication',next:'Payment status shown to customer'},
+render:()=>MOB(`
+  <div class="card f1"><h3>Who does what</h3>
+    <div class="flow">
+      <div class="fs"><span class="n ai">✦</span><span><b>Assistant prepares</b><br><span class="sm ink2">Finds the biller, fetches the bill, fills the details</span></span></div>
+      <div class="fs"><span class="n cu">2</span><span><b>Customer confirms</b><br><span class="sm ink2">Checks the amount and taps Pay</span></span></div>
+      <div class="fs"><span class="n bk">3</span><span><b>Bank authenticates</b><br><span class="sm ink2">MPIN entered on the Bank’s secure screen</span></span></div>
+      <div class="fs"><span class="n bk">4</span><span><b>Bank systems execute</b><br><span class="sm ink2">Payment processed by BBPS and CBS</span></span></div>
+      <div class="fs"><span class="n bk">5</span><span><b>Status returned</b><br><span class="sm ink2">Actual result from the payment system</span></span></div>
+    </div></div>`,
+PHONE(`
+  <div class="bub me">Pay my electricity bill</div>
+  <div class="bub a" style="max-width:100%"><span class="who">✦ IB Money Assistant</span>Here is your bill. Please check and confirm.
+    <div class="card" style="margin-top:8px;padding:10px 12px">${KV([['Biller','Electricity, Bengaluru'],['Consumer no.','••••6621'],['Amount','₹2,380'],['Due','28 Nov 2026'],['From','IB Savings ••4417']])}</div></div>
+  <div class="card" style="padding:10px 12px;border:1.5px solid var(--navy)"><div class="xs muted">Bank authentication</div><div class="b6">MPIN verified ✓</div></div>
+  <div class="card" style="padding:12px;border-left:3px solid var(--ok)"><div class="row sb"><b>Payment successful</b>${OK('BBPS')}</div><div class="xs muted">Ref BBPS-26112612841 · 26 Nov, 18:42</div></div>
+  <div class="ph-btn" style="margin-top:auto">Done</div>`,'Money Assistant','18:42'),
+AI('Boundaries',`
+  <div>The assistant prepares the request. It cannot move money by itself.</div>
+  <div>Authentication and execution stay with the Bank’s existing systems and limits.</div>
+  <div>The status shown comes from the payment system, not from the AI.</div>
+  <div class="ai-note">Every assisted action is logged with the customer’s confirmation.</div>`))}
+]};
+/* ================= U5 · Auto Grievance Redressal =================
+   Sample case GRV-2026-118734 · Meera Krishnan · UPI payment ₹4,500 debited, merchant not credited */
+const CASETABS=['Home','Cases','Customers','Knowledge','Reports'];
+const IPATH=['Intake','Registered','Maker','Checker','Communication','Closed'];
+const EPATH=['Intake','Registered','Maker','Referred · TAT paused','Response received','Checker','Communication','Closed'];
+const U5FLOW=(ic,ec,def)=>`<div class="sfc" style="padding:10px 14px;display:flex;flex-direction:column;gap:8px" data-flow="${def}">
+  <div class="row sb"><span class="b6">Complaint process</span><div class="seg2"><button data-f="int" class="${def==='int'?'on':''}">Internal complaint flow</button><button data-f="ext" class="${def==='ext'?'on':''}">External-entity referral flow</button></div></div>
+  <div data-p="int" style="${def==='int'?'':'display:none'}">${PATH(IPATH,ic)}</div>
+  <div data-p="ext" style="${def==='ext'?'':'display:none'}">${PATH(EPATH,ec,ec===3||ec===4?{3:'pause'}:{})}</div></div>`;
+const U5INIT=root=>root.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{const box=b.closest('[data-flow]');box.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-p]').forEach(p=>p.style.display=p.dataset.p===b.dataset.f?'':'none');}));
+const CASEHDR=(status,owner)=>SFREC('C','#E3A21A','Case · Complaint','GRV-2026-118734 · UPI debited, merchant not credited',['Follow','Edit','Escalate'],[['Customer','Meera Krishnan'],['Category','Digital payments › UPI'],['Priority','High'],['Owner',owner],['Status',status],['TAT due','16 Dec 2026']]);
+
+const U5={id:'U5',short:'Grievance',name:'Auto Grievance Redressal',sub:'Complaint investigation and controlled resolution',steps:[
+
+{t:'Complaint Intake and Classification',cap:'AI intent analysis, classification, priority and early-resolution check on a new complaint',file:'Intake_and_Classification',init:U5INIT,
+ctl:{ai:'Classifies, sets priority, checks early fix',bank:'Customer raises complaint',sys:'Mobile Banking, email, contact centre',next:'Registration and routing'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${U5FLOW(0,0,'int')}</div>
+<div class="sfc"><h3>Complaint received <span class="xs" style="font-weight:400;color:#5C5C5C">Mobile Banking · 25 Nov 2026, 10:14</span></h3>
+  <div class="card" style="font-size:14px;line-height:1.6;background:#FAFBFC">“I paid ₹4,500 to FreshCart Grocery on 18 Nov through UPI. Money left my account but the shop says they never got it. It has been a week and nothing is back. Please fix this.”</div>
+  <div style="margin-top:12px">${KV([['Customer','Meera Krishnan · Savings ••3308'],['Channel','Mobile Banking complaint form'],['Transaction referred','UPI RRN 632915487201 · ₹4,500 · 18 Nov'],['Attachments','1 screenshot of the payment']])}</div></div>
+${AI('Classification',`
+  ${SEC('Intent','Refund of failed UPI payment')}
+  ${SEC('Category','Digital payments › UPI › Debited, beneficiary not credited')}
+  ${SEC('Priority','<span class="b b-err">High</span> · money involved, 7 days past the auto-reversal window')}
+  ${SEC('Sentiment','Frustrated')}
+  ${SEC('Early-resolution check','<span class="b b-warn">! Not possible</span> · no reversal on record, needs investigation')}
+  <div class="ai-note">The customer sees the category in plain words and can correct it.</div>`)}`,'grid-template-columns:1fr 420px;grid-template-rows:auto minmax(0,1fr)')},
+
+{t:'Complaint Registration and Routing',cap:'Complaint registration with duplicate check, acknowledgement and category-based Maker assignment',file:'Registration_and_Routing',init:U5INIT,
+ctl:{ai:'Checks duplicates, routes to Maker',bank:'Maker queue receives the case',sys:'CRM, SMS/email',next:'Maker investigation'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${CASEHDR('Registered','Digital Payments · Maker queue')}</div>
+<div style="grid-column:1/-1">${U5FLOW(1,1,'int')}</div>
+<div class="sfc"><h3>Registration checks</h3>
+  <div class="li">${IC('ok')}<span>Reference created: GRV-2026-118734</span></div>
+  <div class="li">${IC('ok')}<span>Duplicate check: no open complaint for this RRN</span></div>
+  <div class="li">${IC('info')}<span>Related: chat enquiry on 21 Nov, linked to this case</span></div>
+  <div class="li">${IC('ok')}<span>Acknowledgement sent by SMS and email, 10:15</span></div>
+  <div class="li">${IC('ok')}<span>TAT clock started · 21 days · due 16 Dec</span></div></div>
+<div class="sfc"><h3>Routing</h3>${KV([['Rule','Digital payments › UPI → Digital Payments Cell'],['Maker assigned','R. Senthil, Digital Payments Cell'],['Checker','P. Kavitha, Deputy Manager'],['Queue load','14 open cases · within capacity']])}
+  <div class="card" style="margin-top:12px;background:#FAFBFC"><div class="xs muted">Acknowledgement sent</div><div class="sm">“We have registered your complaint GRV-2026-118734. We will update you by 16 Dec 2026.”</div></div></div>
+${AI('Routing agent',`<div>Matched the category to the Bank’s routing table and picked the Maker with capacity.</div><div>Linked the earlier chat so the Maker sees the full history.</div><div class="ai-note">Routing rules are configured by the Bank and can be changed without retraining.</div>`)}`,'grid-template-columns:1fr 1fr 360px;grid-template-rows:auto auto minmax(0,1fr)')},
+
+{t:'AI-Assisted Maker Investigation',cap:'Maker investigation with transaction evidence, policy references, root cause and draft resolution',file:'Maker_Investigation',init:U5INIT,
+ctl:{ai:'Gathers evidence, finds root cause, drafts',bank:'Maker reviews and edits findings',sys:'UPI switch, CBS, NPCI status',next:'Checker review'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${U5FLOW(2,2,'int')}</div>
+<div class="sfc" style="padding:0"><div class="b6 lg" style="padding:12px 14px">Transaction evidence</div>
+  <table class="sf-t">
+    <tr><th>Source</th><th>Record</th><th>Finding</th></tr>
+    <tr><td>CBS</td><td>Debit ₹4,500 · 18 Nov 19:42</td><td>${OK('Debit posted')}</td></tr>
+    <tr><td>UPI switch log</td><td>RRN 632915487201</td><td>${WARN('Response timed out')}</td></tr>
+    <tr><td>NPCI status check</td><td>Credit not confirmed by beneficiary bank</td><td>${ERR('Failed')}</td></tr>
+    <tr><td>Reconciliation report</td><td>18 Nov cycle</td><td>${ERR('Reversal not posted')}</td></tr>
+    <tr><td>Customer screenshot</td><td>Shows “Payment pending”</td><td>${OK('Consistent')}</td></tr>
+  </table>
+  <div style="padding:12px 14px"><div class="b6" style="margin-bottom:6px">Policy references</div><div class="sm ink2">Bank policy on failed digital transactions (in line with RBI TAT harmonisation for failed transactions): auto-reversal by T+1; compensation of ₹100 per day of delay beyond that.</div></div></div>
+${AI('Investigation findings',`
+  ${SEC('Root cause','The UPI request timed out. The credit failed, but the reversal was missed in the 18 Nov reconciliation. Bank-side exception.')}
+  ${SEC('Suggested action','Reverse ₹4,500 and pay ₹600 compensation (6 days × ₹100).')}
+  ${SEC('Draft resolution','“We found the payment failed and the amount was not returned in time. We have reversed ₹4,500 and credited ₹600 as compensation for the delay.”')}
+  <div class="row"><span class="sfb">Edit draft</span><span class="sfb brand">Submit to Checker</span></div>
+  <div class="ai-note">The Maker reviews every finding. Submitting records the Maker as the author.</div>`)}`,'grid-template-columns:1fr 440px;grid-template-rows:auto minmax(0,1fr)')},
+
+{t:'Checker Review and Decision',cap:'Checker validation of evidence and Maker findings with controlled decision options',file:'Checker_Review',init:root=>{U5INIT(root);const st=root.querySelector('#u5st'),bs=root.querySelectorAll('[data-c]');const m={ap:['Approved','P. Kavitha · 26 Nov 2026, 11:20',''],rt:['Returned to Maker','Reason recorded · TAT keeps running','ret'],ri:['Customer information requested','Request sent · TAT keeps running','ret']};bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=m[b.dataset.c];st.className='stamp '+v[2];st.innerHTML=`${v[0]}<small>${v[1]}</small>`;}));},
+ctl:{ai:'Checks completeness of the case',bank:'Checker approves, returns or asks customer',sys:'CRM, CBS',next:'Customer communication'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${CASEHDR('Checker review','P. Kavitha, Checker')}</div>
+<div style="grid-column:1/-1">${U5FLOW(3,5,'int')}</div>
+<div class="sfc"><h3>Maker submission · R. Senthil</h3>${KV([['Root cause','Reversal missed in reconciliation'],['Action','Reverse ₹4,500 + ₹600 compensation'],['Evidence','5 records attached'],['Submitted','26 Nov, 10:02']])}
+  <div style="margin-top:14px"></div>${AI('Completeness check',`<div class="li">${IC('ok')}<span>All evidence linked to the finding</span></div><div class="li">${IC('ok')}<span>Compensation matches policy</span></div><div class="li">${IC('ok')}<span>Draft reply answers the complaint</span></div>`)}</div>
+${BANK('Checker decision',`<div class="sm ink2">Checker has reviewed the evidence and the Maker’s findings.</div>
+  <div class="row wrapx"><button class="cb okb on" data-c="ap">Approve</button><button class="cb" data-c="rt">Return to Maker</button><button class="cb" data-c="ri">Request customer information</button></div>
+  <div id="u5st" class="stamp">Approved<small>P. Kavitha · 26 Nov 2026, 11:20</small></div>
+  <div class="xs muted">Reversal and compensation are posted by CBS only after this approval.</div>`,'Authorised decision')}`,'grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr)')},
+
+{t:'Customer Communication and IO Review',cap:'Approved resolution sent to customer, with recategorisation and conditional Internal Ombudsman review',file:'Communication_and_IO_Review',init:U5INIT,
+ctl:{ai:'Sends approved reply, applies IO rule',bank:'IO reviews only when the rule applies',sys:'CBS, SMS/email, CRM',next:'Closure'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${U5FLOW(4,6,'int')}</div>
+<div class="sfc"><h3>Resolution sent to customer</h3>
+  <div class="card" style="font-size:14px;line-height:1.6;background:#FAFBFC">Dear Meera, your UPI payment of ₹4,500 on 18 Nov failed and was not returned in time. We have reversed ₹4,500 to your account ••3308 and credited ₹600 as compensation for the delay. We apologise for the inconvenience. Ref GRV-2026-118734.</div>
+  <div class="li" style="margin-top:10px">${IC('ok')}<span>CBS reversal ₹4,500 and compensation ₹600 posted</span><span class="r">${OK('26 Nov 11:24')}</span></div>
+  <div class="li">${IC('ok')}<span>SMS and email delivered</span><span class="r">${OK('11:25')}</span></div>
+  <div class="li">${IC('ok')}<span>Category confirmed: no recategorisation needed</span></div></div>
+<div class="col">
+  <div class="sfc"><h3>Internal Ombudsman review</h3>
+    <div class="sm ink2" style="margin-bottom:8px">Rule: IO review is required when a complaint is rejected or only partly resolved.</div>
+    <div class="li">${IC('ok')}<span>This complaint: fully resolved in the customer’s favour</span></div>
+    <div style="margin-top:8px">${B('neu','IO review not required')}</div>
+    <div class="card" style="margin-top:10px;padding:8px 10px;background:#FAFBFC"><div class="xs muted">If partly resolved</div><div class="sm">Case would go to the IO before the reply is sent.</div></div></div>
+  ${AI('Communication agent',`<div>Sent the reply only after Checker approval, in the customer’s chosen channels.</div><div>Applied the IO rule automatically.</div>`)}
+</div>`,'grid-template-columns:1fr 420px;grid-template-rows:auto minmax(0,1fr)')},
+
+{t:'External Referral and TAT Management',cap:'Variation: external-entity referral with TAT pause and resumption under Bank-approved clock rules',file:'External_Referral_and_TAT',init:U5INIT,
+ctl:{ai:'Dispatches referral, manages TAT clock',bank:'Approved clock rules; Maker resumes',sys:'NPCI dispute system, CRM',next:'Back to Bank review'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${U5FLOW(3,4,'ext')}</div>
+<div class="sfc" style="grid-column:1/-1"><h3>TAT clock · same complaint, if the beneficiary bank must confirm <span class="xs" style="font-weight:400;color:#5C5C5C">21-day TAT</span></h3>
+  <div class="tat"><div style="flex:2;background:#014486">Running · 2 days</div><div style="flex:4;background:#E3A21A;color:#3A2A00">Paused · 4 days · awaiting beneficiary bank</div><div style="flex:3;background:#014486">Running · 3 days</div><div style="flex:12;background:#E5E8EC;color:#5C5C5C">Remaining · 16 days</div></div>
+  <div style="display:flex;margin-top:6px" class="xs muted"><span style="flex:2">25 Nov · registered</span><span style="flex:4">27 Nov · referred, clock paused</span><span style="flex:3">01 Dec · resumed</span><span style="flex:12;text-align:right">Due 20 Dec (was 16 Dec)</span></div></div>
+<div class="sfc"><h3>Referral log</h3>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#014486">1</span><span><b>27 Nov · Referral dispatched</b><br><span class="sm ink2">To beneficiary bank via NPCI dispute system · Ref DRC-88213</span></span></div>
+    <div class="it"><span class="dot2" style="background:#E3A21A">||</span><span><b>27 Nov · TAT paused</b><br><span class="sm ink2">Approved rule: external entity response pending</span></span></div>
+    <div class="it"><span class="dot2" style="background:#E3A21A">…</span><span><b>29 Nov · Reminder sent</b><br><span class="sm ink2">Automatic, per referral SLA</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">▶</span><span><b>01 Dec · Response received, TAT resumed</b><br><span class="sm ink2">Credit not received. Returned to Maker for Bank review</span></span></div>
+  </div></div>
+<div class="sfc"><h3>Clock rules</h3>
+  <div class="li">${IC('ok')}<span>Pauses: awaiting response from an external entity under an approved rule</span></div>
+  <div class="li">${IC('err','✕')}<span>Does not pause: waiting for the customer’s documents</span></div>
+  <div class="li">${IC('err','✕')}<span>Does not pause: internal Maker or Checker queues</span></div>
+  <div class="li">${IC('ok')}<span>Every pause and resume logged with reason</span></div></div>
+${AI('TAT agent',`<div>Paused the clock only because an approved rule applied.</div><div>Chased the external entity and resumed the clock the moment it replied.</div><div class="ai-note">Total and effective TAT are both kept for reporting.</div>`)}`,'grid-template-columns:1fr 1fr 340px;grid-template-rows:auto auto minmax(0,1fr)')},
+
+{t:'Complaint Closure and Audit',cap:'Complaint closure with final outcome, approvals, TAT and complete case history',file:'Closure_and_Audit',init:U5INIT,
+ctl:{ai:'Compiles audit trail, closes case',bank:'Closure after approved resolution',sys:'CRM, MIS reporting',next:'Case closed, included in MIS'},
+render:()=>SF('Grievance Redressal',CASETABS,1,`
+<div style="grid-column:1/-1">${CASEHDR('Closed','R. Senthil, Maker')}</div>
+<div style="grid-column:1/-1">${U5FLOW(6,8,'int')}</div>
+<div class="sfc"><h3>Outcome</h3>${KV([['Result','Resolved in customer’s favour'],['Amount returned','₹4,500 + ₹600 compensation'],['Approved by','P. Kavitha, Checker'],['IO review','Not required'],['Customer informed','26 Nov, 11:25']])}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div class="card" style="padding:9px 12px"><div class="xs muted">Total TAT</div><div class="b6 lg">2 days</div></div><div class="card" style="padding:9px 12px"><div class="xs muted">Effective TAT</div><div class="b6 lg">2 days</div><div class="xs muted">no pause applied</div></div></div></div>
+<div class="sfc"><h3>Case history</h3>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#0176D3">1</span><span><b>25 Nov 10:14</b> · Complaint received, AI classified</span></div>
+    <div class="it"><span class="dot2" style="background:#0176D3">2</span><span><b>25 Nov 10:15</b> · Registered, acknowledged, routed to Maker</span></div>
+    <div class="it"><span class="dot2" style="background:#0176D3">3</span><span><b>26 Nov 10:02</b> · Maker submitted findings</span></div>
+    <div class="it"><span class="dot2" style="background:#014486">4</span><span><b>26 Nov 11:20</b> · Checker approved</span></div>
+    <div class="it"><span class="dot2" style="background:#0176D3">5</span><span><b>26 Nov 11:24</b> · Reversal and compensation posted</span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>26 Nov 11:30</b> · Closed</span></div>
+  </div></div>
+${AI('Audit pack',`<div>Every step is stored with the user, time, evidence and decision.</div><div>Root cause tagged for MIS: reconciliation exception.</div><div class="ai-note">Repeated root causes are reported to the operations team.</div>`)}`,'grid-template-columns:1fr 1fr 340px;grid-template-rows:auto auto minmax(0,1fr)')}
+]};
+/* ================= U6 · Agentic STR =================
+   Sample case: AML-CASE-2026-0912 · Shree Balaji Traders, current account ••5521, Madurai */
+const AMLC='AML › Cases › AML-CASE-2026-0912';
+const FN={
+ cash:{x:20,y:40,t:'Cash deposits',s:'14 deposits · ₹6.72 L',c:'#9A5800',rows:[['02 Nov','Cash, Madurai Main','₹49,000'],['02 Nov','Cash, Anna Nagar','₹48,500'],['03 Nov','Cash, KK Nagar','₹49,000'],['04 Nov','Cash, Madurai Main','₹49,500'],['… 10 more','5 branches in total','₹4.76 L']],note:'Each deposit just below ₹50,000, the PAN-quoting threshold.'},
+ upi:{x:20,y:250,t:'UPI credits',s:'38 credits · ₹2.10 L',c:'#45526A',rows:[['01–20 Nov','38 payers, mostly small amounts','₹2.10 L']],note:'Consistent with retail sales. Low risk on its own.'},
+ acct:{x:320,y:145,t:'Shree Balaji Traders',s:'CA ••5521 · subject',c:'#0B3A6E',rows:[['Opened','Mar 2024, Madurai Main',''],['Declared turnover','₹3 L a month',''],['Nov credits','₹8.82 L',''],['Nov debits','₹8.61 L',''],['Balance on 21 Nov','₹21,400','']],note:'Nov credits are nearly 3× declared turnover. 97% moved out within 48 hours.'},
+ g:{x:620,y:20,t:'Ganesh Enterprises',s:'Other bank ••1180',c:'#B42318',rows:[['05 Nov','RTGS out','₹2.40 L'],['12 Nov','RTGS out','₹1.95 L']],note:'Same registered mobile as Sri Murugan Agencies.'},
+ m:{x:620,y:145,t:'Sri Murugan Agencies',s:'IB ••4402',c:'#B42318',rows:[['06 Nov','NEFT out','₹1.80 L'],['13 Nov','NEFT out','₹1.70 L']],note:'Opened Aug 2025. Same address as Ganesh Enterprises.'},
+ v:{x:620,y:270,t:'V. Saravanan',s:'Individual ••9917',c:'#45526A',rows:[['10 Nov','IMPS out','₹45,000'],['18 Nov','IMPS out','₹31,000']],note:'Declared as the proprietor’s brother. Lower risk.'},
+ k:{x:940,y:85,t:'R. Kumar',s:'Other bank ••3075',c:'#B42318',rows:[['06 Nov','From Ganesh (other bank)','₹2.30 L'],['14 Nov','From Sri Murugan','₹3.30 L']],note:'Second-hop beneficiary of both related entities.'}};
+const FE=[['cash','acct','₹6.72 L'],['upi','acct','₹2.10 L'],['acct','g','₹4.35 L'],['acct','m','₹3.50 L'],['acct','v','₹0.76 L'],['g','k','₹2.30 L'],['m','k','₹3.30 L']];
+function fgraph(sel){
+  const W=200,H=60;const cx=n=>FN[n].x+W/2,cy=n=>FN[n].y+H/2;
+  let s=`<svg viewBox="0 0 1160 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif">`;
+  s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7D8CA3"/></marker></defs>`;
+  FE.forEach(([a,b,l])=>{const x1=FN[a].x+W,y1=cy(a),x2=FN[b].x,y2=cy(b),mx=(x1+x2)/2;const red=FN[b].c==='#B42318';
+    s+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${red?'#D9827A':'#9AA8BA'}" stroke-width="${red?2.5:2}" marker-end="url(#ar)"/>`;
+    s+=`<rect x="${mx-34}" y="${(y1+y2)/2-11}" width="68" height="22" rx="5" fill="#fff" stroke="#E1E6EE"/><text x="${mx}" y="${(y1+y2)/2+4}" text-anchor="middle" font-size="12" font-weight="600" fill="#14213D">${l}</text>`;});
+  Object.entries(FN).forEach(([k,n])=>{const on=k===sel;
+    s+=`<g data-n="${k}" style="cursor:pointer"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="9" fill="${on?n.c:'#fff'}" stroke="${n.c}" stroke-width="${on?2:1.5}"/>
+    <text x="${n.x+12}" y="${n.y+25}" font-size="14" font-weight="600" fill="${on?'#fff':'#14213D'}">${n.t}</text><text x="${n.x+12}" y="${n.y+44}" font-size="12" fill="${on?'#E6ECF5':'#5A6578'}">${n.s}</text></g>`;});
+  return s+'</svg>';
+}
+const fdetail=k=>{const n=FN[k];return `<div class="row sb"><span class="b6 lg">${n.t}</span><span class="sm muted">${n.s}</span></div>
+  <table class="tbl" style="margin-top:8px">${n.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="b6" style="text-align:right">${r[2]}</td></tr>`).join('')}</table>
+  <div class="flag ${n.c==='#B42318'?'err':n.c==='#9A5800'?'':'info'}" style="margin-top:10px">${n.note}</div>`;};
+
+const U6={id:'U6',short:'STR',name:'Agentic STR',sub:'AML analyst investigation and compliance workbench',steps:[
+
+{t:'AML Alert Intake',cap:'Alerts received from the Bank’s existing AML and fraud-monitoring systems',file:'AML_Alert_Intake',
+ctl:{ai:'Ingests and normalises alerts',bank:'AML system generates alerts',sys:'AML system, FRM, CBS',next:'AI screening and prioritisation'},
+render:()=>WIN('AML Investigation Workbench','AML › Alert queue',`
+<div class="card" style="padding:0">
+  <div class="row sb" style="padding:12px 16px"><span class="b6 lg">Incoming alerts · 21 Nov 2026</span><div class="row">${B('info','46 new')}${PLAN('Source: Bank AML system')}</div></div>
+  <table class="tbl">
+    <tr><th>Alert ID</th><th>Source</th><th>Scenario</th><th>Customer</th><th>Amount</th><th>Received</th><th>Status</th></tr>
+    <tr class="hl-row"><td class="mono">AL-552107</td><td>AML system</td><td>Cash deposits just below threshold</td><td>Shree Balaji Traders</td><td>₹6.72 L</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr class="hl-row"><td class="mono">AL-552108</td><td>AML system</td><td>Rapid movement of funds</td><td>Shree Balaji Traders</td><td>₹8.61 L</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552112</td><td>AML system</td><td>High value vs profile</td><td>K. Anbu</td><td>₹12.0 L</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552119</td><td>FRM</td><td>New payee, large transfer</td><td>J. Deepika</td><td>₹2.4 L</td><td>21 Nov 06:12</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552131</td><td>AML system</td><td>Dormant account reactivated</td><td>M. Selvam</td><td>₹3.1 L</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552140</td><td>AML system</td><td>Cash deposits just below threshold</td><td>Arul Stores</td><td>₹1.9 L</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552144</td><td>AML system</td><td>Multiple accounts, same mobile</td><td>Sri Murugan Agencies</td><td>–</td><td>21 Nov 06:00</td><td>${B('info','New')}</td></tr>
+    <tr><td class="mono">AL-552150</td><td>FRM</td><td>Unusual foreign inward remittance</td><td>P. Raghu</td><td>₹4.8 L</td><td>21 Nov 06:20</td><td>${B('info','New')}</td></tr>
+    <tr><td colspan="7" class="sm muted">… 38 more alerts</td></tr>
+  </table>
+</div>
+${AI('Intake agent',`${SEC('Received','46 alerts from 2 systems')}${SEC('Normalised','Common format: customer, scenario, amount, period')}${SEC('Grouped','3 alerts link to the same customer network')}<div class="ai-note">Alert generation stays with the Bank’s existing AML and fraud systems.</div>`)}`,'grid-template-columns:1fr 360px','AN')},
+
+{t:'AI Screening and Prioritisation',cap:'AI screening of all alerts with typology indicators, risk category and priority',file:'Screening_and_Prioritisation',
+ctl:{ai:'Screens every alert, suggests priority',bank:'Analyst picks the case to investigate',sys:'AML system, CBS, KYC',next:'Investigation and tracing'},
+render:()=>WIN('AML Investigation Workbench','AML › Screening',`
+<div class="row" style="grid-column:1/-1;gap:12px">${[['High','6','err'],['Medium','15','warn'],['Low','17','info'],['Likely false positive','8','neu']].map(([a,b,c])=>`<div class="card" style="display:flex;align-items:center;gap:12px;padding:10px 16px;min-width:220px"><span class="ic ${c}" style="width:32px;height:32px;border-radius:16px;font-size:14px">${b}</span><span class="b6">${a}</span></div>`).join('')}</div>
+<div class="card" style="padding:0">
+  <table class="tbl">
+    <tr><th>Case</th><th>Customer</th><th>Typology indicators</th><th>AI risk</th><th>Suggested priority</th><th></th></tr>
+    <tr class="hl-row"><td class="mono">AML-CASE-0912<br><span class="xs muted">3 alerts</span></td><td class="b5">Shree Balaji Traders</td><td>Structuring · rapid pass-through · linked entities</td><td><span class="sev h">High</span></td><td>1 · investigate today</td><td><span class="cb pri">Open case</span></td></tr>
+    <tr><td class="mono">AML-CASE-0915</td><td class="b5">K. Anbu</td><td>Value far above profile</td><td><span class="sev h">High</span></td><td>2</td><td><span class="cb">Open</span></td></tr>
+    <tr><td class="mono">AML-CASE-0918</td><td class="b5">P. Raghu</td><td>Inward remittance, unclear purpose</td><td><span class="sev m">Medium</span></td><td>3</td><td><span class="cb">Open</span></td></tr>
+    <tr><td class="mono">AML-CASE-0921</td><td class="b5">M. Selvam</td><td>Dormant reactivation</td><td><span class="sev m">Medium</span></td><td>4</td><td><span class="cb">Open</span></td></tr>
+    <tr><td class="mono">AML-CASE-0927</td><td class="b5">Arul Stores</td><td>Cash below threshold, matches seasonal pattern</td><td><span class="sev l">Low</span></td><td>Likely false positive</td><td><span class="cb">Review</span></td></tr>
+  </table>
+</div>
+${AI('Screening agent',`${SEC('Screened','46 of 46 alerts, none skipped')}${SEC('Why AML-CASE-0912 is first','Three separate alerts point to one network. Deposits sit just below a reporting threshold and leave within 48 hours.')}${SEC('Likely false positives','8 alerts match the customer’s known seasonal pattern. They still need an analyst to close them.')}<div class="ai-note">The AI suggests priority. Analysts decide what to investigate and close.</div>`)}`,'grid-template-columns:1fr 380px;grid-template-rows:auto minmax(0,1fr)','AN')},
+
+{t:'Investigation and Transaction Tracing',cap:'Interactive fund-flow graph with linked counterparties and transaction chronology',file:'Fund_Flow_Tracing',
+init:root=>{const g=root.querySelector('#u6g'),d=root.querySelector('#u6d');const bind=()=>g.querySelectorAll('[data-n]').forEach(n=>n.addEventListener('click',()=>{g.innerHTML=fgraph(n.dataset.n);d.innerHTML=fdetail(n.dataset.n);bind();}));bind();},
+ctl:{ai:'Traces funds across accounts',bank:'Analyst explores the network',sys:'CBS, payment systems',next:'Entity correlation'},
+render:()=>WIN('AML Investigation Workbench',AMLC+' › Fund flow',`
+<div class="card" style="display:flex;flex-direction:column">
+  <div class="row sb"><h3 class="h3" style="margin:0">Fund flow · 1–21 Nov 2026 <span class="sub">Select an account to see its transactions</span></h3><div class="row">${B('err','Linked to related entities')}${B('neu','Other flows')}</div></div>
+  <div id="u6g" class="f1" style="min-height:0;padding:10px 0">${fgraph('acct')}</div>
+  <div class="b6 sm" style="margin-bottom:6px">Chronology</div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${[['02–04 Nov','Cash deposits begin, 5 branches'],['05 Nov','₹2.40 L RTGS to Ganesh'],['06 Nov','Ganesh pays R. Kumar ₹2.30 L'],['12–13 Nov','₹3.65 L out to Ganesh, Sri Murugan'],['14 Nov','Sri Murugan pays R. Kumar'],['21 Nov','Balance ₹21,400']].map(([a,b])=>`<div class="card" style="padding:8px 10px"><div class="xs b6" style="color:var(--navy)">${a}</div><div class="xs ink2">${b}</div></div>`).join('')}</div>
+</div>
+<div class="col">
+  <div class="card" id="u6d">${fdetail('acct')}</div>
+  ${AI('Tracing agent',`<div>Followed money 2 hops out from the subject account.</div><div>97% of November credits left within 48 hours.</div><div>Both related entities pay the same person, R. Kumar.</div>`)}
+</div>`,'grid-template-columns:1fr 380px','AN')},
+
+{t:'Entity Correlation and Evidence',cap:'Correlation of associated accounts and entities with supporting evidence dossier',file:'Entity_Correlation',
+ctl:{ai:'Links entities, builds the dossier',bank:'Analyst verifies each link',sys:'CBS, KYC, CKYC, MCA/GST',next:'Investigation summary'},
+render:()=>WIN('AML Investigation Workbench',AMLC+' › Entities',`
+<div class="card" style="padding:0">
+  <div class="b6 lg" style="padding:12px 16px">Associated accounts and entities</div>
+  <table class="tbl">
+    <tr><th>Entity</th><th>Link to subject</th><th>Shared attribute</th><th>Verified</th></tr>
+    <tr><td class="b5">Ganesh Enterprises</td><td>Received ₹4.35 L</td><td>Mobile ••4471 same as Sri Murugan</td><td>${OK()}</td></tr>
+    <tr><td class="b5">Sri Murugan Agencies</td><td>Received ₹3.50 L</td><td>Address: 14 East Masi St, same as Ganesh</td><td>${OK()}</td></tr>
+    <tr><td class="b5">R. Kumar</td><td>Second-hop beneficiary</td><td>Receives from both entities</td><td>${PEND('Other bank KYC')}</td></tr>
+    <tr><td class="b5">V. Saravanan</td><td>Received ₹0.76 L</td><td>Declared as proprietor’s brother</td><td>${OK()}</td></tr>
+    <tr><td class="b5">Device ID ••A92F</td><td>Used for net banking</td><td>Same device for subject and Sri Murugan</td><td>${OK()}</td></tr>
+  </table>
+  <div style="padding:12px 16px;border-top:1px solid var(--line2)"><div class="b6" style="margin-bottom:8px">Patterns found</div><div class="row wrapx">${B('err','Structuring below ₹50,000')}${B('err','Pass-through within 48 hours')}${B('err','Common control: mobile, address, device')}${B('warn','Turnover 3× declared')}</div></div>
+</div>
+<div class="col">
+  <div class="card"><h3>Evidence dossier <span class="sub">12 items</span></h3>
+    ${[['Account statements, 3 accounts','ok'],['14 cash deposit slips','ok'],['RTGS / NEFT messages','ok'],['KYC files of subject and entities','ok'],['GST returns, Shree Balaji Traders','ok'],['Net banking device logs','ok'],['KYC of R. Kumar (other bank)','info']].map(([a,k])=>`<div class="li">${IC(k)}<span>${a}</span><span class="r xs muted">${k==='ok'?'Attached':'Requested'}</span></div>`).join('')}</div>
+  ${AI('Correlation agent',`<div>Matched KYC, contact and device data across accounts. Every link cites its source record.</div>`)}
+</div>`,'grid-template-columns:1fr 400px','AN')},
+
+{t:'AI Investigation Summary',cap:'AI-consolidated chronology, findings, typologies and outstanding evidence gaps',file:'Investigation_Summary',
+ctl:{ai:'Consolidates findings into a summary',bank:'Analyst reviews the summary',sys:'Case management, evidence store',next:'Analyst disposition'},
+render:()=>WIN('AML Investigation Workbench',AMLC+' › Summary',`
+<div class="card"><h3>Chronology</h3>
+  <div class="flow">${[['Mar 2024','Account opened. Declared turnover ₹3 L a month.'],['02–20 Nov','14 cash deposits of ₹48,500–49,500 at 5 branches, total ₹6.72 L.'],['05–13 Nov','₹7.85 L moved to Ganesh Enterprises and Sri Murugan Agencies.'],['06–14 Nov','Both entities pay ₹5.60 L to R. Kumar.'],['21 Nov','Balance falls to ₹21,400. Alerts raised.']].map(([a,b],i)=>`<div class="fs"><span class="n cu">${i+1}</span><span><b>${a}</b><br><span class="sm ink2">${b}</span></span></div>`).join('')}</div></div>
+${AI('Investigation summary',`
+  ${SEC('Key findings','Cash is placed in amounts just under the PAN threshold across several branches, then quickly moved through two entities under common control to one individual.')}
+  ${SEC('Typologies','<div class="row wrapx">'+B('err','Structuring')+B('err','Layering via related entities')+B('err','Pass-through account')+'</div>')}
+  ${SEC('Business justification','Not supported: November credits are about 3× the declared turnover and GST returns.')}
+  ${SEC('Evidence gaps','<div class="li">'+IC('warn')+'<span>KYC of R. Kumar from the other bank</span></div><div class="li">'+IC('warn')+'<span>Customer explanation not yet sought</span></div>')}
+  <div class="ai-note">Each statement links to the transactions and records behind it.</div>`)}`,'grid-template-columns:1fr 1fr','AN')},
+
+{t:'Analyst Review and Disposition',cap:'AI-recommended disposition with the analyst’s recorded decision',file:'Analyst_Disposition',
+init:root=>{const bs=root.querySelectorAll('[data-o]'),st=root.querySelector('#u6st');const m={str:['Escalated for STR consideration','A. Natarajan · 22 Nov 2026, 15:10',''],inv:['Further investigation','Due date set · audit logged','ret'],fp:['Closed as false positive','Reason mandatory · audit logged','rej']};bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.style.outline='');b.style.outline='3px solid rgba(11,58,110,.35)';const v=m[b.dataset.o];st.className='stamp '+v[2];st.innerHTML=`${v[0]}<small>${v[1]}</small>`;}));},
+ctl:{ai:'Recommends a disposition',bank:'Analyst records the decision',sys:'Case management, audit log',next:'STR draft for review'},
+render:()=>WIN('AML Investigation Workbench',AMLC+' › Disposition',`
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+  <button class="card" data-o="inv" style="text-align:left;cursor:pointer;font:inherit"><div class="b6 lg">Further investigation</div><div class="sm ink2" style="margin-top:4px">Wait for R. Kumar’s KYC and the customer’s explanation.</div></button>
+  <button class="card" data-o="str" style="text-align:left;cursor:pointer;font:inherit;border:2px solid var(--teal)"><div class="row sb"><span class="b6 lg">Escalate for STR consideration</span>${AIB('Recommended')}</div><div class="sm ink2" style="margin-top:4px">Grounds of suspicion are formed. Remaining gaps do not change the pattern.</div></button>
+  <button class="card" data-o="fp" style="text-align:left;cursor:pointer;font:inherit"><div class="b6 lg">Close as false positive</div><div class="sm ink2" style="margin-top:4px">Not supported by the evidence.</div></button>
+</div>
+${AI('Why the AI recommends escalation',`<div class="li">${IC('info','1')}<span>Three typologies present together</span></div><div class="li">${IC('info','2')}<span>Common control across entities is verified</span></div><div class="li">${IC('info','3')}<span>No business reason fits the volumes</span></div><div class="ai-note">This is a recommendation. Only the analyst can record a disposition.</div>`)}
+${BANK('Analyst decision · A. Natarajan',`<div class="sm ink2">Reviewed the summary, the fund flow and 12 evidence items.</div>
+  <div class="card" style="padding:9px 12px;font-size:13px">“Agree with escalation. Structuring and pass-through pattern clear. R. Kumar’s KYC to be added when received.”</div>
+  <div id="u6st" class="stamp">Escalated for STR consideration<small>A. Natarajan · 22 Nov 2026, 15:10</small></div>`,'Analyst decision')}`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','AN')},
+
+{t:'STR Narrative and Principal Officer Review',cap:'AI-drafted STR for review, with mandatory checks and Principal Officer approval before filing',file:'STR_Draft_and_PO_Review',
+ctl:{ai:'Drafts STR narrative, runs checks',bank:'Principal Officer approves and files',sys:'Case management, FINnet (manual filing)',next:'Filing by Principal Officer'},
+render:()=>WIN('AML Investigation Workbench',AMLC+' › STR draft',`
+<div class="col" style="gap:0;min-height:0">
+  <div class="doc-bar"><b class="b5" style="color:var(--ink)">Suspicious Transaction Report · Draft v2</b>${B('ai','✦ AI-drafted, analyst-edited')}<span style="margin-left:auto">Not filed</span></div>
+  <div class="doc f1" style="border-radius:0 0 8px 8px;font-size:13px;line-height:1.6">
+    <span class="wm">DRAFT</span>
+    <h4>Grounds of suspicion</h4><div class="dsub">Shree Balaji Traders · CA ••5521 · Madurai Main</div>
+    <p><b>Summary.</b> Between 2 and 20 November 2026, 14 cash deposits of ₹48,500 to ₹49,500 were made at five branches, totalling ₹6.72 lakh. Each was below the amount at which PAN must be quoted.</p>
+    <p style="margin-top:6px"><b>Movement of funds.</b> Within 48 hours, ₹7.85 lakh was transferred to Ganesh Enterprises and Sri Murugan Agencies, which share a mobile number, an address and a net banking device with the subject. Both entities then paid ₹5.60 lakh to one individual, R. Kumar.</p>
+    <p style="margin-top:6px"><b>Profile mismatch.</b> Credits in November were about three times the declared monthly turnover and are not supported by GST returns.</p>
+    <p style="margin-top:6px"><b>Suspicion.</b> The pattern indicates structuring and layering through related entities.</p>
+    <p style="margin-top:8px;font-size:11.5px;color:#555">Annexures: 12 evidence items from the case dossier.</p>
+  </div>
+</div>
+<div class="col">
+  <div class="card"><h3>Mandatory checks</h3>
+    ${['All mandatory fields complete','Transactions match the evidence','Related accounts listed','Narrative states grounds of suspicion','No tipping-off: customer not informed'].map(a=>`<div class="li">${IC('ok')}<span>${a}</span></div>`).join('')}</div>
+  ${BANK('Review and approval',`<div class="li">${IC('ok')}<span><b>Analyst</b> · A. Natarajan · edited and submitted</span></div>
+    <div class="li">${IC('info')}<span><b>Principal Officer</b> · S. Ramanathan · review pending</span></div>
+    <div class="row"><span class="cb pri">Approve for filing</span><span class="cb">Return with comments</span></div>
+    <div class="flag info" style="margin-top:4px"><b>Filing hand-off</b>After approval, the Principal Officer files the STR with FIU-IND. Nothing is submitted automatically.</div>`,'Principal Officer')}
+  ${AI('Drafting agent',`<div>Wrote the narrative from verified findings only and linked each fact to evidence.</div>`)}
+</div>`,'grid-template-columns:1fr 440px','AN')}
+]};
+</script>
+<script>
 /* ===== Shared helpers ===== */
 const W2=(app,crumb,body,style,user,bar)=>WIN(app,crumb,body,style,user).replace('class="win-bar"',`class="win-bar" style="background:${bar}"`);
 const LINE=(vals,labels,{h=150,col='#0B3A6E',fill='rgba(11,58,110,.08)',unit=''}={})=>{const w=600,p=26,mx=Math.max(...vals)*1.15,mn=0;
@@ -835,7 +1988,8 @@ render:()=>W2('Fraud Monitoring Console','Monitoring › November 2026',`
 <script>
 /* Use cases still to be built in the next stage: shown in the navigation, not yet selectable */
 const LATER=[];
-const UC=[F1,F2,F3,F4,F5];
+const UC=[U1,U2,U3,U4,U5,U6,F1,F2,F3,F4,F5];
+const GROUPS={U1:"RFP ask · U1–U6",F1:"Next 5 · prioritised, outside-in view"};
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),scaleEl=$('#scale'),wrap=$('#wrap');
 let cu=0,cs=0;
@@ -861,13 +2015,13 @@ const fname=(uc,i)=>`${uc.id}_Step_${String(i+1).padStart(2,'0')}_${uc.steps[i].
 
 function buildNav(){
   const nav=$('#nav');
-  UC.forEach((u,k)=>{const b=document.createElement('button');b.className='uc-btn';b.dataset.k=k;
+  UC.forEach((u,k)=>{if(GROUPS[u.id]){const h=document.createElement('div');h.className='nav-h nav-g';h.textContent=GROUPS[u.id];nav.appendChild(h);}const b=document.createElement('button');b.className='uc-btn';b.dataset.k=k;
     b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.steps.length} steps</div></span>`;
     b.onclick=()=>go(k,0);nav.appendChild(b);});
   LATER.forEach(u=>{const b=document.createElement('button');b.className='uc-btn';b.disabled=true;
     b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.n} steps · next build</div></span>`;nav.appendChild(b);});
   const f=document.createElement('div');f.className='nav-foot';
-  f.innerHTML='<br><br><kbd>←</kbd> <kbd>→</kbd> <kbd>S</kbd> <kbd></kbd> ';nav.appendChild(f);
+  f.innerHTML='<kbd>←</kbd> <kbd>→</kbd> change step · <kbd>S</kbd> screenshot mode · <kbd>Esc</kbd> exit';nav.appendChild(f);
 }
 function render(){
   const uc=UC[cu];
@@ -929,7 +2083,7 @@ async function saveAll(){
   zip.file('captions.txt',caps);
   busy(true,'Compressing…',100);
   const blob=await zip.generateAsync({type:'blob'});busy(false);
-  save(blob,'IndianBank_EnterpriseAI_F1-F5_Screens.zip');go(back[0],back[1]);toast(`Saved ${list.length} images and captions.txt`);
+  save(blob,'IndianBank_EnterpriseAI_U1-U6_F1-F5_Screens.zip');go(back[0],back[1]);toast(`Saved ${list.length} images and captions.txt`);
 }
 
 /* Wiring */
@@ -953,4 +2107,3 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
 </html>
-
