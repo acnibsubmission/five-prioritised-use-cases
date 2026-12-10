@@ -1,1 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Bank · Enterprise AI · F1–F5 Solution Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  /* canvas (always light: it is a screenshot surface for the proposal) */
+  --ink:#14213D; --ink2:#45526A; --ink3:#77839A; --line:#E1E6EE; --line2:#EDF0F5;
+  --navy:#0B3A6E; --navy2:#1B4F8F; --blue:#2563B0; --teal:#0C7A84; --teal-bg:#ECF7F7; --teal-line:#BCE0E3;
+  --ok:#17794A; --ok-bg:#E5F4EC; --warn:#9A5800; --warn-bg:#FDF1DC; --err:#B42318; --err-bg:#FDEBE9;
+  --info:#2456A6; --info-bg:#E8EFFB; --cv-bg:#F1F4F8;
+  --sans:'IBM Plex Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  /* shell (follows the viewer's light/dark setting) */
+  --s-bg:#E8ECF1; --s-panel:#FFFFFF; --s-ink:#14213D; --s-ink2:#5A6578; --s-line:#D9E0E9; --s-acc:#0B3A6E; --s-acc-ink:#FFFFFF; --s-acc-bg:#E6EDF7;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark; --s-bg:#0D131B; --s-panel:#151D28; --s-ink:#E5EAF1; --s-ink2:#97A3B4; --s-line:#263243; --s-acc:#86B4EE; --s-acc-ink:#0D131B; --s-acc-bg:#1B293B;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--s-bg);color:var(--s-ink);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--s-acc);outline-offset:2px}
+
+/* ============ Shell ============ */
+.sh-top{height:54px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--s-panel);border-bottom:1px solid var(--s-line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.mark{width:30px;height:30px;border-radius:7px;background:#0B3A6E;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em;flex:none}
+.brand .bar-sep{width:1px;height:18px;background:var(--s-line)}
+.brand .lite{font-weight:500;color:var(--s-ink2)}
+.ind{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:5px;background:#FFF4D6;color:#7A5200;border:1px solid #EFD48A;white-space:nowrap}
+.sh-top .right{margin-left:auto;font-size:12.5px;color:var(--s-ink2)}
+.sh-main{flex:1;display:flex;min-height:0}
+.sh-nav{width:232px;flex:none;background:var(--s-panel);border-right:1px solid var(--s-line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.nav-h{font-size:12px;font-weight:600;color:var(--s-ink2);padding:0 10px 8px}
+.uc-btn{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:0;background:none;color:var(--s-ink);text-align:left;cursor:pointer;width:100%}
+.uc-btn:hover:not([disabled]){background:var(--s-acc-bg)}
+.uc-btn.on{background:var(--s-acc-bg);box-shadow:inset 3px 0 0 var(--s-acc)}
+.uc-btn[disabled]{opacity:.5;cursor:default}
+.uc-id{font-weight:700;font-size:12.5px;color:var(--s-acc);min-width:22px;padding-top:1px}
+.uc-nm{font-size:13.5px;font-weight:500;line-height:1.3}
+.uc-meta{font-size:11.5px;color:var(--s-ink2);margin-top:2px}
+.nav-foot{margin-top:auto;padding:12px 10px 0;font-size:11.5px;line-height:1.5;color:var(--s-ink2);border-top:1px solid var(--s-line)}
+.nav-foot kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--s-line);border-radius:4px;padding:0 4px}
+.sh-stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 18px;gap:12px}
+.sh-steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sh-uc{font-weight:600;font-size:15px}
+.sh-sub{font-size:12.5px;color:var(--s-ink2);margin-top:1px}
+.pills{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-width:32px;height:32px;padding:0 6px;border-radius:16px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-weight:600;font-size:13px;cursor:pointer}
+.pill:hover{border-color:var(--s-acc)}
+.pill.on{background:var(--s-acc);color:var(--s-acc-ink);border-color:var(--s-acc)}
+.wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scale{position:relative;flex:none;box-shadow:0 1px 3px rgba(16,24,40,.08),0 24px 48px -24px rgba(16,24,40,.28);border-radius:6px;overflow:hidden;background:var(--cv-bg)}
+.sh-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cap{flex:1;min-width:260px;font-size:13px;color:var(--s-ink2);display:flex;align-items:center;gap:8px}
+.cap b{color:var(--s-ink);font-weight:500}
+.btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--s-acc)}
+.btn.pri{background:var(--s-acc);color:var(--s-acc-ink);border-color:var(--s-acc)}
+.btn.sm{height:28px;padding:0 9px;font-size:12px}
+.btn[disabled]{opacity:.45;cursor:default}
+body.shot{background:#1A2029}
+body.shot .sh-top,body.shot .sh-nav,body.shot .sh-steps,body.shot .sh-bar{display:none}
+body.shot .sh-stage{padding:0}
+.shot-tools{display:none;position:fixed;top:10px;right:10px;gap:6px;z-index:20;opacity:0;transition:opacity .25s;background:rgba(20,26,36,.88);padding:6px;border-radius:10px}
+.shot-tools:hover,.shot-tools:focus-within,body.mv .shot-tools{opacity:1}
+body.shot .shot-tools{display:flex}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80vw}
+.toast.on{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(13,19,27,.72);z-index:30;display:none;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-direction:column;gap:10px}
+.busy.on{display:flex}
+.busy .meter{width:320px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.busy .meter i{display:block;height:100%;width:0;background:#7FD3D9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ============ Canvas frame (1600 × 900) ============ */
+.cv{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--cv-bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.4;display:flex;flex-direction:column;overflow:hidden;color-scheme:light}
+.cv-top{height:78px;flex:none;display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.cv-id{font-size:12.5px;font-weight:600;color:var(--teal)}
+.cv-title{font-size:25px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-top:2px}
+.cv-tr{margin-left:auto;display:flex;align-items:center;gap:18px}
+.mini{display:flex;gap:5px}
+.mini span{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:11.5px;font-weight:600;background:#EEF1F5;color:var(--ink3)}
+.mini span.done{background:#DCE7F4;color:var(--navy)}
+.mini span.on{background:var(--navy);color:#fff}
+.cv-brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.cv-brand .mark{width:26px;height:26px;font-size:10.5px;border-radius:6px}
+.cv-body{flex:1;min-height:0;padding:18px 28px}
+.cv-foot{height:64px;flex:none;display:flex;align-items:center;gap:22px;padding:0 28px;background:#fff;border-top:1px solid var(--line);font-size:13px}
+.ctl{display:flex;align-items:center;gap:8px;color:var(--ink2);min-width:0}
+.ctl-k{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.k-ai{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-line)}
+.k-bk{background:#EAF0F8;color:var(--navy);border:1px solid #C8D6EA}
+.k-sy{background:#fff;color:var(--ink2);border:1px dashed #A7B3C4}
+.ctl .note{font-size:11.5px;color:var(--ink3)}
+.next{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;font-weight:500;white-space:nowrap}
+.next small{font-size:11.5px;opacity:.75;font-weight:500}
+
+/* ============ Canvas components ============ */
+.g{display:grid;gap:18px;height:100%;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.row{display:flex;align-items:center;gap:8px}
+.sb{justify-content:space-between}
+.f1{flex:1;min-height:0}
+.wrapx{flex-wrap:wrap}
+.muted{color:var(--ink3)} .ink2{color:var(--ink2)}
+.sm{font-size:12.5px} .xs{font-size:11.5px} .lg{font-size:16px}
+.b5{font-weight:500} .b6{font-weight:600}
+.mono{font-family:var(--mono);font-size:12.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card>h3,.h3{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.card .sub{font-size:12px;color:var(--ink3);font-weight:400;margin-left:6px}
+.b{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-err{background:var(--err-bg);color:var(--err)}
+.b-info{background:var(--info-bg);color:var(--info)} .b-neu{background:#EEF1F5;color:var(--ink2)} .b-ai{background:#DDF0F1;color:var(--teal)}
+.b-plan{background:#fff;color:var(--ink2);border:1px dashed #A7B3C4;line-height:16px}
+.b-navy{background:var(--navy);color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;color:var(--ink3);font-size:12px;padding:7px 10px;border-bottom:1px solid var(--line);background:#F8FAFC;white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.tight td{padding:6px 10px}
+.tbl.roomy td{padding:13px 10px}
+.tbl tr.hl-row td{background:#FFF7F6}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}
+.kv dt{color:var(--ink3)} .kv dd{font-weight:500;min-width:0}
+.ai{background:var(--teal-bg);border:1px solid var(--teal-line);border-radius:10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.ai-h{display:flex;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid #CDE8EA;color:var(--teal);font-weight:600;font-size:14px}
+.ai-h .sp{font-size:15px}
+.ai-h em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:500;color:#3F8389;background:#fff;border:1px solid var(--teal-line);border-radius:5px;padding:1px 7px}
+.ai-b{padding:12px 14px;display:flex;flex-direction:column;gap:11px;font-size:13px;flex:1;min-height:0}
+.ai-sec{display:flex;flex-direction:column;gap:4px}
+.ai-sec>b{font-size:12px;font-weight:600;color:#2E6E74}
+.ai-note{margin-top:auto;font-size:12px;color:#3F6F74;border-top:1px dashed #B5D9DC;padding-top:9px}
+.bank{background:#F2F6FB;border:1.5px solid var(--navy);border-radius:10px;display:flex;flex-direction:column;min-width:0}
+.bank-h{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #CBD7E8;color:var(--navy);font-weight:600;font-size:14px}
+.bank-h em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:500;background:var(--navy);color:#fff;border-radius:5px;padding:1px 7px}
+.bank-b{padding:12px 14px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.sq{width:9px;height:9px;border-radius:2px;background:currentColor;display:inline-block;flex:none}
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:500;border:1px solid #CBD3DE;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.cb.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cb.okb{background:var(--ok);color:#fff;border-color:var(--ok)}
+.cb.ghost{background:transparent}
+.cb.on{box-shadow:0 0 0 3px rgba(11,58,110,.18)}
+.meter{height:6px;background:#E5EAF0;border-radius:3px;overflow:hidden;flex:1}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.li:last-child{border-bottom:0}
+.li .r{margin-left:auto;flex:none}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;margin-top:6px}
+.ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:9px;font-size:11px;font-weight:700;flex:none}
+.ic.ok{background:var(--ok-bg);color:var(--ok)} .ic.warn{background:var(--warn-bg);color:var(--warn)} .ic.err{background:var(--err-bg);color:var(--err)} .ic.info{background:var(--info-bg);color:var(--info)} .ic.neu{background:#EEF1F5;color:var(--ink3)}
+.flag{border:1px solid var(--line);border-left:3px solid var(--warn);background:#fff;border-radius:6px;padding:9px 12px;font-size:12.5px}
+.flag.err{border-left-color:var(--err)} .flag.ok{border-left-color:var(--ok)} .flag.info{border-left-color:var(--info)}
+.flag b{display:block;font-size:13px;margin-bottom:2px}
+.aim{color:var(--teal);font-size:11px;margin-left:4px}
+.stepper{display:flex;gap:4px}
+.stepper span{flex:1;padding:7px 6px;border-radius:6px;background:#EEF1F5;color:var(--ink3);font-size:12px;font-weight:500;text-align:center;white-space:nowrap}
+.stepper span.done{background:#DCE7F4;color:var(--navy)}
+.stepper span.on{background:var(--navy);color:#fff}
+
+/* App window (desktop bank application) */
+.win{background:#fff;border:1px solid #D3DAE4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:0;height:100%;box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 24px -14px rgba(16,24,40,.16)}
+.win-bar{height:44px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px}
+.win-bar .mark{width:24px;height:24px;font-size:10px;border-radius:5px;background:#fff;color:var(--navy)}
+.win-bar .crumb{opacity:.72}
+.win-r{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:12.5px}
+.win-r .env{background:rgba(255,255,255,.14);padding:2px 8px;border-radius:5px}
+.av{width:28px;height:28px;border-radius:14px;background:#2E5F9C;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;flex:none}
+.win-body{flex:1;min-height:0;padding:14px;background:#F6F8FB;display:grid;gap:14px;grid-auto-rows:minmax(0,1fr)}
+
+/* Phone (customer channel) */
+.phone{width:360px;height:100%;border-radius:46px;background:#16202E;padding:11px;position:relative;flex:none}
+.ph{width:100%;height:100%;background:#F4F6F9;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph-notch{position:absolute;left:50%;top:10px;width:96px;height:26px;margin-left:-48px;border-radius:13px;background:#16202E;z-index:2}
+.ph-status{height:40px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12.5px;font-weight:600}
+.ph-head{flex:none;display:flex;align-items:center;gap:10px;padding:2px 16px 8px}
+.ph-head .mark{width:28px;height:28px;font-size:10.5px}
+.ph-head b{font-size:14px} .ph-head span{font-size:11.5px;color:var(--ink3);display:block}
+.ph-body{flex:1;min-height:0;padding:2px 16px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ph-title{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.ph-lbl{font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink2)}
+.opt.on{border-color:var(--navy);background:#EAF0F8;color:var(--navy);font-weight:600}
+.acct{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:3px}
+.acct.on{border:2px solid var(--navy);padding:9px 11px}
+.radio{width:18px;height:18px;border-radius:9px;border:2px solid #B9C3D1;flex:none}
+.radio.on{border:5px solid var(--navy)}
+.tag-ai{align-self:flex-start;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--teal);background:var(--teal-bg);border-radius:5px;padding:1px 7px}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.42}
+.bub.a{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.bub.a .who{display:block;font-size:11.5px;font-weight:600;color:var(--teal);margin-bottom:2px}
+.bub.me{background:var(--navy);color:#fff;margin-left:auto;border-top-right-radius:4px}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink2)}
+.cbx{width:17px;height:17px;border-radius:4px;border:1.5px solid #B9C3D1;flex:none;display:grid;place-items:center;font-size:11px;color:#fff;background:#fff}
+.cbx.on{background:var(--navy);border-color:var(--navy)}
+.ph-btn{height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.ph-btn.ghost{background:#fff;color:var(--navy);border:1px solid #C8D3E2}
+.fld{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.fld label{font-size:11px;color:var(--ink3);display:block}
+.fld div{font-size:13px;font-weight:500}
+.fld.ai-f{border-color:var(--teal-line);background:#F7FCFC}
+.prog{display:flex;gap:4px}.prog i{flex:1;height:4px;border-radius:2px;background:#DDE3EB}.prog i.on{background:var(--navy)}
+
+/* Paper document */
+.doc{background:#fff;border:1px solid #D5DBE4;box-shadow:0 1px 2px rgba(16,24,40,.06);padding:26px 30px;font-family:var(--serif);font-size:13px;line-height:1.55;color:#20242C;position:relative;overflow:hidden}
+.doc h4{font-family:var(--serif);font-size:15px;font-weight:600;text-align:center}
+.doc .dsub{text-align:center;font-size:12px;color:#555;margin-bottom:12px}
+.doc .wm{position:absolute;right:18px;top:14px;font-family:var(--sans);font-size:11px;font-weight:600;color:#A33;border:1px solid #E0A3A3;border-radius:4px;padding:1px 6px}
+.doc table{width:100%;border-collapse:collapse;font-size:12.5px}
+.doc td{border:1px solid #CFD5DE;padding:6px 8px;vertical-align:top}
+.doc td:first-child{width:40%;color:#444}
+.hl{background:#FFF0BF;border-radius:2px;padding:0 2px}
+.hl-t{background:#DDF0F1;border-bottom:2px solid var(--teal);padding:0 2px}
+.hl-e{background:#FDE1DE;border:2px solid #E0483D;border-radius:3px;padding:1px 3px}
+.doc-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#EEF1F5;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:12.5px;color:var(--ink2)}
+.stamp{display:inline-flex;flex-direction:column;align-items:flex-start;border:2px solid var(--ok);color:var(--ok);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
+.stamp small{font-weight:500;font-size:11.5px;color:var(--ink2)}
+.stamp.ret{border-color:var(--warn);color:var(--warn)} .stamp.rej{border-color:var(--err);color:var(--err)}
+
+/* Ownership genealogy */
+.gen{display:grid;grid-template-columns:150px 1fr 150px 1fr 150px 1fr 150px 1fr 150px 1fr 150px;align-items:stretch;row-gap:8px}
+.band{font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;text-align:center}
+.band.root{background:#F1EEE6;color:#6B5A2E}
+.band.win30{background:#E6EEF8;color:var(--navy)}
+.gnode{background:#fff;border:1px solid #CDD5E0;border-radius:10px;padding:12px;font-size:12.5px;min-height:118px;display:flex;flex-direction:column;gap:3px}
+.gnode h4{font-size:13.5px;font-weight:600;line-height:1.25}
+.gnode .per{font-size:11.5px;color:var(--ink3)}
+.gnode.cur{border:1.5px solid var(--navy)}
+.gnode.prop{border:1.5px dashed var(--blue);background:#F6F9FE}
+.gconn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0 4px;cursor:pointer;border:0;background:none;color:inherit}
+.gconn .ln{height:0;width:100%;border-top:2.5px solid var(--navy);position:relative}
+.gconn .ln::after{content:"";position:absolute;right:-1px;top:-7px;border-left:9px solid var(--navy);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.gconn .gp{font-size:11px;line-height:1.3;padding:4px 6px;border-radius:6px;background:#EAF0F8;color:var(--navy);font-weight:600;text-align:center;border:1px solid #C8D6EA}
+.gconn .gp small{display:block;font-weight:500;opacity:.8}
+.gconn.gap .ln{border-top:2.5px dashed var(--err)} .gconn.gap .ln::after{border-left-color:var(--err)}
+.gconn.gap .gp{background:var(--err-bg);color:var(--err);border-color:#F2B8B2}
+.gconn.pr .ln{border-top:2.5px dashed var(--blue)} .gconn.pr .ln::after{border-left-color:var(--blue)}
+.gconn.sel .gp{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gconn.gap.sel .gp{background:var(--err);color:#fff;border-color:var(--err)}
+.gconn:hover .gp{border-color:var(--navy)}
+.axis{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+
+/* Horizontal bars */
+.hb{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:12.5px}
+.hb .tr{height:16px;background:#EEF1F5;border-radius:4px;position:relative}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.sev{display:inline-block;width:62px;text-align:center;font-size:11.5px;font-weight:600;padding:2px 0;border-radius:5px}
+.sev.h{background:var(--err);color:#fff} .sev.m{background:#E7A33E;color:#fff} .sev.l{background:#C9D3E0;color:var(--ink)}
+.typ-v{font-size:11.5px;font-weight:600;color:var(--err);border:1px solid #F0B4AE;background:#FFF5F4;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.typ-p{font-size:11.5px;font-weight:600;color:var(--warn);border:1px dashed #E2B66A;background:#fff;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.typ-r{font-size:11.5px;font-weight:600;color:var(--ok);border:1px solid #A9D8BE;background:#F4FBF7;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:#0F1B2D;color:#D5E2F2;border-radius:8px;padding:12px 14px;white-space:pre;overflow:hidden}
+.code .k{color:#8CC8FF}.code .s{color:#A8E3B5}.code .c{color:#7D8CA3}
+
+/* ============ Simple screens (U3–U6) ============ */
+.ph-head .mark{display:grid;color:#fff;font-size:10.5px}
+.big{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--ink3);height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;border-radius:4px 4px 0 0;background:#B9C8DD}
+.chart i.hi{background:var(--navy)}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow .fs{display:flex;gap:12px;align-items:flex-start;padding:10px 0;position:relative}
+.flow .fs .n{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;z-index:1}
+.flow .fs:not(:last-child)::before{content:"";position:absolute;left:13px;top:38px;bottom:-10px;border-left:2px solid #D5DCE6}
+.n.ai{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-line)} .n.cu{background:#EAF0F8;color:var(--navy);border:1px solid #C8D6EA} .n.bk{background:var(--navy);color:#fff}
+/* Salesforce-style CRM frame (U4, U5) */
+.sf{height:100%;display:flex;flex-direction:column;border:1px solid #C9C9C9;border-radius:10px;overflow:hidden;background:#EEF1F6;font-family:-apple-system,'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif;font-size:13px;color:#181818}
+.sf-g{height:44px;flex:none;background:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #E5E5E5}
+.sf-g .mark{width:26px;height:26px;font-size:10px;border-radius:6px}
+.sf-search{flex:0 0 520px;margin:0 auto;height:30px;border:1px solid #C9C9C9;border-radius:4px;display:flex;align-items:center;padding:0 10px;color:#747474;font-size:13px}
+.sf-ico{width:26px;height:26px;border-radius:13px;background:#F3F3F3;border:1px solid #E5E5E5}
+.sf-n{height:42px;flex:none;background:#fff;display:flex;align-items:stretch;gap:2px;padding:0 14px;border-bottom:1px solid #DDDBDA;box-shadow:0 2px 3px rgba(0,0,0,.06)}
+.waffle{display:grid;grid-template-columns:repeat(3,4px);gap:3px;align-self:center;margin-right:10px}
+.waffle i{width:4px;height:4px;border-radius:2px;background:#5C5C5C}
+.sf-app{font-size:17px;font-weight:600;align-self:center;margin-right:18px}
+.sf-tab{display:flex;align-items:center;padding:0 12px;color:#444;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sf-tab.on{border-bottom-color:#0176D3;color:#181818;font-weight:600;background:#F3F8FD}
+.sf-b{flex:1;min-height:0;padding:12px;display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
+.sfc{background:#fff;border:1px solid #DDDBDA;border-radius:6px;box-shadow:0 2px 2px rgba(0,0,0,.05);padding:12px 14px;min-width:0;min-height:0}
+.sfc>h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sf-oi{width:32px;height:32px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.sf-rh{display:flex;flex-direction:column;gap:10px}
+.sf-rh .top{display:flex;align-items:center;gap:12px}
+.sf-rh .obj{font-size:12px;color:#444}
+.sf-rh .nm{font-size:19px;font-weight:700;line-height:1.2}
+.sf-hl{display:flex;gap:30px;padding-top:10px;border-top:1px solid #EEE}
+.sf-hl div span{display:block;font-size:12px;color:#5C5C5C}
+.sf-hl div b{font-weight:500;font-size:13.5px}
+.sfb{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid #C9C9C9;border-radius:4px;color:#0176D3;background:#fff;font-weight:500;white-space:nowrap;cursor:pointer;font-family:inherit;font-size:13px}
+.sfb.brand{background:#0176D3;border-color:#0176D3;color:#fff}
+.sfb.on{background:#014486;border-color:#014486;color:#fff}
+.sf-path{display:flex;gap:4px;align-items:center}
+.sf-path span{flex:1;height:30px;display:grid;place-items:center;border-radius:15px;background:#E5E8EC;color:#444;font-size:12.5px;font-weight:500;white-space:nowrap;padding:0 8px}
+.sf-path span.done{background:#3BA755;color:#fff}
+.sf-path span.cur{background:#014486;color:#fff;font-weight:600}
+.sf-path span.pause{background:#FFF4D6;color:#7A5200;border:1px dashed #E2B66A}
+.sf-t{width:100%;border-collapse:collapse;font-size:13px}
+.sf-t th{background:#F3F3F3;text-align:left;font-weight:600;color:#444;font-size:12px;padding:7px 9px;border-bottom:1px solid #DDDBDA;white-space:nowrap}
+.sf-t td{padding:8px 9px;border-bottom:1px solid #EEE;vertical-align:top}
+.sf-t tr.sel td{background:#F3F8FD}
+.sf-t a,.sfa{color:#0176D3;font-weight:500}
+.tl .it{display:flex;gap:10px;padding:8px 0;position:relative}
+.tl .it:not(:last-child)::before{content:"";position:absolute;left:12px;top:32px;bottom:-8px;border-left:2px solid #DDDBDA}
+.tl .dot2{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:none;z-index:1}
+.seg2{display:inline-flex;border:1px solid #C9C9C9;border-radius:4px;overflow:hidden}
+.seg2 button{border:0;background:#fff;color:#0176D3;padding:6px 12px;font-weight:500;cursor:pointer;font-family:inherit;font-size:12.5px}
+.seg2 button.on{background:#0176D3;color:#fff}
+.tat{display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
+.tat div{display:grid;place-items:center}
+.heat{display:grid;gap:4px;font-size:12px}
+.heat div{padding:14px 6px;border-radius:5px;text-align:center;font-weight:600}
+.kpi{display:grid;gap:12px}
+.kpi .card .v{font-size:24px;font-weight:600;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<header class="sh-top">
+  <div class="brand"><span class="mark">IB</span>Indian Bank<span class="bar-sep"></span><span class="lite">Enterprise AI</span></div>
+  <span class="ind">Indicative Solution</span>
+  <div class="right">AI use case walkthrough for the RFP response · illustrative data only</div>
+</header>
+<div class="sh-main">
+  <nav class="sh-nav" id="nav" aria-label="Use cases"><div class="nav-h">Use cases</div></nav>
+  <main class="sh-stage">
+    <div class="sh-steps">
+      <div><div class="sh-uc" id="ucName"></div><div class="sh-sub" id="ucSub"></div></div>
+      <div class="pills" id="pills" role="tablist" aria-label="Steps"></div>
+    </div>
+    <div class="wrap" id="wrap"><div class="scale" id="scale"><div class="cv" id="cv"></div></div></div>
+    <div class="sh-bar" style="display:none;">
+      <div class="cap">Caption <b id="capText"></b><button class="btn sm" id="copyCap">Copy</button></div>
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn pri" id="next">Next</button>
+      <button class="btn" id="shotBtn" title="Shortcut: S">Screenshot mode</button>
+      <button class="btn" id="pngBtn">Download PNG</button>
+      <button class="btn" id="allBtn">Download all (ZIP)</button>
+    </div>
+  </main>
+</div>
+<div class="shot-tools">
+  <button class="btn sm" id="sPrev">Previous</button>
+  <button class="btn sm" id="sNext">Next</button>
+  <button class="btn sm" id="sPng">Download PNG</button>
+  <button class="btn sm" id="sExit">Exit (Esc)</button>
+</div>
+<div class="busy" id="busy"><div id="busyText">Preparing images…</div><div class="meter"><i id="busyBar"></i></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* ============ Helpers ============ */
+const B=(k,t)=>`<span class="b b-${k}">${t}</span>`;
+const OK=(t='Verified')=>B('ok','✓ '+t), WARN=t=>B('warn','! '+t), ERR=t=>B('err','✕ '+t), PEND=(t='Pending')=>B('info','○ '+t), NA=(t='Not applicable')=>B('neu',t), PLAN=t=>B('plan',t), AIB=t=>B('ai','✦ '+t);
+const IC=(k,c)=>`<span class="ic ${k}">${c||({ok:'✓',warn:'!',err:'✕',info:'○',neu:'–'})[k]}</span>`;
+const KV=p=>`<dl class="kv">${p.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const AI=(title,body,note='AI output · advisory')=>`<div class="ai"><div class="ai-h"><span class="sp">✦</span><span>${title}</span><em>${note}</em></div><div class="ai-b">${body}</div></div>`;
+const BANK=(title,body,note='Bank decision')=>`<div class="bank"><div class="bank-h"><span class="sq"></span><span>${title}</span><em>${note}</em></div><div class="bank-b">${body}</div></div>`;
+const WIN=(app,crumb,body,style='',user='SP')=>`<div class="win"><div class="win-bar"><span class="mark">IB</span><b>${app}</b><span class="crumb">${crumb}</span><div class="win-r"><span class="env">Illustrative environment</span><span class="av">${user}</span></div></div><div class="win-body" style="${style}">${body}</div></div>`;
+const PHONE=(body,sub='Mobile Banking',time='10:42')=>`<div class="phone"><div class="ph"><div class="ph-notch"></div><div class="ph-status"><span>${time}</span><span>5G · 82%</span></div><div class="ph-head"><span class="mark">IB</span><div><b>Indian Bank</b><span>${sub}</span></div></div><div class="ph-body">${body}</div></div></div>`;
+const SEC=(t,b)=>`<div class="ai-sec"><b>${t}</b><div>${b}</div></div>`;
+const CONF=v=>`<div class="row" style="gap:6px"><div class="meter" style="width:60px;flex:none"><i style="width:${v}%"></i></div><span class="xs muted">${v}%</span></div>`;
+</script>
+<script>
+/* ===== CRM-style helpers (U4, U5) ===== */
+const SF=(app,tabs,on,body,style='')=>`<div class="sf"><div class="sf-g"><span class="mark">IB</span><b style="font-size:13.5px">Indian Bank CRM</b><div class="sf-search">Search leads, cases and more…</div><span class="xs" style="color:#747474">Illustrative environment</span><span class="sf-ico"></span><span class="sf-ico"></span><span class="av" style="background:#0176D3">AR</span></div>
+<div class="sf-n"><div class="waffle">${'<i></i>'.repeat(9)}</div><span class="sf-app">${app}</span>${tabs.map((t,i)=>`<span class="sf-tab ${i===on?'on':''}">${t}</span>`).join('')}</div>
+<div class="sf-b" style="${style}">${body}</div></div>`;
+const SFREC=(ic,col,obj,name,btns,hl)=>`<div class="sfc sf-rh"><div class="top"><span class="sf-oi" style="background:${col}">${ic}</span><div><div class="obj">${obj}</div><div class="nm">${name}</div></div><div class="row" style="margin-left:auto">${btns.map((b,i)=>`<span class="sfb ${i===btns.length-1?'brand':''}">${b}</span>`).join('')}</div></div><div class="sf-hl">${hl.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></div>`;
+const PATH=(st,cur,extra={})=>`<div class="sf-path">${st.map((s,i)=>`<span class="${extra[i]||(i<cur?'done':i===cur?'cur':'')}">${i<cur&&!extra[i]?'✓ ':''}${s}</span>`).join('')}</div>`;
+const LEADTABS=['Home','Leads','Contacts','Campaigns','Tasks','Reports'];
+const LEADHDR=(stage,score='86 · High',btns=['Follow','Edit','Convert'])=>SFREC('L','#F88962','Lead','Karthik Subramanian',btns,[['Product interest','Home Loan'],['Lead source','Website · Dream Home campaign'],['Lead score',score],['Owner','AI Nurture Queue'],['Lead status',stage]]);
+const LPATH=['New','Enriched','Scored','Nurturing','Engaged','Qualified','Converted'];
+/* ===== Shared helpers ===== */
+const W2=(app,crumb,body,style,user,bar)=>WIN(app,crumb,body,style,user).replace('class="win-bar"',`class="win-bar" style="background:${bar}"`);
+const LINE=(vals,labels,{h=150,col='#0B3A6E',fill='rgba(11,58,110,.08)',unit=''}={})=>{const w=600,p=26,mx=Math.max(...vals)*1.15,mn=0;
+  const X=i=>p+i*(w-2*p)/(vals.length-1),Y=v=>h-22-(v-mn)/(mx-mn)*(h-40);
+  const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;display:block">
+  <polygon points="${X(0)},${h-22} ${pts} ${X(vals.length-1)},${h-22}" fill="${fill}"/>
+  <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5"/>
+  ${vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${col}"/><text x="${X(i)}" y="${Y(v)-9}" text-anchor="middle" font-size="11" font-weight="600" fill="#14213D">${v}${unit}</text><text x="${X(i)}" y="${h-6}" text-anchor="middle" font-size="11" fill="#77839A">${labels[i]}</text>`).join('')}</svg>`;};
+const KPIS=a=>`<div class="kpi" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(([k,v,s,c])=>`<div class="card"><div class="xs muted">${k}</div><div class="v" ${c?`style="color:var(--${c})"`:''}>${v}</div>${s?`<div class="xs ink2">${s}</div>`:''}</div>`).join('')}</div>`;
+const HEAT=(cols,rows)=>{const col=v=>v>=70?['#B42318','#fff']:v>=50?['#E7A33E','#fff']:v>=30?['#F6DFB4','#5A3B00']:['#E5F4EC','#17794A'];
+  return `<div class="heat" style="grid-template-columns:150px repeat(${cols.length},1fr)"><span></span>${cols.map(c=>`<span class="xs muted" style="text-align:center">${c}</span>`).join('')}${rows.map(([n,...v])=>`<span class="sm b5" style="align-self:center">${n}</span>${v.map(x=>{const[c,t]=col(x);return `<div style="background:${c};color:${t}">${x}</div>`}).join('')}`).join('')}</div>`;};
+
+/* ================= F1 · Lifecycle Offer Engine =================
+   Customer: Sanjay Verma · CIF 6021883411 · salaried, Coimbatore · FD ₹5,00,000 maturing 15 Dec 2026 */
+const F1C='Relationships › CIF 6021883411 · Sanjay Verma';
+const F1BAR='#0C5B63';
+const F1={id:'F1',short:'Offers',name:'Lifecycle Offer Engine',sub:'Customer relationship and offer management workbench',steps:[
+
+{t:'Customer Universe and Relationship Profile',cap:'Unified customer relationship profile prepared from permitted Bank records',file:'Relationship_Profile',
+ctl:{ai:'Builds a unified opportunity profile',bank:'Product manager selects the customer',sys:'CBS, CRM, product systems',next:'Lifecycle event detection'},
+render:()=>W2('Relationship and Offer Workbench',F1C,`
+<div class="col">
+  <div class="card"><div class="row" style="gap:14px"><span class="mark" style="width:46px;height:46px;font-size:15px;background:${F1BAR}">SV</span><div><div class="b6 lg">Sanjay Verma</div><div class="sm muted">CIF 6021883411 · Salaried, private sector · customer since 2016</div></div><div style="margin-left:auto" class="row">${B('info','Mass affluent')}${OK('Eligible for analysis')}</div></div></div>
+  <div class="card f1"><h3>Relationships and holdings</h3>
+    <table class="tbl"><tr><th>Product</th><th>Reference</th><th>Balance / limit</th><th>Source</th></tr>
+    <tr><td class="b5">Salary savings account</td><td class="mono">••7712</td><td>₹2,14,600</td><td>CBS</td></tr>
+    <tr><td class="b5">Fixed deposit</td><td class="mono">••0391</td><td>₹5,00,000 · matures 15 Dec 2026</td><td>CBS</td></tr>
+    <tr><td class="b5">Debit card</td><td class="mono">••4418</td><td>Active</td><td>Card system</td></tr>
+    <tr><td class="b5">Credit card</td><td class="mono">••2295</td><td>₹1,50,000 limit</td><td>Card system</td></tr>
+    <tr><td class="b5">Loans</td><td>–</td><td>None</td><td>LMS</td></tr></table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">${KV([['Relationship manager','K. Arvind, RS Puram branch'],['Preferred channel','Mobile Banking, then email']])}${KV([['Marketing consent','Given · updated Apr 2026'],['DND status','Not registered']])}</div></div>
+</div>
+${AI('Opportunity profile',`${SEC('Records combined','5 products from 3 systems, all permitted for marketing analysis')}<div class="flag"><b>Conflicting information</b>Email in CRM differs from CBS. Flagged for update; mobile channel used meanwhile.</div>${SEC('Status','No customer contact started')}`)}`,'grid-template-columns:1fr 380px','PM',F1BAR)},
+
+{t:'Lifecycle Event Detection',cap:'Relationship timeline with AI-detected lifecycle triggers and supporting records',file:'Lifecycle_Events',
+ctl:{ai:'Detects and explains lifecycle triggers',bank:'RM inspects or dismisses signals',sys:'CBS transaction history',next:'Opportunity assessment'},
+render:()=>W2('Relationship and Offer Workbench',F1C+' › Events',`
+<div class="card" style="grid-column:1/-1"><h3>Relationship timeline · last 12 months</h3>
+  <div style="position:relative;height:96px;margin:6px 10px 0">
+    <div style="position:absolute;left:0;right:0;top:40px;border-top:2px solid #C8D3E2"></div>
+    ${[[4,'Dec 2025','Salary hike, +18%','info'],[30,'Mar 2026','Surplus ₹38k/month begins','ok'],[58,'Jul 2026','Card spend steady','neu'],[80,'Oct 2026','Salary account balance rising','ok'],[96,'15 Dec 2026','FD ₹5 L matures','warn']].map(([x,d,t,k])=>`<div style="position:absolute;left:${x}%;top:0;transform:translateX(-50%);text-align:center;width:150px"><div class="xs muted">${d}</div><div style="margin:8px auto 6px">${IC(k,'●')}</div><div class="xs b5">${t}</div></div>`).join('')}
+  </div></div>
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Trigger</th><th>Evidence</th><th>Period</th><th>RM action</th></tr>
+  <tr><td class="b5">Deposit maturity</td><td>FD ••0391, ₹5,00,000, matures 15 Dec</td><td>Upcoming, 19 days</td><td>${OK('Kept')}</td></tr>
+  <tr><td class="b5">Recurring surplus</td><td>Avg ₹38,200 left after expenses, 8 of 8 months</td><td>Apr–Nov 2026</td><td>${OK('Kept')}</td></tr>
+  <tr><td class="b5">Large one-off credit</td><td>₹62,000 bonus in Mar</td><td>Mar 2026</td><td>${B('neu','Dismissed · stale')}</td></tr></table><div style="padding:12px 16px;border-top:1px solid var(--line2)"><div class="b6 sm" style="margin-bottom:4px">Monthly surplus after expenses, ₹ thousand</div>${LINE([36,39,37,40,38,41,37,38],['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],{col:F1BAR,fill:'rgba(12,91,99,.08)',h:170})}</div></div>
+${AI('Why these triggers',`<div>Maturity date comes from the FD record. Surplus is salary credits minus regular debits over 8 months.</div><div>The March bonus is a one-off and is older than 6 months, so the RM dismissed it.</div>${SEC('Opportunities','FD renewal · additional savings product')}`)}`,'grid-template-columns:1fr 380px;grid-template-rows:auto minmax(0,1fr)','KA',F1BAR)},
+
+{t:'Customer Segmentation and Opportunity Assessment',cap:'Segment view with AI-estimated propensity, data confidence and CRM duplicate check',file:'Opportunity_Assessment',
+ctl:{ai:'Estimates propensity, checks duplicates',bank:'RM confirms the opportunity record',sys:'CRM, analytics',next:'Eligibility and suitability'},
+render:()=>W2('Relationship and Offer Workbench',F1C+' › Assessment',`
+<div style="grid-column:1/-1">${KPIS([['Segment','Mass affluent, salaried'],['Products held','4 of 9','Segment average 5.2'],['Relationship depth','Medium','10-year customer'],['Digital engagement','High','22 logins a month','ok']])}</div>
+<div class="card"><h3>Competing opportunities</h3>
+  ${[['FD renewal',82,'High'],['Recurring deposit',74,'High'],['Home loan',31,'Low'],['Personal loan',12,'Low']].map(([a,v,c])=>`<div class="hb" style="grid-template-columns:150px 1fr 90px;margin-bottom:9px"><span>${a}</span><span class="tr"><i style="width:${v}%;background:${F1BAR}"></i></span><span class="sm"><b>${v}%</b> · ${c}</span></div>`).join('')}
+  <div class="xs muted" style="margin-top:6px">AI-estimated propensity · data confidence high for deposits, low for loans</div></div>
+<div class="card"><h3>CRM check</h3><div class="li">${IC('ok')}<span>No active opportunity for this customer</span></div><div class="li">${IC('ok')}<span>No campaign contact in the last 30 days</span></div><div class="li">${IC('ok')}<span>Opportunity record created: OPP-2026-44812</span></div>
+  ${AI('Assessment',`<div>Deposit products fit best. Loan propensity is low and not supported by any signal.</div>`)}</div>`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','KA',F1BAR)},
+
+{t:'Product Eligibility and Suitability',cap:'Shortlisted products compared with eligibility, suitability and availability checks',file:'Eligibility_and_Suitability',
+ctl:{ai:'Applies product rules, excludes unsuitable offers',bank:'Bank-approved product terms',sys:'Product catalogue, CBS',next:'Offer ranking'},
+render:()=>W2('Relationship and Offer Workbench',F1C+' › Eligibility',`
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Product</th><th>Available</th><th>Indicative eligibility</th><th>Suitability</th><th>Documents</th><th>Result</th></tr>
+  <tr><td class="b5">FD renewal, 1–2 years</td><td>${OK('Yes')}</td><td>Eligible</td><td>Matches maturing deposit</td><td>None</td><td>${OK('Keep')}</td></tr>
+  <tr><td class="b5">Recurring deposit</td><td>${OK('Yes')}</td><td>Eligible</td><td>Fits ₹38k monthly surplus</td><td>None</td><td>${OK('Keep')}</td></tr>
+  <tr><td class="b5">Credit card upgrade</td><td>${OK('Yes')}</td><td>Pre-check passed</td><td>No spend change signal</td><td>–</td><td>${B('neu','Excluded')}</td></tr>
+  <tr><td class="b5">Personal loan</td><td>${OK('Yes')}</td><td>–</td><td>No borrowing need</td><td>–</td><td>${B('neu','Excluded')}</td></tr></table>
+  <div style="padding:12px 16px" class="sm ink2"><b>Note:</b> “Eligible” here is preliminary. Formal eligibility is decided in the product’s own process.</div></div>
+${AI('Checks',`<div class="li">${IC('ok')}<span>Product terms from the current catalogue</span></div><div class="li">${IC('ok')}<span>No customer restrictions</span></div><div class="li">${IC('ok')}<span>No missing information</span></div>${SEC('Result','2 offers remain for ranking')}`)}`,'grid-template-columns:1fr 360px','KA',F1BAR)},
+
+{t:'Next-Best-Offer Ranking and RM Review',cap:'Ranked offer cards with explainable reasons and RM approval with reason capture',file:'Offer_Ranking_and_RM_Review',
+init:root=>{const bs=root.querySelectorAll('[data-a]'),st=root.querySelector('#f1st');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');st.textContent=b.textContent+' · reason required';}));},
+ctl:{ai:'Ranks offers, explains the ranking',bank:'RM approves with a reason',sys:'CRM',next:'Campaign approval'},
+render:()=>W2('Relationship and Offer Workbench',F1C+' › Ranking',`
+<div class="col">
+  <div class="card" style="border:2px solid ${F1BAR}"><div class="row sb"><span class="b6 lg">1 · FD renewal, 18 months</span>${AIB('Preferred')}</div><div class="sm ink2" style="margin:6px 0">Keeps ₹5 lakh with the Bank at maturity. Channel: mobile banking.</div><div class="row">${B('info','Relevance 82%')}${B('info','Value: retains ₹5 L')}</div></div>
+  <div class="card"><div class="row sb"><span class="b6 lg">2 · Recurring deposit, ₹25,000/month</span>${B('neu','Alternative')}</div><div class="sm ink2" style="margin:6px 0">Puts the monthly surplus to work. Channel: RM call.</div><div class="row">${B('info','Relevance 74%')}${B('info','Value: +₹3 L a year')}</div></div>
+  ${AI('Why offer 1 ranks higher',`<div>The maturity date is close and fixed. Without action, ₹5 lakh may move out. The RD can follow next month.</div>`)}
+</div>
+${BANK('RM decision · K. Arvind',`<div class="row wrapx"><button class="cb okb on" data-a>Approve</button><button class="cb" data-a>Defer</button><button class="cb" data-a>Reject</button><button class="cb" data-a>Change priority</button></div>
+  <div class="card" style="padding:9px 12px"><div class="xs muted">Reason (mandatory)</div><div class="sm">“Maturity in 19 days. Customer uses mobile banking. RD to follow after renewal.”</div></div>
+  <div class="stamp">Approved<small id="f1st">K. Arvind · 26 Nov 2026, 14:05</small></div>`,'Bank decision')}`,'grid-template-columns:1fr 440px','KA',F1BAR)},
+
+{t:'Campaign Approval and Customer Engagement',cap:'Approved offer communication with consent checks and the customer view in mobile banking',file:'Campaign_and_Customer_Offer',
+ctl:{ai:'Drafts message, runs contact checks',bank:'Campaign approved; customer responds',sys:'Campaign engine, Mobile Banking',next:'Handover to product journey'},
+render:()=>`<div class="g" style="grid-template-columns:1fr 360px">${W2('Relationship and Offer Workbench',F1C+' › Campaign',`
+<div class="card"><h3>Approved message</h3><div class="card" style="background:#FAFBFC;font-size:14px">“Your fixed deposit of ₹5,00,000 matures on 15 Dec. Renew it in a few taps and keep earning.”</div>
+  <div style="margin-top:12px">${KV([['Template','DEP-RENEW-03 · approved by Marketing'],['Channel','Mobile Banking in-app'],['Language','English']])}</div></div>
+<div class="card"><h3>Contact checks</h3><div class="li">${IC('ok')}<span>Marketing consent given</span></div><div class="li">${IC('ok')}<span>Not on DND</span></div><div class="li">${IC('ok')}<span>Frequency: 0 of 2 offers this month</span></div><div class="li">${IC('ok')}<span>Campaign approval CMP-1127 active</span></div></div>
+<div class="card" style="grid-column:1/-1;border-left:3px solid var(--ok)"><div class="row sb"><b>Customer response · 26 Nov, 19:12</b>${OK('Interested')}</div><div class="sm ink2" style="margin-top:4px">Authorised referral REF-88214 created for the RM and the deposit product journey.</div></div>`,'grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto','KA',F1BAR)}
+${PHONE(`<div class="ph-title">An offer for you</div>
+  <div class="acct on"><b>Renew your fixed deposit</b><div class="xs muted">FD ••0391 · ₹5,00,000 · matures 15 Dec</div></div>
+  <div class="card" style="padding:10px 12px">${KV([['Tenure','18 months'],['Rate','As per card rate on renewal date'],['Payout','Cumulative'],['Premature withdrawal','Allowed, as per terms']])}</div>
+  <div class="xs muted">Product facts are taken from the Bank’s current deposit terms.</div>
+  <div class="ph-btn" style="margin-top:auto">I’m interested</div><div class="ph-btn ghost">More details</div><div class="ph-btn ghost">Not interested</div>`,'Offers','19:12')}</div>`},
+
+{t:'Product Handover, Fulfilment and Value Tracking',cap:'Opportunity handed to the Bank product journey with outcome and campaign value tracking',file:'Handover_and_Value_Tracking',
+ctl:{ai:'Packages rationale, attributes outcome',bank:'Product journey records the renewal',sys:'CRM, CBS, campaign reporting',next:'Outcome recorded'},
+render:()=>W2('Relationship and Offer Workbench','Campaigns › CMP-1127 · Deposit renewal',`
+<div class="card"><h3>Opportunity OPP-2026-44812</h3>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>26 Nov · Customer interested</b><br><span class="sm ink2">Referral with offer rationale sent to RM</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>27 Nov · RM call</b><br><span class="sm ink2">Customer confirmed 18-month renewal</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>15 Dec · FD renewed in CBS</b><br><span class="sm ink2">₹5,00,000 · new FD ••0457</span></span></div>
+    <div class="it"><span class="dot2" style="background:${F1BAR}">●</span><span><b>Next · RD opportunity</b><br><span class="sm ink2">Scheduled for January review</span></span></div>
+  </div></div>
+<div class="col">${KPIS([['Offers approved','412'],['Customers interested','138','33.5%'],['Verified uptake','96','in CBS'],['Value retained','₹4.1 Cr','deposits','ok']])}
+  <div class="card f1"><h3>Uptake by week</h3><div class="chart" style="height:150px">${[['W1',14],['W2',22],['W3',27],['W4',33]].map(([m,v],i)=>`<div><span class="b6" style="color:var(--ink)">${v}</span><i class="${i===3?'hi':''}" style="height:${v/35*100}%"></i>${m}</div>`).join('')}</div>
+  <div class="xs muted">Only uptake confirmed in CBS is attributed to the campaign.</div></div></div>`,'grid-template-columns:420px 1fr','PM',F1BAR)}
+]};
+
+/* ================= F2 · Win-back Campaign Generator =================
+   Customer: Anand Kumar · CIF 5530192274 · savings ••3051 · FD ₹3,00,000 matured Sep, not renewed · open complaint on mobile banking */
+const F2C='Retention › CIF 5530192274 · Anand Kumar';
+const F2BAR='#3E3A7A';
+const F2={id:'F2',short:'Win-back',name:'Win-back Campaign Generator',sub:'Customer retention and campaign management workbench',steps:[
+
+{t:'Inactive and At-Risk Customer Identification',cap:'Portfolio view of declining and at-risk customer cohorts with campaign eligibility',file:'At_Risk_Cohorts',
+ctl:{ai:'Finds at-risk cohorts',bank:'Retention team selects a cohort',sys:'CBS, CRM, digital analytics',next:'Customer history'},
+render:()=>W2('Retention and Campaign Workbench','Retention › Portfolio',`
+<div style="grid-column:1/-1">${KPIS([['At-risk, open relationships','18,420'],['Closed in last 90 days','2,115','not targeted'],['Deposits not renewed','₹212 Cr','last 6 months','warn'],['Eligible for campaigns','12,960','consent and DND clear']])}</div>
+<div class="card"><h3>Attrition risk by segment <span class="sub">% of customers showing decline</span></h3>${HEAT(['Balance','Activity','Deposits','Digital'],[['Salaried',34,28,41,22],['Senior citizens',22,18,56,47],['Self-employed',48,52,37,31],['Students',26,61,12,18],['NRI',31,24,44,29]])}</div>
+<div class="card" style="padding:0"><div class="b6 lg" style="padding:12px 16px">Cohorts</div><table class="tbl"><tr><th>Cohort</th><th>Customers</th><th>Value</th><th>Status</th></tr>
+  <tr class="hl-row"><td class="b5">Matured FD not renewed + falling balance</td><td>3,240</td><td>₹96 Cr</td><td>${B('navy','Selected')}</td></tr>
+  <tr><td class="b5">Salary credit stopped</td><td>1,870</td><td>₹22 Cr</td><td>${B('neu','Open')}</td></tr>
+  <tr><td class="b5">No digital login in 90 days</td><td>6,310</td><td>₹41 Cr</td><td>${B('neu','Open')}</td></tr></table>
+  <div style="padding:12px 16px">${AI('Cohort finder',`<div>Grouped 18,420 open relationships by the type of decline.</div><div>Closed accounts are kept out of every campaign cohort.</div>`)}</div></div>`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','RT',F2BAR)},
+
+{t:'Customer Relationship and Service History',cap:'Customer activity trends, maturity events, past campaigns and open service issue',file:'Relationship_and_Service_History',
+ctl:{ai:'Highlights measurable changes',bank:'Retention analyst reviews the record',sys:'CBS, CRM, complaints system',next:'Disengagement diagnosis'},
+render:()=>W2('Retention and Campaign Workbench',F2C,`
+<div class="col">
+  <div class="card"><h3>Savings balance, ₹ lakh</h3>${LINE([4.2,4.0,3.6,2.1,1.2,0.38],['Jun','Jul','Aug','Sep','Oct','Nov'],{col:F2BAR,fill:'rgba(62,58,122,.08)'})}</div>
+  <div class="card f1"><h3>Events</h3>
+    <div class="li">${IC('warn')}<span><b>18 Sep</b> · FD ₹3,00,000 matured, paid to savings, not renewed</span></div>
+    <div class="li">${IC('warn')}<span><b>22 Sep</b> · ₹2.4 lakh transferred to another bank</span></div>
+    <div class="li">${IC('err')}<span><b>12 Oct</b> · Complaint: mobile banking OTP not received after SIM change · <b>open 45 days</b></span></div>
+    <div class="li">${IC('neu')}<span><b>Aug</b> · Deposit campaign SMS · no response</span></div></div>
+</div>
+${AI('Measured changes',`<div>Balance down 91% in 6 months.</div><div>Mobile banking logins: 0 since 12 Oct.</div><div>One open service complaint.</div><div class="flag err"><b>Hold sales outreach</b>An unresolved service issue exists. Contact should start with service recovery.</div><div class="ai-note">The AI reports what changed. It does not assume why the customer left.</div>`)}`,'grid-template-columns:1fr 380px','RT',F2BAR)},
+
+{t:'Disengagement Diagnosis and Recoverability',cap:'AI attrition-risk band and recoverability, separating facts from possible reasons',file:'Diagnosis_and_Recoverability',
+ctl:{ai:'Estimates risk and recoverability',bank:'Reviewer confirms or corrects',sys:'Analytics platform, CRM',next:'Retention strategy'},
+render:()=>W2('Retention and Campaign Workbench',F2C+' › Diagnosis',`
+<div style="grid-column:1/-1">${KPIS([['Attrition risk','High','AI estimate','err'],['Recoverability','Medium–High','service issue is fixable','ok'],['Relationship value','₹3.4 L','deposits at risk'],['Confidence','Medium','no customer feedback yet','warn']])}</div>
+<div class="card"><h3>Observed facts</h3><div class="li">${IC('ok')}<span>FD matured, not renewed</span></div><div class="li">${IC('ok')}<span>Balance down from ₹4.2 L to ₹0.38 L</span></div><div class="li">${IC('ok')}<span>Mobile banking unusable since 12 Oct</span></div><div class="li">${IC('ok')}<span>Complaint open 45 days</span></div></div>
+<div class="card"><h3>Possible reasons <span class="sub">not confirmed</span></h3><div class="li">${IC('info','?')}<span>Frustration with unresolved digital access</span></div><div class="li">${IC('info','?')}<span>Better deposit rate elsewhere</span></div><div class="li">${IC('info','?')}<span>Life event needing funds</span></div></div>
+${BANK('Reviewer · M. Divya',`<div class="sm">Confirmed: service issue is the likely main cause. Added: customer called branch twice in October.</div><div class="stamp">Service-led recovery<small>Confirmed 27 Nov 2026</small></div>`,'Review')}`,'grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto minmax(0,1fr)','RT',F2BAR)},
+
+{t:'Retention Strategy and Intervention Selection',cap:'Retention routes with AI-recommended service-first pathway, owners and hold conditions',file:'Retention_Strategy',
+ctl:{ai:'Recommends service first',bank:'Bank approves the recovery plan',sys:'CRM, complaints system',next:'Campaign design'},
+render:()=>W2('Retention and Campaign Workbench',F2C+' › Strategy',`
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Route</th><th>Order</th><th>Owner</th><th>Status</th></tr>
+  <tr class="hl-row"><td class="b5">Resolve service issue: re-register mobile banking</td><td>1</td><td>Digital banking support</td><td>${AIB('Recommended first')}</td></tr>
+  <tr><td class="b5">RM check-in call</td><td>2</td><td>S. Mohan, RM</td><td>${B('info','After step 1')}</td></tr>
+  <tr><td class="b5">Deposit renewal discussion</td><td>3</td><td>S. Mohan, RM</td><td>${B('warn','On hold')}</td></tr>
+  <tr><td class="b5">Digital activation support</td><td>with 1</td><td>Digital banking support</td><td>${B('info','Included')}</td></tr>
+  <tr><td class="b5">Product review</td><td>–</td><td>–</td><td>${B('neu','Not now')}</td></tr>
+  <tr><td class="b5">No contact</td><td>–</td><td>–</td><td>${B('neu','Not selected')}</td></tr></table>
+  <div style="padding:12px 16px"><div class="flag"><b>Hold condition</b>No product or renewal message until the complaint is closed and the customer confirms access works.</div></div></div>
+${BANK('Plan approval',`${KV([['Approved by','R. Latha, Retention Manager'],['Date','27 Nov 2026'],['Plan','Service-first recovery']])}<div class="stamp">Approved</div>`,'Bank decision')}`,'grid-template-columns:1fr 360px','RT',F2BAR)},
+
+{t:'Campaign Design, Compliance and Approval',cap:'Retention campaign builder with compliance checks and sales messages suppressed',file:'Campaign_Design_and_Approval',
+ctl:{ai:'Builds the plan, enforces suppression',bank:'Marketing and compliance approve',sys:'Campaign engine, DND, consent',next:'Customer engagement'},
+render:()=>W2('Retention and Campaign Workbench','Campaigns › Win-back · Matured FD cohort',`
+<div class="card">${KV([['Segment','Matured FD not renewed + falling balance'],['Customers','3,240 · 412 with open service issues'],['Templates','SRV-01 service follow-up · DEP-WB-02 renewal'],['Language','Customer’s preferred, 4 languages'],['Frequency limit','2 messages in 30 days']])}
+  <div class="b6" style="margin:14px 0 6px">Checks</div><div class="li">${IC('ok')}<span>Consent and DND checked for every customer</span></div><div class="li">${IC('ok')}<span>Opted-out customers removed: 186</span></div><div class="li">${IC('ok')}<span>Marketing approval: CMP-WB-0412</span></div><div class="li">${IC('ok')}<span>Compliance review of renewal template</span></div></div>
+<div class="col"><div class="card"><h3>Message for Anand Kumar</h3>
+  <div class="card" style="background:#FAFBFC;margin-bottom:8px"><div class="row sb"><b class="sm">1 · Service follow-up</b>${OK('Allowed')}</div><div class="sm">“We’re sorry about the trouble with mobile banking. Our team will call you to fix it today.”</div></div>
+  <div class="card" style="background:#FAFBFC;opacity:.7"><div class="row sb"><b class="sm">2 · Renewal offer</b>${B('warn','Suppressed')}</div><div class="sm">Released only after the complaint is closed.</div></div></div>
+  <div class="stamp">Conditional plan approved<small>Marketing and compliance · 27 Nov</small></div></div>`,'grid-template-columns:1fr 1fr','RT',F2BAR)},
+
+{t:'Customer Engagement and Reactivation',cap:'RM summary and customer interaction after service resolution, with response paths',file:'Engagement_and_Reactivation',
+ctl:{ai:'Prepares RM summary',bank:'RM speaks to the customer',sys:'CRM, complaints, deposit process',next:'Referral to renewal process'},
+render:()=>W2('Retention and Campaign Workbench',F2C+' › Engagement',`
+<div class="col">${AI('RM summary',`<div>Customer since 2014. FD ₹3 lakh matured in Sep and was not renewed. Mobile banking stopped working after a SIM change; complaint open 45 days. Prefers Tamil.</div><div class="flag ok"><b>Service issue resolved · 28 Nov</b>Mobile number re-registered through the existing Bank process. Complaint closed.</div>`)}
+  <div class="card"><h3>Response paths</h3><div class="row wrapx">${B('ok','✓ Accepted: renewal discussion')}${B('info','Callback')}${B('neu','Declined')}${B('err','Opt-out')}</div></div></div>
+<div class="card"><h3>Call notes · S. Mohan, 29 Nov</h3>
+  <div class="bub me" style="max-width:85%;margin-left:0;background:#EAF0F8;color:var(--ink)">RM: I’m calling to check that mobile banking works for you now.</div>
+  <div class="bub a" style="max-width:85%;margin-left:auto">Customer: Yes, it works. I moved money because I couldn’t access it.</div>
+  <div class="bub me" style="max-width:85%;margin-left:0;background:#EAF0F8;color:var(--ink)">RM: Would you like to talk about a deposit?</div>
+  <div class="bub a" style="max-width:85%;margin-left:auto">Customer: Yes, for about ₹2 lakh.</div>
+  <div class="flag ok" style="margin-top:10px"><b>Referred</b>To the deposit opening process · REF-WB-3391</div></div>`,'grid-template-columns:1fr 1fr','SM',F2BAR)},
+
+{t:'Win-back Outcome and Campaign Performance',cap:'Win-back outcome with service resolution, reactivation status and campaign results',file:'Winback_Outcome',
+ctl:{ai:'Tracks and attributes outcomes',bank:'Bank records final status',sys:'CBS, CRM, campaign reporting',next:'Relationship recovered'},
+render:()=>W2('Retention and Campaign Workbench','Campaigns › Win-back · Results',`
+<div style="grid-column:1/-1">${KPIS([['Retention rate','38%','of contacted customers','ok'],['Value recovered','₹14.6 Cr'],['Service issues resolved','389 of 412'],['Opt-outs','71'],['Open follow-ups','204','warn']])}</div>
+<div class="card"><h3>Anand Kumar · outcome</h3><div class="li">${IC('ok')}<span>Service issue resolved · 28 Nov</span></div><div class="li">${IC('ok')}<span>Customer responded · accepted</span></div><div class="li">${IC('ok')}<span>New FD ₹2,00,000 opened · 2 Dec</span></div><div class="li">${IC('ok')}<span>Mobile banking active · 9 logins</span></div><div style="margin-top:10px">${B('ok','Relationship recovered')}</div></div>
+<div class="card"><h3>Cohort status</h3>${[['Recovered',1231,'#17794A'],['Still inactive',1470,'#E7A33E'],['No further contact',539,'#9AA8BA']].map(([a,v,c])=>`<div class="hb" style="grid-template-columns:150px 1fr 60px;margin-bottom:10px"><span>${a}</span><span class="tr"><i style="width:${v/1500*100}%;background:${c}"></i></span><span class="b6" style="text-align:right">${v}</span></div>`).join('')}</div>`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','RT',F2BAR)}
+]};
+/* ================= F3 · Agentic Underwriting =================
+   Borrower: Sri Lakshmi Polymers Pvt Ltd · CIF 4410028735 · Cash credit renewal and enhancement ₹2.0 Cr → ₹3.0 Cr */
+const F3C='LOS › MSME › CC/CBE/2026/0784 · Sri Lakshmi Polymers';
+const F3BAR='#0B3A6E';
+const F3={id:'F3',short:'Underwriting',name:'Agentic Underwriting System',sub:'Credit underwriting and appraisal workbench',steps:[
+
+{t:'Loan Proposal Initiation and Checklist',cap:'Underwriting case initiated from LOS with AI-prepared product-specific checklist',file:'Proposal_and_Checklist',
+ctl:{ai:'Prepares the document checklist',bank:'Maker, checker and sanctioning roles set',sys:'LOS, CBS',next:'Document intelligence'},
+render:()=>W2('Credit Underwriting Workbench',F3C,`
+<div class="card" style="grid-column:1/-1;display:flex;gap:30px;align-items:center">
+  ${[['Borrower','Sri Lakshmi Polymers Pvt Ltd'],['CIF','4410028735'],['Facility','Cash credit · renewal + enhancement'],['Amount','₹2.0 Cr → ₹3.0 Cr'],['Tenure','12 months'],['Existing exposure','₹2.45 Cr']].map(([k,v])=>`<div><div class="xs muted">${k}</div><div class="b6">${v}</div></div>`).join('')}</div>
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Checklist item</th><th>Type</th><th>Status</th></tr>
+  ${[['Audited financials FY24, FY25','Financial','ok'],['Provisional financials FY26','Financial','ok'],['GST returns, 12 months','Tax','ok'],['Bank statements, 12 months','Banking','ok'],['Stock and debtor statement','Working capital','ok'],['Bureau reports: company and directors','Credit','ok'],['Factory property documents','Security','warn'],['Insurance of stock','Security','info']].map(([a,b,k])=>`<tr><td class="b5">${a}</td><td>${b}</td><td>${k==='ok'?OK('Received'):k==='warn'?WARN('Update pending'):PEND('Awaited')}</td></tr>`).join('')}</table></div>
+<div class="col">${BANK('Roles',`${KV([['Relationship owner','P. Kannan, Coimbatore MSME branch'],['Credit maker','R. Shalini, credit analyst'],['Checker','V. Prakash, Chief Manager'],['Sanctioning authority','Zonal credit committee']])}`,'Delegation')}
+  ${AI('Case set-up',`<div>Checklist built for MSME cash credit enhancement above ₹2 Cr.</div><div>2 items outstanding.</div>`)}</div>`,'grid-template-columns:1fr 420px;grid-template-rows:auto minmax(0,1fr)','RS',F3BAR)},
+
+{t:'Document Intelligence and Borrower Verification',cap:'AI document classification, extracted figures and a maker-corrected discrepancy',file:'Document_Intelligence',
+ctl:{ai:'Extracts figures, flags conflicts',bank:'Maker corrects the conflicting value',sys:'LOS, DMS, GSTN',next:'Financial analysis'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Documents',`
+<div class="col" style="gap:0"><div class="doc-bar"><b class="b5" style="color:var(--ink)">Audited balance sheet FY25</b><span>Page 4 of 22</span></div>
+  <div class="doc f1" style="border-radius:0 0 8px 8px"><span class="wm">SAMPLE</span><h4>Balance Sheet as at 31 March 2025</h4><div class="dsub">₹ in lakh</div>
+  <table><tr><td colspan="2"><b>Equity and liabilities</b></td></tr><tr><td>Share capital</td><td>250.00</td></tr><tr><td>Reserves and surplus</td><td><span class="hl-e">612.40</span></td></tr><tr><td>Long-term borrowings</td><td>180.00</td></tr><tr><td>Short-term borrowings</td><td>245.00</td></tr><tr><td>Trade payables</td><td>318.60</td></tr><tr><td>Other current liabilities</td><td>99.40</td></tr><tr><td><b>Total</b></td><td><span class="hl-t">1,705.40</span></td></tr><tr><td colspan="2"><b>Selected assets</b></td></tr><tr><td>Inventories</td><td><span class="hl-t">402.30</span></td></tr><tr><td>Trade receivables</td><td><span class="hl-t">366.10</span></td></tr></table></div></div>
+<div class="col">
+  <div class="card" style="padding:0"><table class="tbl"><tr><th>Figure</th><th>Extracted</th><th>Source</th><th>Status</th></tr>
+    <tr><td>Revenue FY25</td><td class="b5">₹18.40 Cr</td><td>P&amp;L p.6 · GST ₹18.12 Cr</td><td>${OK('Matches')}</td></tr>
+    <tr class="hl-row"><td>Reserves FY25</td><td class="b5">₹6.12 Cr <span class="xs muted">was ₹61.24 Cr</span></td><td>Balance sheet p.4</td><td>${OK('Corrected')}</td></tr>
+    <tr><td>Inventories</td><td class="b5">₹4.02 Cr</td><td>Balance sheet p.4</td><td>${OK('Matches')}</td></tr>
+    <tr><td>Receivables</td><td class="b5">₹3.66 Cr</td><td>Balance sheet p.4</td><td>${OK('Matches')}</td></tr>
+    <tr><td>FY26 provisional revenue</td><td class="b5">₹22.6 Cr</td><td>CA certificate</td><td>${WARN('GST shows ₹20.9 Cr')}</td></tr></table></div>
+  <div class="flag ok"><b>Maker correction · R. Shalini</b>OCR misread the decimal in reserves. Corrected to ₹612.40 lakh against the signed PDF.</div>
+  <div class="flag err"><b>Blocked from assessment</b>FY26 provisional revenue differs from GST by 8%. Borrower asked to reconcile.</div>
+  ${AI('Document intelligence',`<div>Classified 18 documents and extracted 142 figures, each linked to its page.</div><div>Cross-checked revenue against GST returns and bank statement credits.</div><div class="ai-note">Figures with unresolved conflicts cannot be used in the financial analysis.</div>`)}</div>`,'grid-template-columns:1fr 1fr','RS',F3BAR)},
+
+{t:'Financial Analysis and Credit Information',cap:'Financial ratios, trends, working capital need, bureau and account conduct with source references',file:'Financial_Analysis',
+ctl:{ai:'Computes ratios, explains variances',bank:'Credit analyst reviews the assessment',sys:'LOS, credit bureaus, CBS',next:'Risk and policy assessment'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Financials',`
+<div class="card"><h3>Revenue, ₹ Cr</h3>${LINE([14.2,16.8,18.4,20.9],['FY23','FY24','FY25','FY26 (GST)'])}
+  <table class="tbl" style="margin-top:8px"><tr><th>Ratio</th><th>FY24</th><th>FY25</th><th>Policy</th></tr>
+  <tr><td>Current ratio</td><td>1.31</td><td class="b6" style="color:var(--warn)">1.22</td><td>≥ 1.25</td></tr>
+  <tr><td>DSCR</td><td>1.62</td><td>1.71</td><td>≥ 1.40</td></tr>
+  <tr><td>TOL / TNW</td><td>2.4</td><td>2.1</td><td>≤ 3.0</td></tr>
+  <tr><td>EBITDA margin</td><td>11.2%</td><td>12.0%</td><td>–</td></tr></table></div>
+<div class="col"><div class="card">${KV([['Working capital need (FY27)','₹3.1 Cr, turnover method'],['Bureau: company','CMR-4 · no overdue'],['Bureau: directors','760, 742 · clean'],['Account conduct','Utilisation 88% · no overdrawals'],['Related-party exposure','₹40 L to group firm']])}</div>
+  ${AI('Variances explained',`<div>Current ratio fell because creditors grew faster than stock during expansion.</div><div>Revenue growth of 14% is consistent with GST filings.</div><div class="ai-note">Every figure links back to its page in the source document.</div>`)}</div>`,'grid-template-columns:1fr 440px','RS',F3BAR)},
+
+{t:'Borrower Risk, Collateral and Policy Assessment',cap:'Consolidated risk, collateral coverage and policy checks separating breaches, exceptions and observations',file:'Risk_Collateral_Policy',
+ctl:{ai:'Consolidates risks, runs policy checks',bank:'Exceptions routed for approval',sys:'LOS, Property DD, rating model',next:'Credit memorandum'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Risk',`
+<div style="grid-column:1/-1">${KPIS([['Internal rating','IB-4','Moderate risk'],['Collateral cover','1.48×','Factory + stock'],['Hard-rule breaches','0','','ok'],['Exceptions','1','needs approval','warn'],['Collateral conditions','1','','warn']])}</div>
+<div class="card"><h3>Policy and collateral</h3>
+  <div class="flag ok"><b>Hard rules</b>No breach: rating, bureau, sector and exposure limits within policy.</div>
+  <div class="flag" style="margin-top:8px"><b>Exception requiring approval</b>Current ratio 1.22 against policy minimum 1.25.</div>
+  <div class="flag" style="margin-top:8px"><b>Collateral condition · from Property Due Diligence</b>Factory title clear. Encumbrance certificate to be updated to Nov 2026 before release.</div></div>
+<div class="card"><h3>AI observations <span class="sub">not policy findings</span></h3><div class="li">${IC('info')}<span>Top 3 buyers are 46% of sales</span></div><div class="li">${IC('info')}<span>Polymer prices volatile in last 2 quarters</span></div><div class="li">${IC('info')}<span>Group firm exposure ₹40 L, regularly serviced</span></div></div>`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','RS',F3BAR)},
+
+{t:'AI-Assisted Credit Memorandum',cap:'Editable AI-drafted credit appraisal memorandum with citations',file:'Credit_Memorandum',
+ctl:{ai:'Drafts the memo with citations',bank:'Maker edits and submits',sys:'LOS, DMS',next:'Maker-checker and sanction'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Memorandum',`
+<div class="col" style="gap:0"><div class="doc-bar"><b class="b5" style="color:var(--ink)">Credit appraisal memorandum · Draft v2</b>${B('ai','✦ AI-drafted, maker-edited')}</div>
+  <div class="doc f1" style="border-radius:0 0 8px 8px;font-size:13px;line-height:1.6"><span class="wm">DRAFT</span>
+  <p><b>1. Borrower.</b> Sri Lakshmi Polymers Pvt Ltd, Coimbatore. Plastic packaging since 2011. Banking with us since 2017. <span class="xs" style="color:var(--teal)">[KYC, CBS]</span></p>
+  <p style="margin-top:6px"><b>2. Request.</b> Renewal and enhancement of cash credit from ₹2.0 Cr to ₹3.0 Cr.</p>
+  <p style="margin-top:6px"><b>3. Financials.</b> Revenue ₹18.4 Cr in FY25, up 9.5%. DSCR 1.71. TOL/TNW 2.1. <span class="xs" style="color:var(--teal)">[FS p.4, p.6]</span></p>
+  <p style="margin-top:6px"><b>4. Bureau and conduct.</b> CMR-4, no overdue. Account conduct satisfactory. <span class="xs" style="color:var(--teal)">[Bureau, CBS]</span></p>
+  <p style="margin-top:6px"><b>5. Strengths.</b> Steady growth, good servicing record, collateral cover 1.48×.</p>
+  <p style="margin-top:6px"><b>6. Risks and exception.</b> Buyer concentration. Current ratio 1.22 below 1.25. <span class="hl">Mitigant: margin of 25% on stock, quarterly review.</span></p>
+  <p style="margin-top:6px"><b>7. Security.</b> Hypothecation of stock and debtors; EM of factory land and building.</p></div></div>
+<div class="col">${AI('Memo assistant',`<div>Drafted 7 sections from verified figures only.</div><div>Each statement shows its source.</div>`)}
+  <div class="card"><h3>Maker actions</h3><div class="li">${IC('ok')}<span>Edited section 6 mitigant</span></div><div class="li">${IC('ok')}<span>Checked all 14 citations</span></div><div class="li">${IC('ok')}<span>FY26 reconciliation received</span></div><div class="row" style="margin-top:10px"><span class="cb">Request evidence</span><span class="cb pri">Submit for review</span></div></div></div>`,'grid-template-columns:1fr 400px','RS',F3BAR)},
+
+{t:'Maker-Checker and Sanction Approval',cap:'Review workbench with checker observations, delegated route and authorised conditional sanction',file:'Maker_Checker_and_Sanction',
+init:root=>{const bs=root.querySelectorAll('[data-s]');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');}));},
+ctl:{ai:'Tracks open exceptions',bank:'Committee records the decision',sys:'LOS',next:'Sanction conditions'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Approval',`
+<div class="card"><h3>Approval route</h3>
+  <div class="tl">
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>Maker · R. Shalini</b><br><span class="sm ink2">Recommended ₹3.0 Cr with conditions</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>Checker · V. Prakash</b><br><span class="sm ink2">“Agree. Exception acceptable with stock margin.”</span></span></div>
+    <div class="it"><span class="dot2" style="background:#3BA755">✓</span><span><b>Zonal credit committee</b><br><span class="sm ink2">Met 5 Dec 2026</span></span></div>
+  </div>
+  <div class="flag" style="margin-top:8px"><b>Open items</b>Current ratio exception (for approval) · EC update (condition)</div></div>
+${BANK('Committee decision',`<div class="row wrapx"><button class="cb" data-s>Return for rework</button><button class="cb" data-s>Request information</button><button class="cb" data-s>Defer</button><button class="cb" data-s>Recommend approval</button><button class="cb okb on" data-s>Record authorised decision</button></div>
+  <div class="stamp">Sanctioned with conditions<small>Zonal credit committee · 5 Dec 2026 · recorded in LOS</small></div>
+  ${KV([['Limit','₹3.0 Cr cash credit'],['Exception','Current ratio approved'],['Conditions','EC update; stock insurance']])}`,'Authorised decision')}`,'grid-template-columns:1fr 1fr','VP',F3BAR)},
+
+{t:'Sanction Conditions, Fulfilment and Handover',cap:'Sanction conditions tracked to fulfilment and covenants passed to monitoring',file:'Conditions_and_Handover',
+ctl:{ai:'Tracks conditions, sets up monitoring',bank:'Bank fulfils and releases limit',sys:'LOS, CBS, EWS',next:'Facility under monitoring'},
+render:()=>W2('Credit Underwriting Workbench',F3C+' › Fulfilment',`
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Condition</th><th>Owner</th><th>Status</th></tr>
+  <tr><td class="b5">Sanction letter accepted</td><td>Borrower</td><td>${OK('Done 8 Dec')}</td></tr>
+  <tr><td class="b5">Documents executed</td><td>Branch</td><td>${OK('Done 9 Dec')}</td></tr>
+  <tr><td class="b5">EC updated to Nov 2026</td><td>Legal</td><td>${OK('Done 10 Dec')}</td></tr>
+  <tr><td class="b5">Mortgage created and CERSAI filed</td><td>Branch</td><td>${OK('Done 11 Dec')}</td></tr>
+  <tr><td class="b5">Stock insurance, Bank clause</td><td>Borrower</td><td>${OK('Done 11 Dec')}</td></tr>
+  <tr><td class="b5">Limit set up in CBS</td><td>Branch</td><td>${OK('Live 12 Dec')}</td></tr></table></div>
+<div class="col"><div class="card"><h3>Passed to monitoring (EWS)</h3><div class="li">${IC('info')}<span>Stock statement monthly, by 10th</span></div><div class="li">${IC('info')}<span>Current ratio ≥ 1.25 at next review</span></div><div class="li">${IC('info')}<span>Buyer concentration, quarterly</span></div><div class="li">${IC('info')}<span>Annual review · Dec 2027</span></div></div>
+  ${AI('Fulfilment agent',`<div>Released the limit set-up task only after all mandatory conditions were done.</div><div class="ai-note">Full audit trail retained in LOS.</div>`)}</div>`,'grid-template-columns:1fr 420px','RS',F3BAR)}
+]};
+
+/* ================= F4 · Early Warning Signal Agent =================
+   Borrower: Kaveri Auto Components · CIF 3307719842 · CC ₹1.5 Cr + TL ₹80 L · Hosur */
+const F4C='EWS › Kaveri Auto Components · CIF 3307719842';
+const F4BAR='#1F3D4A';
+const F4={id:'F4',short:'EWS',name:'Early Warning Signal Agent',sub:'Credit portfolio monitoring and early warning workbench',steps:[
+
+{t:'Credit Portfolio Monitoring Dashboard',cap:'Portfolio monitoring dashboard with segment risk view and watchlist',file:'Portfolio_Dashboard',
+ctl:{ai:'Surfaces recent changes',bank:'Monitoring officer selects a borrower',sys:'LMS, CBS',next:'Signal detection'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench','EWS › Portfolio',`
+<div style="grid-column:1/-1">${KPIS([['MSME exposure','₹8,420 Cr'],['Accounts monitored','14,860'],['On watchlist','312'],['New signals this week','47','','warn']])}</div>
+<div class="card"><h3>Signals by sector and region <span class="sub">% of accounts with new signals</span></h3>${HEAT(['Chennai','Coimbatore','Hosur','Madurai'],[['Auto components',22,18,54,15],['Textiles',41,48,12,36],['Food processing',12,9,8,21],['Plastics',26,31,19,14]])}</div>
+<div class="card" style="padding:0"><div class="b6 lg" style="padding:12px 16px">Recent changes</div><table class="tbl"><tr><th>Borrower</th><th>Exposure</th><th>Change</th><th></th></tr>
+  <tr class="hl-row"><td class="b5">Kaveri Auto Components</td><td>₹2.3 Cr</td><td>3 new signals</td><td><span class="cb pri">Review</span></td></tr>
+  <tr><td class="b5">Sundaram Weaves</td><td>₹1.1 Cr</td><td>1 new signal</td><td><span class="cb">Review</span></td></tr>
+  <tr><td class="b5">Anbu Foods</td><td>₹0.6 Cr</td><td>Signal cleared</td><td><span class="cb">View</span></td></tr></table></div>`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','MO',F4BAR)},
+
+{t:'Data Consolidation and Risk Indicator Detection',cap:'Consolidated borrower data with trends, source freshness and triggered indicators',file:'Indicator_Detection',
+ctl:{ai:'Consolidates data, detects indicators',bank:'Authorised data only',sys:'CBS, LMS, covenant system',next:'Risk correlation'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench',F4C+' › Data',`
+<div class="card"><h3>Operating credits, ₹ lakh a month</h3>${LINE([96,92,94,81,70,62],['Jun','Jul','Aug','Sep','Oct','Nov'],{col:F4BAR,fill:'rgba(31,61,74,.08)'})}</div>
+<div class="card"><h3>CC utilisation, %</h3>${LINE([71,74,72,85,93,97],['Jun','Jul','Aug','Sep','Oct','Nov'],{col:'#B42318',fill:'rgba(180,35,24,.06)',unit:'%'})}</div>
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Indicator</th><th>Source</th><th>Updated</th><th>Status</th></tr>
+  <tr><td class="b5">Operating credits down 34% in 3 months</td><td>CBS</td><td>Today</td><td>${ERR('Triggered')}</td></tr>
+  <tr><td class="b5">Utilisation above 95%</td><td>CBS</td><td>Today</td><td>${ERR('Triggered')}</td></tr>
+  <tr><td class="b5">Stock statement overdue 21 days</td><td>Covenant system</td><td>Today</td><td>${WARN('Triggered')}</td></tr>
+  <tr><td class="b5">TL instalments</td><td>LMS</td><td>Today</td><td>${OK('Paid on time')}</td></tr>
+  <tr><td class="b5">GST filings</td><td>External, permitted</td><td>${B('warn','42 days old')}</td><td>${B('neu','Stale')}</td></tr></table></div>
+${AI('Detection',`<div>3 new indicators, each linked to its source record.</div><div>GST data is stale and marked as such.</div>`)}`,'grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)','MO',F4BAR)},
+
+{t:'AI Risk Correlation and Explainability',cap:'AI monitoring risk band with contributing signals, chronology and alternative explanations',file:'Risk_Correlation',
+ctl:{ai:'Correlates signals into a risk band',bank:'Officer validates',sys:'EWS engine',next:'Watchlist case'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench',F4C+' › Analysis',`
+<div class="col"><div class="card"><div class="row sb"><span class="b6 lg">Monitoring risk band</span>${B('err','Elevated')}</div><div class="sm ink2" style="margin-top:6px">AI estimate · confidence medium · subject to officer validation</div>
+  <div class="b6" style="margin:14px 0 6px">Contributing signals</div>
+  ${[['Falling operating credits',40],['High utilisation',35],['Overdue stock statement',25]].map(([a,v])=>`<div class="hb" style="grid-template-columns:200px 1fr 40px;margin-bottom:8px"><span>${a}</span><span class="tr"><i style="width:${v/40*100}%;background:#B42318"></i></span><span class="b6">${v}%</span></div>`).join('')}</div>
+  <div class="card f1"><h3>Confirmed vs estimated</h3><div class="li">${IC('err')}<span><b>Confirmed covenant breach:</b> stock statement not submitted</span></div><div class="li">${IC('info')}<span><b>AI-estimated risk:</b> cash-flow stress from falling credits and rising use</span></div></div></div>
+${AI('Explanation',`${SEC('Chronology','Sep: credits start falling · Oct: utilisation passes 90% · Nov: stock statement missed')}${SEC('Trend','Three months of steady decline, not a one-off')}${SEC('Alternative explanations','Seasonal slowdown in auto orders · payments routed to another bank')}<div class="ai-note">No change to asset classification or limit.</div>`)}`,'grid-template-columns:1fr 420px','MO',F4BAR)},
+
+{t:'Risk Watchlist and Case Assignment',cap:'Signals consolidated into one owned EWS case with assignment and escalation route',file:'Watchlist_Case',
+ctl:{ai:'Creates one case from all signals',bank:'Officer assigns and sets deadline',sys:'EWS case management',next:'RM investigation'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench','EWS › Cases › EWS-2026-1183',`
+<div class="card">${KV([['Case','EWS-2026-1183'],['Borrower','Kaveri Auto Components'],['Facilities','CC ₹1.5 Cr · TL ₹80 L'],['Signals','3 · severity high, high, medium'],['Watchlist','Added · enhanced monitoring'],['Asset classification','Standard · unchanged'],['Assigned RM','D. Suresh, Hosur branch'],['Review deadline','10 Dec 2026'],['Escalation route','Regional credit monitoring cell']])}
+  <div class="row" style="margin-top:14px"><span class="cb pri">Assign</span><span class="cb">Escalate</span><span class="cb">Link existing case</span></div></div>
+${AI('Case agent',`<div>Grouped 3 signals into one case so the RM works on a single view.</div><div>No existing EWS case found for this borrower.</div><div class="ai-note">Watchlist entry does not change the account’s classification.</div>`)}`,'grid-template-columns:1fr 400px','MO',F4BAR)},
+
+{t:'RM Investigation and Signal Validation',cap:'RM investigation console with AI evidence summary, suggested questions and signal validation',file:'RM_Investigation',
+ctl:{ai:'Summarises evidence, suggests questions',bank:'RM validates signals',sys:'CRM call reports, covenant docs',next:'Intervention plan'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench','EWS › Cases › EWS-2026-1183 › Investigation',`
+<div class="col">${AI('Evidence summary',`<div>Credits fell from ₹96 L to ₹62 L a month. Utilisation rose to 97%. Stock statement for October not received. Last call report (Aug) mentions a new contract with a two-wheeler maker.</div>${SEC('Suggested questions','Has the large buyer reduced orders? · Are payments coming into another bank? · When will the stock statement be submitted?')}`)}
+  <div class="card"><h3>Information requested</h3><div class="li">${IC('ok')}<span>October stock statement · received 4 Dec</span></div><div class="li">${IC('info')}<span>Debtor ageing list · awaited</span></div></div></div>
+<div class="card"><h3>RM visit · D. Suresh, 3 Dec</h3><div class="card" style="background:#FAFBFC;font-size:13.5px">“Main buyer delayed payments by 60 days. Promoter has diverted no funds; collections still come to us. Stock statement given.”</div>
+  <div class="b6" style="margin:12px 0 6px">Signal validation</div>
+  <div class="li">${IC('ok')}<span>Falling credits · confirmed, buyer delay</span></div><div class="li">${IC('ok')}<span>High utilisation · confirmed</span></div><div class="li">${IC('neu')}<span>Stock statement · resolved, now received</span></div>
+  <div class="row" style="margin-top:10px">${OK('Submitted to credit monitoring')}</div></div>`,'grid-template-columns:1fr 1fr','DS',F4BAR)},
+
+{t:'Intervention Planning and Approval',cap:'AI-suggested interventions with owners, due dates and routing for higher-impact actions',file:'Intervention_Plan',
+ctl:{ai:'Suggests interventions',bank:'RM selects; authority approves',sys:'EWS case management',next:'Follow-up'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench','EWS › Cases › EWS-2026-1183 › Plan',`
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Action</th><th>Suggested by</th><th>Owner</th><th>Due</th><th>Approval</th></tr>
+  <tr><td class="b5">Meet promoter and buyer</td><td>AI</td><td>D. Suresh</td><td>12 Dec</td><td>${B('neu','Not needed')}</td></tr>
+  <tr><td class="b5">Monthly review instead of quarterly</td><td>AI</td><td>Monitoring cell</td><td>From Dec</td><td>${B('neu','Not needed')}</td></tr>
+  <tr><td class="b5">Debtor ageing and updated financials</td><td>AI</td><td>D. Suresh</td><td>15 Dec</td><td>${B('neu','Not needed')}</td></tr>
+  <tr><td class="b5">Stock audit</td><td>RM</td><td>Monitoring cell</td><td>31 Dec</td><td>${OK('Approved')}</td></tr>
+  <tr style="opacity:.6"><td class="b5">Collateral review</td><td>AI</td><td>–</td><td>–</td><td>${B('neu','Not selected')}</td></tr></table></div>
+${BANK('Plan approval',`${KV([['Approved by','A. Rajan, Regional Credit Monitoring'],['Date','5 Dec 2026']])}<div class="stamp">Plan approved<small>4 actions · 2 owners</small></div>`,'Bank decision')}`,'grid-template-columns:1fr 360px','AR',F4BAR)},
+
+{t:'Follow-up, Escalation and Watchlist Outcome',cap:'Updated risk trends after intervention and authorised watchlist outcome',file:'Watchlist_Outcome',
+ctl:{ai:'Tracks trends after action',bank:'Authorised official decides outcome',sys:'EWS, LMS',next:'Continue monitoring'},
+render:()=>W2('Portfolio Monitoring and EWS Workbench','EWS › Cases › EWS-2026-1183 › Outcome',`
+<div class="card"><h3>Utilisation after intervention, %</h3>${LINE([97,95,88,82],['Nov','Dec','Jan','Feb'],{col:F4BAR,fill:'rgba(31,61,74,.08)',unit:'%'})}
+  <div class="li">${IC('ok')}<span>All 4 actions completed</span></div><div class="li">${IC('ok')}<span>Buyer payments resumed in January</span></div></div>
+<div class="col"><div class="card"><h3>Possible paths</h3><div class="row wrapx">${B('ok','Improved')}${B('neu','Unchanged')}${B('err','Deteriorating')}</div><div class="sm ink2" style="margin-top:8px">This case: <b>Improved</b></div></div>
+  ${BANK('Outcome · A. Rajan',`<div class="stamp">Continue monitoring<small>Review watchlist exit in Mar 2027</small></div><div class="xs muted">Other options: approve watchlist exit · transfer to stressed-asset workflow</div>`,'Authorised decision')}</div>`,'grid-template-columns:1fr 400px','AR',F4BAR)}
+]};
+
+/* ================= F5 · Real-Time Fraud Detection =================
+   Customer N. Geetha · savings ••6620 · UPI ₹48,000 to payee added 18 minutes earlier, 23:42 */
+const F5BAR='#2B2D42';
+const F5={id:'F5',short:'Fraud',name:'Real-Time Fraud Detection',sub:'Real-time fraud monitoring and investigation console',steps:[
+
+{t:'Transaction Event Capture',cap:'Live transaction assessment dashboard with the selected UPI payment',file:'Transaction_Capture',
+ctl:{ai:'Starts assessment before response',bank:'Payment flow waits for decision',sys:'UPI switch, CBS',next:'Context enrichment'},
+render:()=>W2('Fraud Monitoring Console','Live › UPI and IMPS',`
+<div class="card" style="padding:0"><div class="row sb" style="padding:12px 16px"><span class="b6 lg">Incoming payment requests</span>${B('ok','● Live')}</div>
+  <table class="tbl"><tr><th>Time</th><th>Channel</th><th>Reference</th><th>Customer</th><th>Payee</th><th>Amount</th><th>Status</th></tr>
+  <tr><td class="mono">23:41:58</td><td>UPI</td><td class="mono">RRN 6331••4410</td><td>••2281</td><td>••okaxis</td><td>₹1,200</td><td>${OK('Cleared')}</td></tr>
+  <tr class="hl-row"><td class="mono">23:42:07</td><td>UPI</td><td class="mono">RRN 6331••4417</td><td>N. G•••• ••6620</td><td>new payee ••ybl</td><td>₹48,000</td><td>${B('info','Assessing')}</td></tr>
+  <tr><td class="mono">23:42:09</td><td>IMPS</td><td class="mono">IMPS ••8821</td><td>••9012</td><td>••1145</td><td>₹6,500</td><td>${OK('Cleared')}</td></tr>
+  <tr><td class="mono">23:42:12</td><td>UPI</td><td class="mono">RRN 6331••4423</td><td>••7730</td><td>••paytm</td><td>₹349</td><td>${OK('Cleared')}</td></tr></table></div>
+${AI('Assessment started',`${KV([['Source reference','UPI switch · RRN 6331••4417'],['Decision window','Within the payment timeout'],['Response','Not yet returned']])}`)}`,'grid-template-columns:1fr 360px','FA',F5BAR)},
+
+{t:'Transaction Context and Feature Enrichment',cap:'Permitted transaction history, payee, device and session context with source status',file:'Context_Enrichment',
+ctl:{ai:'Assembles risk inputs',bank:'Permitted sources only',sys:'CBS, device, FRM history',next:'Fraud assessment'},
+render:()=>W2('Fraud Monitoring Console','Live › RRN 6331••4417',`
+<div class="card"><h3>Customer’s UPI payments, last 30 days</h3><div class="chart" style="height:150px">${[['≤₹1k',41],['₹1–5k',12],['₹5–10k',3],['₹10–25k',1],['>₹25k',0]].map(([m,v])=>`<div><span class="b6" style="color:var(--ink)">${v}</span><i style="height:${v/41*100}%"></i>${m}</div>`).join('')}</div><div class="xs muted">Largest payment in 12 months: ₹14,500</div></div>
+<div class="card" style="padding:0"><table class="tbl"><tr><th>Input</th><th>Value</th><th>Source</th></tr>
+  <tr><td>Payee</td><td>Added 18 minutes ago</td><td>${OK('Available')}</td></tr>
+  <tr><td>Device</td><td>Usual device</td><td>${OK('Available')}</td></tr>
+  <tr><td>Session</td><td>Login 23:21, payee added 23:24</td><td>${OK('Available')}</td></tr>
+  <tr><td>Time of day</td><td>Unusual for this customer</td><td>${OK('Available')}</td></tr>
+  <tr><td>Prior fraud reports</td><td>None on customer</td><td>${OK('Available')}</td></tr>
+  <tr><td>Payee reputation</td><td>–</td><td>${B('warn','Stale · 6 h old')}</td></tr></table></div>`,'grid-template-columns:1fr 1fr','FA',F5BAR)},
+
+{t:'Rules and AI-Based Fraud Assessment',cap:'Bank fraud rules alongside model anomaly result with consolidated risk band',file:'Fraud_Assessment',
+ctl:{ai:'Scores anomaly with uncertainty',bank:'Bank rules apply',sys:'Fraud engine',next:'Decision policy'},
+render:()=>W2('Fraud Monitoring Console','Live › RRN 6331••4417 › Assessment',`
+<div class="card"><h3>Bank rule checks</h3><div class="li">${IC('ok')}<span>Within customer’s UPI limit</span></div><div class="li">${IC('warn')}<span>New-payee rule: triggered</span></div><div class="li">${IC('ok')}<span>Not on blocked-payee list</span></div><div class="li">${IC('ok')}<span>Device registered</span></div><div class="xs muted" style="margin-top:8px">Rule thresholds are not shown.</div></div>
+<div class="card"><h3>Model result</h3><div class="row sb"><span class="b6 lg">Risk band</span>${B('err','High')}</div>${KV([['Scored at','23:42:07.412'],['Model version','FRD-UPI 3.4'],['Latency','86 ms']])}<div class="flag" style="margin-top:10px"><b>Uncertainty</b>Payee reputation data is 6 hours old.</div></div>
+${AI('Outcome',`<div>Flagged for an additional Bank-authorised control before execution.</div>`)}`,'grid-template-columns:1fr 1fr 340px','FA',F5BAR)},
+
+{t:'Explainability and Decision Policy',cap:'Investigator explanation and Bank decision policy selecting additional authentication',file:'Explainability_and_Policy',
+ctl:{ai:'Explains the risk',bank:'Bank policy selects the action',sys:'Fraud engine, policy service',next:'Customer verification'},
+render:()=>W2('Fraud Monitoring Console','Live › RRN 6331••4417 › Policy',`
+${AI('Why this payment is high risk',`<div class="li">${IC('info','1')}<span>More than 3× the customer’s largest payment this year</span></div><div class="li">${IC('info','2')}<span>Payee added minutes before the payment</span></div><div class="li">${IC('info','3')}<span>Late-night payment, unusual for this customer</span></div><div class="li">${IC('ok')}<span>Usual device, so account takeover is less likely</span></div>`)}
+<div class="card"><h3>Bank decision policy</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="card" style="opacity:.6"><b>Proceed</b></div>
+    <div class="card" style="border:2px solid var(--navy)"><div class="row sb"><b>Additional authentication</b>${B('navy','Selected')}</div></div>
+    <div class="card" style="opacity:.6"><b>Hold for review</b></div>
+    <div class="card" style="opacity:.6"><b>Decline</b></div></div>
+  <div class="sm ink2" style="margin-top:12px">Selected by the Bank’s policy for a high-risk band on a new payee. The AI does not block funds itself.</div></div>`,'grid-template-columns:1fr 1fr','FA',F5BAR)},
+
+{t:'Customer Verification and Protective Action',cap:'Customer verification prompt that expires, with the payment system’s not-executed status',file:'Customer_Verification',
+ctl:{ai:'No action; waits for result',bank:'Bank authentication service',sys:'Mobile Banking, UPI switch',next:'Fraud case'},
+render:()=>`<div class="g" style="grid-template-columns:1fr 360px 1fr"><div class="col"><div class="card"><h3>What happened</h3><div class="flow">
+  <div class="fs"><span class="n bk">1</span><span><b>23:42:08 · Prompt sent</b><br><span class="sm ink2">Bank authentication service</span></span></div>
+  <div class="fs"><span class="n cu">2</span><span><b>23:44:08 · Not confirmed</b><br><span class="sm ink2">Prompt expired after 2 minutes</span></span></div>
+  <div class="fs"><span class="n bk">3</span><span><b>23:44:09 · Payment system status</b><br><span class="sm ink2">Transaction not executed</span></span></div></div></div></div>
+${PHONE(`<div class="ph-title">Confirm this payment</div>
+  <div class="card" style="padding:12px">${KV([['To','new payee ••ybl'],['Amount','₹48,000'],['From','Savings ••6620'],['Time','23:42']])}</div>
+  <div class="bub a" style="max-width:100%">Only confirm if you started this payment. Indian Bank will never ask you to share your PIN.</div>
+  <div class="card" style="padding:12px;border-left:3px solid var(--err)"><b>Request expired</b><div class="xs muted">Payment not made. No money left your account.</div></div>
+  <div class="ph-btn" style="margin-top:auto">Report a problem</div>`,'Security check','23:44')}
+<div class="col"><div class="card"><h3>Payment system response</h3>${KV([['RRN','6331••4417'],['Status',ERR('Not executed')],['Reason','Authentication not completed'],['Debit','None']])}</div>
+${BANK('Protective action',`<div class="li">${IC('ok')}<span>Customer shown a safety message</span></div><div class="li">${IC('ok')}<span>Payee flagged for review in the Bank’s payee control</span></div>`,'Bank systems')}
+${AI('Fraud engine',`<div>Recorded the verification result and the payment system’s final status for the case.</div><div class="ai-note">The not-executed status comes from the payment system, not from the AI.</div>`)}</div></div>`},
+
+{t:'Fraud Investigation and Analyst Review',cap:'Fraud case with chronology, indicators and analyst decision',file:'Fraud_Investigation',
+init:root=>{const bs=root.querySelectorAll('[data-f5]');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');}));},
+ctl:{ai:'Builds the case file',bank:'Analyst records the decision',sys:'Fraud case management',next:'Resolution'},
+render:()=>W2('Fraud Monitoring Console','Cases › FRM-2026-55120',`
+<div class="card"><h3>Chronology</h3><div class="tl">
+  <div class="it"><span class="dot2" style="background:#5A6578">1</span><span><b>23:21</b> · Login, usual device</span></div>
+  <div class="it"><span class="dot2" style="background:#E7A33E">2</span><span><b>23:24</b> · New payee added</span></div>
+  <div class="it"><span class="dot2" style="background:#B42318">3</span><span><b>23:42</b> · ₹48,000 payment, high risk</span></div>
+  <div class="it"><span class="dot2" style="background:#B42318">4</span><span><b>23:44</b> · Verification expired, not executed</span></div>
+  <div class="it"><span class="dot2" style="background:#0B3A6E">5</span><span><b>09:10 next day</b> · Customer called: received a “KYC update” call asking her to add a payee</span></div></div></div>
+${BANK('Analyst · F. Ahmed',`<div class="row wrapx"><button class="cb" data-f5>Request more evidence</button><button class="cb okb on" data-f5>Confirm suspicion</button><button class="cb" data-f5>Mark false positive</button><button class="cb" data-f5>Escalate</button></div>
+  <div class="card" style="padding:9px 12px;font-size:13px">“Social engineering attempt. Payee blocked through the Bank’s payee control. Customer advised.”</div>
+  <div class="stamp">Suspicion confirmed<small>F. Ahmed · 27 Nov 2026, 09:40</small></div>`,'Analyst decision')}`,'grid-template-columns:1fr 1fr','FA',F5BAR)},
+
+{t:'Resolution, System Reconciliation and Model Monitoring',cap:'Case resolution reconciled with Bank systems and model monitoring dashboard',file:'Resolution_and_Model_Monitoring',
+ctl:{ai:'Feeds reviewed outcome to monitoring',bank:'Case closed by analyst',sys:'Fraud case, UPI switch, CBS',next:'Feedback to model review'},
+render:()=>W2('Fraud Monitoring Console','Monitoring › November 2026',`
+<div class="card"><h3>Case FRM-2026-55120</h3>${KV([['Payment status','Not executed · reconciled with UPI switch and CBS'],['Disposition','Confirmed attempted fraud'],['Customer message','Approved template sent 27 Nov'],['Follow-up','None open']])}
+  <div class="b6" style="margin:14px 0 6px">Separate tracks</div><div class="li">${IC('ok')}<span>Transaction risk · handled at payment time</span></div><div class="li">${IC('ok')}<span>Fraud investigation · closed</span></div><div class="li">${IC('info')}<span>AML referral · payee details shared with AML team through authorised hand-off</span></div></div>
+<div class="col">${KPIS([['Flagged','2,184'],['Confirmed fraud','312'],['False positives','1,406','64%','warn'],['Median latency','74 ms'],['Customer friction','0.9%','of payments']])}
+  <div class="card f1"><h3>Confirmed fraud prevented, ₹ lakh by week</h3>${LINE([38,44,52,61],['W1','W2','W3','W4'],{col:F5BAR,fill:'rgba(43,45,66,.08)'})}</div></div>`,'grid-template-columns:420px 1fr','FA',F5BAR)}
+]};
+</script>
+<script>
+/* Use cases still to be built in the next stage: shown in the navigation, not yet selectable */
+const LATER=[];
+const UC=[F1,F2,F3,F4,F5];
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),scaleEl=$('#scale'),wrap=$('#wrap');
+let cu=0,cs=0;
+
+function frame(uc,i){
+  const st=uc.steps[i];
+  return `<div class="cv-top">
+    <div><div class="cv-id">${uc.id} · ${uc.name} · Step ${i+1} of ${uc.steps.length}</div><div class="cv-title">${st.t}</div></div>
+    <div class="cv-tr"><div class="mini">${uc.steps.map((_,j)=>`<span class="${j<i?'done':j===i?'on':''}">${j+1}</span>`).join('')}</div>
+    <span class="ind">Indicative Solution</span>
+    <div class="cv-brand"><span class="mark">IB</span>Indian Bank · Enterprise AI</div></div>
+  </div>
+  <div class="cv-body">${st.render()}</div>
+  <div class="cv-foot">
+    <div class="ctl"><span class="ctl-k k-ai">✦ AI</span><span>${st.ctl.ai}</span></div>
+    <div class="ctl"><span class="ctl-k k-bk">Bank</span><span>${st.ctl.bank}</span></div>
+    <div class="ctl"><span class="ctl-k k-sy">Systems</span><span>${st.ctl.sys}</span><span class="note">(planned integrations)</span></div>
+    <div class="next"><small>Next</small>${st.ctl.next}</div>
+  </div>`;
+}
+const caption=(uc,i)=>`${uc.id}: Step ${i+1} | ${uc.steps[i].cap}`;
+const fname=(uc,i)=>`${uc.id}_Step_${String(i+1).padStart(2,'0')}_${uc.steps[i].file}.png`;
+
+function buildNav(){
+  const nav=$('#nav');
+  UC.forEach((u,k)=>{const b=document.createElement('button');b.className='uc-btn';b.dataset.k=k;
+    b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.steps.length} steps</div></span>`;
+    b.onclick=()=>go(k,0);nav.appendChild(b);});
+  LATER.forEach(u=>{const b=document.createElement('button');b.className='uc-btn';b.disabled=true;
+    b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.n} steps · next build</div></span>`;nav.appendChild(b);});
+  const f=document.createElement('div');f.className='nav-foot';
+  f.innerHTML='<br><br><kbd>←</kbd> <kbd>→</kbd> <kbd>S</kbd> <kbd></kbd> ';nav.appendChild(f);
+}
+function render(){
+  const uc=UC[cu];
+  cv.innerHTML=frame(uc,cs);
+  uc.steps[cs].init&&uc.steps[cs].init(cv);
+  document.querySelectorAll('.uc-btn[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===cu));
+  $('#ucName').textContent=`${uc.id} · ${uc.name}`;$('#ucSub').textContent=uc.sub;
+  $('#pills').innerHTML=uc.steps.map((s,j)=>`<button class="pill ${j===cs?'on':''}" data-j="${j}" title="${s.t}" aria-selected="${j===cs}">${j+1}</button>`).join('');
+  $('#pills').querySelectorAll('.pill').forEach(p=>p.onclick=()=>go(cu,+p.dataset.j));
+  $('#capText').textContent=caption(uc,cs);
+  $('#prev').disabled=cu===0&&cs===0;
+  $('#next').disabled=cu===UC.length-1&&cs===uc.steps.length-1;
+  history.replaceState(null,'',`#${uc.id.toLowerCase()}-s${cs+1}`);
+  document.title=`${uc.id} Step ${cs+1} · ${uc.steps[cs].t}`;
+  fit();
+}
+function go(u,s){cu=u;cs=s;render();}
+function step(d){
+  let u=cu,s=cs+d;
+  if(s<0){if(u===0)return;u--;s=UC[u].steps.length-1;}
+  else if(s>=UC[u].steps.length){if(u===UC.length-1)return;u++;s=0;}
+  go(u,s);
+}
+function fit(){
+  const W=wrap.clientWidth,H=wrap.clientHeight,k=Math.min(W/1600,H/900);
+  scaleEl.style.width=1600*k+'px';scaleEl.style.height=900*k+'px';cv.style.transform=`scale(${k})`;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);}
+function shot(on){document.body.classList.toggle('shot',on);requestAnimationFrame(fit);}
+
+async function snap(){
+  if(!window.html2canvas){toast('Image export needs an internet connection to load its library. Use screenshot mode and your screenshot tool instead.');return null;}
+  try{await document.fonts.ready;}catch(e){}
+  const keep=[scaleEl.style.cssText,cv.style.transform];
+  scaleEl.style.cssText='position:fixed;left:0;top:0;width:1600px;height:900px;z-index:-1;border-radius:0;box-shadow:none';
+  cv.style.transform='none';
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  try{return await html2canvas(cv,{scale:2,backgroundColor:'#F1F4F8',logging:false,width:1600,height:900,windowWidth:1600,windowHeight:900,scrollX:0,scrollY:0});}
+  finally{scaleEl.style.cssText=keep[0];cv.style.transform=keep[1];fit();}
+}
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+function busy(on,txt,p){const b=$('#busy');b.classList.toggle('on',on);if(txt)$('#busyText').textContent=txt;$('#busyBar').style.width=(p||0)+'%';}
+
+async function savePng(){
+  busy(true,'Rendering 3200 × 1800 image…',40);
+  const c=await snap();busy(false);
+  if(!c)return;save(await toBlob(c),fname(UC[cu],cs));toast('Saved '+fname(UC[cu],cs));
+}
+async function saveAll(){
+  if(!window.html2canvas||!window.JSZip){toast('ZIP export needs an internet connection to load its libraries.');return;}
+  const zip=new JSZip(),list=[];UC.forEach((u,k)=>u.steps.forEach((_,j)=>list.push([k,j])));
+  const back=[cu,cs];let caps='';
+  for(let n=0;n<list.length;n++){
+    const[k,j]=list[n];busy(true,`Rendering ${n+1} of ${list.length}: ${fname(UC[k],j)}`,n/list.length*100);
+    go(k,j);const c=await snap();if(!c)break;
+    zip.file(fname(UC[k],j),await toBlob(c));caps+=`${fname(UC[k],j)}\t${caption(UC[k],j)}\n`;
+  }
+  zip.file('captions.txt',caps);
+  busy(true,'Compressing…',100);
+  const blob=await zip.generateAsync({type:'blob'});busy(false);
+  save(blob,'IndianBank_EnterpriseAI_F1-F5_Screens.zip');go(back[0],back[1]);toast(`Saved ${list.length} images and captions.txt`);
+}
+
+/* Wiring */
+buildNav();
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#sPrev').onclick=()=>step(-1);$('#sNext').onclick=()=>step(1);
+$('#shotBtn').onclick=()=>shot(true);$('#sExit').onclick=()=>shot(false);
+$('#pngBtn').onclick=savePng;$('#sPng').onclick=savePng;$('#allBtn').onclick=saveAll;
+$('#copyCap').onclick=()=>{const t=$('#capText').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Caption copied'),()=>toast(t));};
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='s'||e.key==='S')shot(!document.body.classList.contains('shot'));
+  else if(e.key==='Escape')shot(false);
+});
+addEventListener('resize',fit);
+let mvT;addEventListener('mousemove',()=>{if(!document.body.classList.contains('shot'))return;document.body.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>document.body.classList.remove('mv'),1800);});
+(function(){const m=location.hash.match(/^#([a-z]\d)-s(\d+)$/i);if(m){const k=UC.findIndex(u=>u.id===m[1].toUpperCase());if(k>=0&&+m[2]>=1&&+m[2]<=UC[k].steps.length){cu=k;cs=+m[2]-1;}}})();
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
 
