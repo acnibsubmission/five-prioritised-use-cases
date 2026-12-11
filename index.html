@@ -82,6 +82,43 @@ body.rail-off .show-rail{display:block}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 
+/* ===== Indian Bank console theme (outside the demo screens) ===== */
+:root{--ib-navy:#0A2A5C;--ib-navy2:#103672;--ib-gold:#F2B705;--ib-gold2:#FFD24D}
+body{background:#E9EEF6!important}
+.stage{background:#E9EEF6}
+.rail{background:linear-gradient(180deg,#0A2A5C 0%,#0C3270 100%);border-right:0;color:#fff;box-shadow:4px 0 24px -12px rgba(10,42,92,.6)}
+.rail-top .mark{background:var(--ib-gold);color:var(--ib-navy);font-weight:800}
+.rail-top b{color:#fff}
+.rail-top span.sub{color:rgba(255,255,255,.7)}
+.rail-top{border-bottom:3px solid var(--ib-gold);margin-bottom:8px;padding-bottom:14px}
+.rail-h{color:rgba(255,255,255,.6)}
+.rg{color:var(--ib-gold)}
+.rg::after{background:rgba(255,255,255,.18)}
+.uc-row{color:#fff}
+.uc-row .id{color:var(--ib-gold)}
+.uc-row:hover{background:rgba(255,255,255,.08)}
+.uc.on .uc-row{background:rgba(255,255,255,.14)}
+.path::before{background:rgba(255,255,255,.22)}
+.path button{color:rgba(255,255,255,.72)}
+.path .dot{background:var(--ib-navy2);border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.8)}
+.path li.done .dot{background:var(--ib-gold);border-color:var(--ib-gold);color:var(--ib-navy)}
+.path li.cur .dot{background:var(--ib-navy2);border-color:var(--ib-gold);color:var(--ib-gold2);box-shadow:0 0 0 4px rgba(242,183,5,.25)}
+.path li.cur button{color:#fff}
+.path li:not(.cur) button:hover{color:#fff}
+.p-hint{color:rgba(255,255,255,.72)}
+.p-hint b{color:var(--ib-gold)}
+.rail-foot{border-top:1px solid rgba(255,255,255,.16)}
+.rail-keys{color:rgba(255,255,255,.7)}
+.rail-keys kbd{border-color:rgba(255,255,255,.35);color:#fff}
+.rbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.rbtn:hover{border-color:var(--ib-gold);background:rgba(255,255,255,.14)}
+.rail .ind{background:var(--ib-gold);color:var(--ib-navy);border-color:var(--ib-gold);font-weight:700}
+.rail-list::-webkit-scrollbar{width:8px}.rail-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:4px}
+.next-pill{background:var(--ib-gold);color:var(--ib-navy);box-shadow:0 8px 22px -8px rgba(10,42,92,.6)}
+.next-pill:hover{background:var(--ib-gold2)}
+.show-rail{background:var(--ib-navy);color:#fff;border-color:var(--ib-navy)}
+.toast{background:var(--ib-navy)}
+
 /* ============ Demo layer inside the canvas ============ */
 #dm-layer{position:absolute;inset:0;pointer-events:none;z-index:40}
 #dm-layer>*{pointer-events:auto}
