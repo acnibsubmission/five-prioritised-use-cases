@@ -30,58 +30,177 @@ body{background:var(--s-bg);color:var(--s-ink);font-family:var(--sans);display:f
 button{font:inherit}
 :focus-visible{outline:2px solid var(--s-acc);outline-offset:2px}
 
-/* ============ Shell ============ */
-.sh-top{height:54px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--s-panel);border-bottom:1px solid var(--s-line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+/* ============ Shell (live demo) ============ */
 .mark{width:30px;height:30px;border-radius:7px;background:#0B3A6E;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em;flex:none}
-.brand .bar-sep{width:1px;height:18px;background:var(--s-line)}
-.brand .lite{font-weight:500;color:var(--s-ink2)}
-.ind{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:5px;background:#FFF4D6;color:#7A5200;border:1px solid #EFD48A;white-space:nowrap}
-.sh-top .right{margin-left:auto;font-size:12.5px;color:var(--s-ink2)}
-.sh-main{flex:1;display:flex;min-height:0}
-.sh-nav{width:232px;flex:none;background:var(--s-panel);border-right:1px solid var(--s-line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
-.nav-h{font-size:12px;font-weight:600;color:var(--s-ink2);padding:0 10px 8px}
-.nav-g{padding-top:14px}.nav-g:first-child{padding-top:0}
-.uc-btn{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:0;background:none;color:var(--s-ink);text-align:left;cursor:pointer;width:100%}
-.uc-btn:hover:not([disabled]){background:var(--s-acc-bg)}
-.uc-btn.on{background:var(--s-acc-bg);box-shadow:inset 3px 0 0 var(--s-acc)}
-.uc-btn[disabled]{opacity:.5;cursor:default}
-.uc-id{font-weight:700;font-size:12.5px;color:var(--s-acc);min-width:22px;padding-top:1px}
-.uc-nm{font-size:13.5px;font-weight:500;line-height:1.3}
-.uc-meta{font-size:11.5px;color:var(--s-ink2);margin-top:2px}
-.nav-foot{margin-top:auto;padding:12px 10px 0;font-size:11.5px;line-height:1.5;color:var(--s-ink2);border-top:1px solid var(--s-line)}
-.nav-foot kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--s-line);border-radius:4px;padding:0 4px}
-.sh-stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 18px;gap:12px}
-.sh-steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.sh-uc{font-weight:600;font-size:15px}
-.sh-sub{font-size:12.5px;color:var(--s-ink2);margin-top:1px}
-.pills{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.pill{min-width:32px;height:32px;padding:0 6px;border-radius:16px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-weight:600;font-size:13px;cursor:pointer}
-.pill:hover{border-color:var(--s-acc)}
-.pill.on{background:var(--s-acc);color:var(--s-acc-ink);border-color:var(--s-acc)}
+.ind{font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;background:#FFF4D6;color:#7A5200;border:1px solid #EFD48A;white-space:nowrap}
+.app{flex:1;display:flex;min-height:0}
+.rail{width:290px;flex:none;background:var(--s-panel);border-right:1px solid var(--s-line);display:flex;flex-direction:column;min-height:0;transition:margin .25s}
+body.rail-off .rail{margin-left:-290px}
+.rail-top{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.rail-top b{display:block;font-size:14.5px;font-weight:600}
+.rail-top span.sub{display:block;font-size:12px;color:var(--s-ink2);margin-top:1px}
+.rail-h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--s-ink2);padding:6px 18px 6px}
+.rail-list{flex:1;overflow:auto;padding:0 10px 10px}
+.rg{font-size:11.5px;font-weight:600;color:var(--s-acc);padding:14px 8px 6px;display:flex;align-items:center;gap:8px}
+.rg:first-child{padding-top:4px}
+.rg::after{content:"";flex:1;height:1px;background:var(--s-line)}
+.uc{border-radius:10px}
+.uc-row{display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border:0;background:none;color:var(--s-ink);text-align:left;cursor:pointer;border-radius:10px}
+.uc-row:hover{background:var(--s-acc-bg)}
+.uc-row .id{font-weight:700;font-size:12px;color:var(--s-acc);min-width:24px}
+.uc-row .nm{font-size:13.5px;font-weight:500;line-height:1.25}
+.uc.on .uc-row{background:var(--s-acc-bg)}
+.path{list-style:none;margin:2px 0 8px 22px;padding-left:0;position:relative;display:none}
+.uc.on .path{display:block}
+.path::before{content:"";position:absolute;left:11px;top:12px;bottom:14px;width:2px;background:var(--s-line)}
+.path li{position:relative}
+.path button{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;color:var(--s-ink2);padding:6px 8px 6px 0;cursor:pointer;font-size:13px;line-height:1.3;border-radius:8px}
+.path .dot{width:24px;height:24px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:600;background:var(--s-panel);border:2px solid var(--s-line);color:var(--s-ink2);position:relative;z-index:1}
+.path li.done .dot{background:var(--s-acc);border-color:var(--s-acc);color:var(--s-acc-ink)}
+.path li.cur .dot{border-color:var(--s-acc);color:var(--s-acc);box-shadow:0 0 0 4px var(--s-acc-bg);font-weight:700}
+.path li.cur button{color:var(--s-ink);font-weight:600}
+.path li:not(.cur) button:hover{color:var(--s-ink)}
+.path .tt{padding-top:3px}
+.p-hint{font-size:11.5px;font-weight:400;color:var(--s-ink2);margin-top:5px;line-height:1.4}
+.p-hint b{font-weight:600;color:var(--s-acc);margin-right:4px}
+.rail-foot{border-top:1px solid var(--s-line);padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.rail-keys{font-size:11.5px;color:var(--s-ink2);line-height:1.5}
+.rail-keys kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--s-line);border-radius:4px;padding:0 4px}
+.rail-btns{display:flex;gap:6px}
+.rbtn{flex:1;height:30px;border-radius:8px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-size:12px;font-weight:500;cursor:pointer}
+.rbtn:hover{border-color:var(--s-acc)}
+.stage{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;padding:14px 18px}
 .wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.scale{position:relative;flex:none;box-shadow:0 1px 3px rgba(16,24,40,.08),0 24px 48px -24px rgba(16,24,40,.28);border-radius:6px;overflow:hidden;background:var(--cv-bg)}
-.sh-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cap{flex:1;min-width:260px;font-size:13px;color:var(--s-ink2);display:flex;align-items:center;gap:8px}
-.cap b{color:var(--s-ink);font-weight:500}
-.btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn:hover{border-color:var(--s-acc)}
-.btn.pri{background:var(--s-acc);color:var(--s-acc-ink);border-color:var(--s-acc)}
-.btn.sm{height:28px;padding:0 9px;font-size:12px}
-.btn[disabled]{opacity:.45;cursor:default}
-body.shot{background:#1A2029}
-body.shot .sh-top,body.shot .sh-nav,body.shot .sh-steps,body.shot .sh-bar{display:none}
-body.shot .sh-stage{padding:0}
-.shot-tools{display:none;position:fixed;top:10px;right:10px;gap:6px;z-index:20;opacity:0;transition:opacity .25s;background:rgba(20,26,36,.88);padding:6px;border-radius:10px}
-.shot-tools:hover,.shot-tools:focus-within,body.mv .shot-tools{opacity:1}
-body.shot .shot-tools{display:flex}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80vw}
+.scale{position:relative;flex:none;box-shadow:0 1px 3px rgba(16,24,40,.08),0 24px 48px -24px rgba(16,24,40,.28);border-radius:8px;overflow:hidden;background:var(--cv-bg)}
+.show-rail{display:none;position:absolute;left:12px;top:10px;z-index:30;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--s-line);background:var(--s-panel);color:var(--s-ink);font-size:12px;cursor:pointer}
+body.rail-off .show-rail{display:block}
+.next-pill{position:absolute;right:30px;bottom:26px;z-index:30;display:none;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:19px;border:0;background:var(--s-acc);color:var(--s-acc-ink);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 8px 22px -8px rgba(11,58,110,.55);max-width:420px;animation:nxt .4s ease both}
+.next-pill.on{display:inline-flex}
+.next-pill small{font-weight:500;opacity:.8}
+@keyframes nxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80vw}
 .toast.on{opacity:1}
-.busy{position:fixed;inset:0;background:rgba(13,19,27,.72);z-index:30;display:none;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-direction:column;gap:10px}
-.busy.on{display:flex}
-.busy .meter{width:320px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
-.busy .meter i{display:block;height:100%;width:0;background:#7FD3D9}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+
+/* ============ Demo layer inside the canvas ============ */
+#dm-layer{position:absolute;inset:0;pointer-events:none;z-index:40}
+#dm-layer>*{pointer-events:auto}
+.dm-act{position:absolute;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px 0 13px;border-radius:19px;border:0;background:#0C7A84;color:#fff;font:600 14px var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(12,122,132,.6);animation:dmpulse 1.8s ease-out infinite}
+.dm-act:hover{background:#0A6870}
+.dm-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}
+@keyframes dmpulse{0%{box-shadow:0 0 0 0 rgba(12,122,132,.55),0 8px 20px -6px rgba(12,122,132,.6)}80%,100%{box-shadow:0 0 0 14px rgba(12,122,132,0),0 8px 20px -6px rgba(12,122,132,.6)}}
+.dm-focus{outline:2px solid rgba(12,122,132,.55);outline-offset:2px}
+.dm-ring{animation:dmring 1.8s ease-out infinite}
+@keyframes dmring{0%{box-shadow:0 0 0 0 rgba(12,122,132,.6)}80%,100%{box-shadow:0 0 0 12px rgba(12,122,132,0)}}
+.dm-tap{cursor:pointer;transition:transform .12s,filter .12s}
+.dm-tap:hover{filter:brightness(1.08)}
+.dm-press{transform:scale(.96)}
+.opt,.acct,.cbx,.sf-tab,.tbl tr,.cb,.sfb{cursor:pointer}
+.tbl tr.dm-sel td{background:#EAF3FB!important}
+.dm-edit{outline:none;cursor:text;border-radius:4px;min-width:20px}
+.dm-edit:hover{background:rgba(12,122,132,.07)}
+.dm-edit:focus{background:#fff;box-shadow:0 0 0 2px rgba(12,122,132,.35)}
+/* pending (not yet produced) panels */
+.dm-pend{pointer-events:none;border-color:#D5DCE7!important;box-shadow:none!important;background:linear-gradient(100deg,#EDF1F6 30%,#F7F9FC 50%,#EDF1F6 70%)!important;background-size:220% 100%;animation:dmsh 1.7s linear infinite}
+.dm-pend>*{visibility:hidden}
+@keyframes dmsh{from{background-position:120% 0}to{background-position:-120% 0}}
+.dm-in{animation:dmin .35s ease both}
+@keyframes dmin{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dm-h{opacity:0;transform:translateY(5px)}
+.dm-h.dm-show{opacity:1;transform:none;transition:opacity .35s,transform .35s}
+tr.dm-h.dm-show{transition:opacity .35s}
+.dm-in .meter i{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.dm-work em{animation:dmblink 1s ease-in-out infinite}
+@keyframes dmblink{50%{opacity:.35}}
+/* phone chat composer and typing dots */
+.dm-comp{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #C8D3E2;border-radius:22px;padding:4px 4px 4px 14px;margin-top:4px;flex:none}
+.dm-comp input{flex:1;min-width:0;border:0;outline:0;background:none;font:13px var(--sans);color:var(--ink);height:30px}
+.dm-comp input::placeholder{color:#97A3B5}
+.dm-comp button{width:32px;height:32px;border-radius:16px;border:0;background:var(--navy);color:#fff;font-size:13px;cursor:pointer;flex:none}
+.dm-typing{display:inline-flex!important;gap:4px;align-items:center;width:auto!important;padding:11px 14px!important}
+.dm-typing i{width:6px;height:6px;border-radius:50%;background:#9AA6B8;animation:dmdot 1s infinite}
+.dm-typing i:nth-child(2){animation-delay:.15s}.dm-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dmdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.bub.dm-new{animation:dmin .3s ease both}
+/* ask the AI */
+.dm-fab{position:absolute;right:20px;bottom:6px;height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--teal-line);background:#fff;color:var(--teal);font:600 13.5px var(--sans);cursor:pointer;box-shadow:0 8px 22px -10px rgba(16,24,40,.45);animation:dmin .35s ease both}
+.dm-fab:hover{background:var(--teal-bg)}
+.dm-pop{position:absolute;right:22px;bottom:64px;width:400px;max-height:460px;background:#fff;border:1px solid var(--teal-line);border-radius:14px;box-shadow:0 18px 44px -14px rgba(16,24,40,.45);display:none;flex-direction:column;overflow:hidden}
+.dm-pop.on{display:flex}
+.dm-pop-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--teal-bg);color:var(--teal);font-weight:600;font-size:13.5px;border-bottom:1px solid var(--teal-line)}
+.dm-pop-h button{border:0;background:none;font-size:18px;color:var(--teal);cursor:pointer;line-height:1}
+.dm-pop-b{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:90px;font-size:13px}
+.dm-pop-b .src{display:block;font-size:11px;color:var(--ink3);margin-top:5px}
+.dm-pop-i{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.dm-pop-i input{flex:1;height:34px;border:1px solid var(--line);border-radius:17px;padding:0 13px;font:13px var(--sans);outline:0}
+.dm-pop-i input:focus{border-color:var(--teal)}
+.dm-pop-i button{width:34px;height:34px;border-radius:17px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+/* ============ Chat phone ============ */
+.scale.chat{box-shadow:none;background:none;overflow:visible}
+.cv.chat{background:none}
+.cv-body.chat{display:flex;align-items:center;justify-content:center;padding:14px;background:none}
+.mph{width:416px;height:850px;border-radius:54px;background:#101828;padding:10px;box-shadow:0 30px 60px -20px rgba(16,24,40,.55),inset 0 0 0 2px #2A3548;flex:none}
+.mph-in{position:relative;width:100%;height:100%;border-radius:44px;background:#EEF2F7;overflow:hidden;display:flex;flex-direction:column}
+.mph-status{display:flex;justify-content:space-between;padding:14px 28px 6px;font-size:13px;font-weight:600;color:#14213D;background:#fff}
+.mph-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:108px;height:28px;border-radius:14px;background:#101828;z-index:3}
+.mph-head{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;background:#fff;border-bottom:1px solid #E3E8F0}
+.mph-back{font-size:26px;color:#0B3A6E;line-height:1;margin-right:-2px}
+.mph-head b{display:block;font-size:15px;color:#14213D}
+.mph-head span:not(.mark):not(.mph-back){display:flex;align-items:center;gap:6px;font-size:11.5px;color:#5B6B82}
+.mph-head i{width:7px;height:7px;border-radius:50%;background:#1E9E6A}
+.mph-body{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:9px;scrollbar-width:none}
+.mph-body::-webkit-scrollbar{display:none}
+.mph-sys{align-self:center;font-size:11px;color:#6B7A90;background:#E1E8F1;border-radius:10px;padding:2px 10px}
+.mb{max-width:84%;padding:10px 13px;font-size:14px;line-height:1.45;border-radius:16px;animation:dmin .3s ease both}
+.mb.bot{align-self:flex-start;background:#fff;color:#14213D;border-top-left-radius:4px;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.mb.me{align-self:flex-end;background:#0B3A6E;color:#fff;border-bottom-right-radius:4px}
+.mph-typing{display:flex;gap:4px;align-items:center;padding:13px 14px}
+.mph-typing i{width:7px;height:7px;border-radius:50%;background:#9AA6B8;animation:dmdot 1s infinite}
+.mph-typing i:nth-child(2){animation-delay:.15s}.mph-typing i:nth-child(3){animation-delay:.3s}
+.mcw{align-self:flex-start;width:92%;animation:dmin .3s ease both}
+.mc{background:#fff;border:1px solid #DDE4EE;border-radius:14px;padding:12px 13px;font-size:13.5px;color:#14213D;box-shadow:0 1px 2px rgba(16,24,40,.06);display:flex;flex-direction:column;gap:6px}
+.mc.on{border:1.5px solid #0B3A6E}.mc.okc{border-left:4px solid #1E9E6A}.mc.errc{border-left:4px solid #D14343}
+.mc-s{display:block;font-size:11.5px;color:#6B7A90;line-height:1.4}
+.mc-tag{align-self:flex-start;font-size:11px;font-weight:600;color:#0C7A84;background:#E4F4F5;border-radius:6px;padding:2px 8px}
+.mc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #EEF1F6}
+.mc-row:first-of-type{border-top:0}
+.mc-ok{font-size:11px;font-weight:600;color:#1E7A55;background:#E3F5EC;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.mc-kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:2px 0}
+.mc-kv dt{font-size:12px;color:#6B7A90}.mc-kv dd{font-size:13px;font-weight:600;text-align:right}
+.mc-txn{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #EEF1F6}
+.mc-txn:first-child{border-top:0}
+.mc-li{font-size:13px;color:#5B6B82}.mc-li.ok{color:#1E7A55}
+.mc-bal{background:#0B3A6E;color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.mc-bal .mc-s{color:rgba(255,255,255,.78)}.mc-bal .mono{color:#fff;font-size:13px;margin:2px 0 8px}
+.mc-act{align-self:flex-start;margin-top:6px;font-size:11px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 8px}
+.big{font-size:24px;font-weight:600}.big small{font-size:12px;font-weight:400;color:#6B7A90}.mc-bal .big{color:#fff}
+.mc-meter{height:10px;border-radius:5px;background:#E3E9F2;overflow:hidden}.mc-meter i{display:block;height:100%;background:#0B3A6E;border-radius:5px}
+.mc-chart{display:flex;align-items:flex-end;gap:8px;height:88px;padding-top:6px}
+.mc-chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10.5px;color:#6B7A90;gap:4px}
+.mc-chart i{width:100%;background:#C9D6E8;border-radius:4px 4px 0 0}.mc-chart i.hi{background:#0B3A6E}
+.mc-doc{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F6}
+.mc-doc .ic{width:30px;height:30px;border-radius:8px;background:#EEF2F7;display:grid;place-items:center;color:#5B6B82;flex:none}
+.mc-doc.ok .ic{background:#E3F5EC;color:#1E7A55;font-weight:700}
+.mc-doc .tx{flex:1;min-width:0}.mc-doc .tx b{display:block;font-size:13px}
+.mc-btn{height:32px;padding:0 14px;border:0;border-radius:16px;background:#0B3A6E;color:#fff;font:600 12.5px var(--sans);cursor:pointer;flex:none}
+.mc-btn:disabled{background:#9AA6B8;cursor:default}.mc-btn.big{height:40px;border-radius:20px;font-size:13.5px;margin-top:6px}
+.mc-fld label{display:block;font-size:11.5px;color:#6B7A90;margin-bottom:2px}
+.mc-aim{color:#0C7A84;font-weight:600}
+.mc-fld div{font-size:13.5px;font-weight:500;padding:6px 9px;border:1px solid #E1E7F0;border-radius:8px;background:#F7F9FC;outline:none}
+.mc-fld div.ed{background:#fff;cursor:text}.mc-fld div.ed:focus{border-color:#0C7A84;box-shadow:0 0 0 2px rgba(12,122,132,.2)}
+.mc-pin{height:42px;border:1px solid #C8D3E2;border-radius:10px;text-align:center;font-size:22px;letter-spacing:10px;outline:none;margin-top:4px}
+.mc-pin:focus{border-color:#0B3A6E}
+.mph-chips{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 8px}
+.mph-chip{border:1.5px solid #0B3A6E;background:#fff;color:#0B3A6E;border-radius:18px;padding:7px 13px;font:600 12.5px var(--sans);cursor:pointer;animation:dmin .3s ease both}
+.mph-chip:hover{background:#E8F0FA}
+.mph-comp{display:flex;gap:8px;align-items:center;margin:0 12px 6px;background:#fff;border:1px solid #D3DBE8;border-radius:24px;padding:5px 5px 5px 16px}
+.mph-comp input{flex:1;min-width:0;border:0;outline:0;background:none;font:14px var(--sans);color:#14213D;height:32px}
+.mph-comp input::placeholder{color:#97A3B5}
+.mph-comp button{width:36px;height:36px;border-radius:18px;border:0;background:#0B3A6E;color:#fff;cursor:pointer;font-size:14px}
+.mph-home{width:120px;height:5px;border-radius:3px;background:#14213D;opacity:.85;margin:4px auto 8px}
+.mph-notif{position:absolute;left:10px;right:10px;top:46px;z-index:5;background:rgba(255,255,255,.97);border-radius:16px;padding:10px 13px;box-shadow:0 12px 30px -10px rgba(16,24,40,.5);font-size:12.5px;transform:translateY(-130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mph-notif.in{transform:none}
+.mph-notif b{font-size:12px}.mph-notif span{float:right;color:#6B7A90;font-size:11px}.mph-notif p{margin-top:3px;font-size:13px;line-height:1.35}
 
 /* ============ Canvas frame (1600 × 900) ============ */
 .cv{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--cv-bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.4;display:flex;flex-direction:column;overflow:hidden;color-scheme:light}
@@ -327,39 +446,24 @@ body.shot .shot-tools{display:flex}
 </style>
 </head>
 <body>
-<header class="sh-top">
-  <div class="brand"><span class="mark">IB</span>Indian Bank<span class="bar-sep"></span><span class="lite">Enterprise AI</span></div>
-  <span class="ind">Indicative Solution</span>
-  <div class="right">AI use case walkthrough for the RFP response · illustrative data only</div>
-</header>
-<div class="sh-main">
-  <nav class="sh-nav" id="nav" aria-label="Use cases"></nav>
-  <main class="sh-stage">
-    <div class="sh-steps">
-      <div><div class="sh-uc" id="ucName"></div><div class="sh-sub" id="ucSub"></div></div>
-      <div class="pills" id="pills" role="tablist" aria-label="Steps"></div>
+<div class="app">
+  <aside class="rail" id="rail" aria-label="Demo path">
+    <div class="rail-top"><span class="mark">IB</span><div><b>Indian Bank</b><span class="sub">Enterprise AI · live demo</span></div></div>
+    <div class="rail-h">Demo path</div>
+    <nav class="rail-list" id="railList"></nav>
+    <div class="rail-foot">
+      <div class="rail-keys">Type or click on the screen. Press <kbd>Tab</kbd> in a box to use the suggested text. <kbd>←</kbd> <kbd>→</kbd> move between steps.</div>
+      <div class="rail-btns"><button class="rbtn" id="restart">↺ Restart step</button><button class="rbtn" id="hideRail">Hide path</button></div>
+      <span class="ind">Indicative Solution · illustrative data only</span>
     </div>
+  </aside>
+  <main class="stage">
+    <button class="show-rail" id="showRail">☰ Demo path</button>
     <div class="wrap" id="wrap"><div class="scale" id="scale"><div class="cv" id="cv"></div></div></div>
-    <div class="sh-bar" style="display:none;">
-      <div class="cap">Caption <b id="capText"></b><button class="btn sm" id="copyCap">Copy</button></div>
-      <button class="btn" id="prev">Previous</button>
-      <button class="btn pri" id="next">Next</button>
-      <button class="btn" id="shotBtn" title="Shortcut: S">Screenshot mode</button>
-      <button class="btn" id="pngBtn">Download PNG</button>
-      <button class="btn" id="allBtn">Download all (ZIP)</button>
-    </div>
+    <button class="next-pill" id="nextPill"></button>
   </main>
 </div>
-<div class="shot-tools">
-  <button class="btn sm" id="sPrev">Previous</button>
-  <button class="btn sm" id="sNext">Next</button>
-  <button class="btn sm" id="sPng">Download PNG</button>
-  <button class="btn sm" id="sExit">Exit (Esc)</button>
-</div>
-<div class="busy" id="busy"><div id="busyText">Preparing images…</div><div class="meter"><i id="busyBar"></i></div></div>
 <div class="toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 /* ============ Helpers ============ */
 const B=(k,t)=>`<span class="b b-${k}">${t}</span>`;
@@ -1986,124 +2090,327 @@ render:()=>W2('Fraud Monitoring Console','Monitoring › November 2026',`
 ]};
 </script>
 <script>
-/* Use cases still to be built in the next stage: shown in the navigation, not yet selectable */
-const LATER=[];
 const UC=[U1,U2,U3,U4,U5,U6,F1,F2,F3,F4,F5];
-const GROUPS={U1:"RFP ask · U1–U6",F1:"Next 5 · prioritised, outside-in view"};
+const GROUPS={U1:'RFP ask',F1:'Next 5 · prioritised, outside-in view'};
+const ACT={
+'U2.1':'Initiate the property case','U2.2':'Run document intelligence','U2.3':'Build the title chain','U2.4':'Run registry and legal checks','U2.5':'Assess property risk','U2.6':'Generate the scrutiny report',
+'U1.3':'Run identity and entity verification','U1.4':'Run KYC and risk screening','U1.5':'Show the AI recommendation',
+'U4.1':'Register the lead','U4.2':'Enrich and check consent','U4.3':'Score the lead','U4.4':'Plan the next best action','U4.5':'Start AI engagement','U4.6':'Hand over to the RM',
+'U5.1':'Classify the complaint','U5.2':'Register and route','U5.3':'Investigate with AI','U5.4':'Prepare for checker review','U5.5':'Send the customer response','U5.6':'Refer externally','U5.7':'Close and audit',
+'U6.1':'Ingest the alert','U6.2':'Screen and prioritise','U6.3':'Trace the transactions','U6.4':'Correlate entities','U6.5':'Summarise the investigation','U6.6':'Prepare analyst review','U6.7':'Draft the STR narrative',
+'F1.1':'Load the customer profile','F1.2':'Detect lifecycle events','F1.3':'Segment and size the opportunity','F1.4':'Check eligibility and suitability','F1.5':'Rank the next-best offers','F1.7':'Track fulfilment and value',
+'F2.1':'Identify at-risk customers','F2.2':'Pull service history','F2.3':'Diagnose disengagement','F2.4':'Select a retention strategy','F2.5':'Design the campaign','F2.6':'Launch engagement','F2.7':'Measure the outcome',
+'F3.1':'Open the loan proposal','F3.2':'Verify documents','F3.3':'Analyse financials','F3.4':'Assess risk and policy','F3.5':'Draft the credit memo','F3.6':'Route for sanction','F3.7':'Track conditions',
+'F4.1':'Scan the portfolio','F4.2':'Detect risk indicators','F4.3':'Correlate and explain','F4.4':'Assign to the watchlist','F4.5':'Validate the signals','F4.6':'Plan the intervention','F4.7':'Follow up the outcome',
+'F5.1':'Capture the transaction','F5.2':'Enrich with context','F5.3':'Score for fraud','F5.4':'Apply decision policy','F5.6':'Open the investigation','F5.7':'Reconcile and learn'};
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),scaleEl=$('#scale'),wrap=$('#wrap');
-let cu=0,cs=0;
+let cu=0,cs=0,S=null,tok=0,K=1,CW=1600;
+const sleep=ms=>new Promise(r=>setTimeout(r,S&&S.fast?0:ms));
+const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
-function frame(uc,i){
-  const st=uc.steps[i];
-  return `<div class="cv-top">
-    <div><div class="cv-id">${uc.id} · ${uc.name} · Step ${i+1} of ${uc.steps.length}</div><div class="cv-title">${st.t}</div></div>
-    <div class="cv-tr"><div class="mini">${uc.steps.map((_,j)=>`<span class="${j<i?'done':j===i?'on':''}">${j+1}</span>`).join('')}</div>
-    <span class="ind">Indicative Solution</span>
-    <div class="cv-brand"><span class="mark">IB</span>Indian Bank · Enterprise AI</div></div>
-  </div>
-  <div class="cv-body">${st.render()}</div>
-  <div class="cv-foot">
-    <div class="ctl"><span class="ctl-k k-ai">✦ AI</span><span>${st.ctl.ai}</span></div>
-    <div class="ctl"><span class="ctl-k k-bk">Bank</span><span>${st.ctl.bank}</span></div>
-    <div class="ctl"><span class="ctl-k k-sy">Systems</span><span>${st.ctl.sys}</span><span class="note">(planned integrations)</span></div>
-    <div class="next"><small>Next</small>${st.ctl.next}</div>
-  </div>`;
+/* ---------- rail ---------- */
+function buildRail(){const L=$('#railList');L.innerHTML='';
+  UC.forEach((u,k)=>{
+    if(GROUPS[u.id])L.appendChild(mk('div','rg',esc(GROUPS[u.id])));
+    const d=mk('div','uc');d.id='uc'+k;
+    const r=mk('button','uc-row',`<span class="id">${u.id}</span><span class="nm">${esc(u.name)}</span>`);
+    r.onclick=()=>go(k,0);d.appendChild(r);
+    const ol=mk('ol','path');
+    u.steps.forEach((s,i)=>{const li=mk('li');const b=mk('button','',`<span class="dot">${i+1}</span><span class="tt">${esc(s.t)}<span class="p-hint"></span></span>`);b.onclick=()=>go(k,i);li.appendChild(b);ol.appendChild(li)});
+    d.appendChild(ol);L.appendChild(d);});}
+function paintRail(){
+  UC.forEach((u,k)=>{const d=$('#uc'+k);d.classList.toggle('on',k===cu);
+    if(k===cu)d.querySelectorAll('.path li').forEach((li,i)=>{li.className=i<cs?'done':i===cs?'cur':'';
+      const h=li.querySelector('.p-hint');if(i===cs){const c=u.steps[i].ctl||{};h.innerHTML=`<span style="display:block"><b>✦ AI</b>${esc(c.ai||'')}</span><span style="display:block"><b>Bank</b>${esc(c.bank||'')}</span>`}else h.innerHTML='';
+      if(i===cs)li.scrollIntoView({block:'nearest'});});});
 }
-const caption=(uc,i)=>`${uc.id}: Step ${i+1} | ${uc.steps[i].cap}`;
-const fname=(uc,i)=>`${uc.id}_Step_${String(i+1).padStart(2,'0')}_${uc.steps[i].file}.png`;
 
-function buildNav(){
-  const nav=$('#nav');
-  UC.forEach((u,k)=>{if(GROUPS[u.id]){const h=document.createElement('div');h.className='nav-h nav-g';h.textContent=GROUPS[u.id];nav.appendChild(h);}const b=document.createElement('button');b.className='uc-btn';b.dataset.k=k;
-    b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.steps.length} steps</div></span>`;
-    b.onclick=()=>go(k,0);nav.appendChild(b);});
-  LATER.forEach(u=>{const b=document.createElement('button');b.className='uc-btn';b.disabled=true;
-    b.innerHTML=`<span class="uc-id">${u.id}</span><span><div class="uc-nm">${u.name}</div><div class="uc-meta">${u.n} steps · next build</div></span>`;nav.appendChild(b);});
-  const f=document.createElement('div');f.className='nav-foot';
-  f.innerHTML='<kbd>←</kbd> <kbd>→</kbd> change step · <kbd>S</kbd> screenshot mode · <kbd>Esc</kbd> exit';nav.appendChild(f);
-}
-function render(){
-  const uc=UC[cu];
-  cv.innerHTML=frame(uc,cs);
-  uc.steps[cs].init&&uc.steps[cs].init(cv);
-  document.querySelectorAll('.uc-btn[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===cu));
-  $('#ucName').textContent=`${uc.id} · ${uc.name}`;$('#ucSub').textContent=uc.sub;
-  $('#pills').innerHTML=uc.steps.map((s,j)=>`<button class="pill ${j===cs?'on':''}" data-j="${j}" title="${s.t}" aria-selected="${j===cs}">${j+1}</button>`).join('');
-  $('#pills').querySelectorAll('.pill').forEach(p=>p.onclick=()=>go(cu,+p.dataset.j));
-  $('#capText').textContent=caption(uc,cs);
-  $('#prev').disabled=cu===0&&cs===0;
-  $('#next').disabled=cu===UC.length-1&&cs===uc.steps.length-1;
-  history.replaceState(null,'',`#${uc.id.toLowerCase()}-s${cs+1}`);
-  document.title=`${uc.id} Step ${cs+1} · ${uc.steps[cs].t}`;
-  fit();
-}
+/* ---------- navigation ---------- */
 function go(u,s){cu=u;cs=s;render();}
-function step(d){
-  let u=cu,s=cs+d;
-  if(s<0){if(u===0)return;u--;s=UC[u].steps.length-1;}
-  else if(s>=UC[u].steps.length){if(u===UC.length-1)return;u++;s=0;}
-  go(u,s);
-}
-function fit(){
-  const W=wrap.clientWidth,H=wrap.clientHeight,k=Math.min(W/1600,H/900);
-  scaleEl.style.width=1600*k+'px';scaleEl.style.height=900*k+'px';cv.style.transform=`scale(${k})`;
-}
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);}
-function shot(on){document.body.classList.toggle('shot',on);requestAnimationFrame(fit);}
+function step(d){let u=cu,s=cs+d;if(s<0){if(u===0)return;u--;s=UC[u].steps.length-1}else if(s>=UC[u].steps.length){if(u===UC.length-1)return;u++;s=0}go(u,s)}
+function fit(){const st=$('.stage'),W=st.clientWidth-36,H=st.clientHeight-28;
+  const hd=CW<1000?900:Math.round(Math.min(1080,Math.max(900,H/(W/1600))));K=Math.min(W/CW,H/hd);
+  cv.style.height=hd+'px';cv.style.width=CW+'px';scaleEl.style.width=CW*K+'px';scaleEl.style.height=hd*K+'px';cv.style.transform=`scale(${K})`;layout();}
+function render(){
+  tok++;const uc=UC[cu],st=uc.steps[cs];
+  const key=uc.id+'.'+(cs+1),sp=CHAT[key];CW=sp?520:1600;
+  scaleEl.classList.toggle('chat',!!sp);cv.classList.toggle('chat',!!sp);
+  cv.innerHTML=sp?`<div class="cv-body chat">${chatShell(sp)}</div><div id="dm-layer"></div>`:`<div class="cv-body">${st.render()}</div><div id="dm-layer"></div>`;
+  if(!sp&&st.init)try{st.init(cv)}catch(e){console.warn(e)}
+  history.replaceState(null,'','#'+uc.id.toLowerCase()+'-s'+(cs+1));
+  document.title=uc.id+' · '+st.t+' — Indian Bank Enterprise AI demo';
+  $('#nextPill').classList.remove('on');
+  paintRail();fit();if(sp)setupChat(sp);else setup(uc,st);}
 
-async function snap(){
-  if(!window.html2canvas){toast('Image export needs an internet connection to load its library. Use screenshot mode and your screenshot tool instead.');return null;}
-  try{await document.fonts.ready;}catch(e){}
-  const keep=[scaleEl.style.cssText,cv.style.transform];
-  scaleEl.style.cssText='position:fixed;left:0;top:0;width:1600px;height:900px;z-index:-1;border-radius:0;box-shadow:none';
-  cv.style.transform='none';
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  try{return await html2canvas(cv,{scale:2,backgroundColor:'#F1F4F8',logging:false,width:1600,height:900,windowWidth:1600,windowHeight:900,scrollX:0,scrollY:0});}
-  finally{scaleEl.style.cssText=keep[0];cv.style.transform=keep[1];fit();}
-}
-const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
-function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
-function busy(on,txt,p){const b=$('#busy');b.classList.toggle('on',on);if(txt)$('#busyText').textContent=txt;$('#busyBar').style.width=(p||0)+'%';}
-
-async function savePng(){
-  busy(true,'Rendering 3200 × 1800 image…',40);
-  const c=await snap();busy(false);
-  if(!c)return;save(await toBlob(c),fname(UC[cu],cs));toast('Saved '+fname(UC[cu],cs));
-}
-async function saveAll(){
-  if(!window.html2canvas||!window.JSZip){toast('ZIP export needs an internet connection to load its libraries.');return;}
-  const zip=new JSZip(),list=[];UC.forEach((u,k)=>u.steps.forEach((_,j)=>list.push([k,j])));
-  const back=[cu,cs];let caps='';
-  for(let n=0;n<list.length;n++){
-    const[k,j]=list[n];busy(true,`Rendering ${n+1} of ${list.length}: ${fname(UC[k],j)}`,n/list.length*100);
-    go(k,j);const c=await snap();if(!c)break;
-    zip.file(fname(UC[k],j),await toBlob(c));caps+=`${fname(UC[k],j)}\t${caption(UC[k],j)}\n`;
+/* ---------- scene engine ---------- */
+function setup(uc,st){
+  const body=cv.querySelector('.cv-body'),layer=$('#dm-layer'),phone=body.querySelector('.phone');
+  S={T:tok,fast:false,started:false,done:false,body,layer,phone,uc,st,key:uc.id+'.'+(cs+1),turns:[],ti:0,comp:null,primary:null,act:null,first:null,pend:[],tr:[]};
+  const all=[...body.querySelectorAll('.card,.ai,.bank,.sfc')].filter(e=>!e.parentElement.closest('.card,.ai,.bank,.sfc')&&!(phone&&phone.contains(e)));
+  S.first=phone?null:all.find(e=>!e.classList.contains('ai'))||null;
+  S.pend=all.filter(e=>e!==S.first);
+  S.pend.forEach(e=>e.classList.add('dm-pend'));
+  prepGeneric();prepPhone();prepTranscripts();
+  if(!phone&&S.pend.length){
+    const b=mk('button','dm-act','<i class="dm-dot"></i>'+esc(ACT[S.key]||'Run the AI step')+' ▶');b.onclick=startReveal;layer.appendChild(b);S.act=b;if(S.first)S.first.classList.add('dm-focus');
   }
-  zip.file('captions.txt',caps);
-  busy(true,'Compressing…',100);
-  const blob=await zip.generateAsync({type:'blob'});busy(false);
-  save(blob,'IndianBank_EnterpriseAI_U1-U6_F1-F5_Screens.zip');go(back[0],back[1]);toast(`Saved ${list.length} images and captions.txt`);
+  if(!S.pend.length&&!S.comp&&!S.primary&&!S.tr.length){finish();}
+  requestAnimationFrame(layout);}
+function layout(){
+  if(!S||!S.layer)return;const c=cv.getBoundingClientRect();
+  if(S.act&&S.first){const r=S.first.getBoundingClientRect();S.act.style.left=Math.max(8,((r.left+r.right)/2-c.left)/K-S.act.offsetWidth/2)+'px';S.act.style.top=Math.max(6,(r.bottom-c.top)/K-58)+'px';}
+  ring();}
+function ring(){if(!S||!S.phone)return;
+  S.phone.querySelectorAll('.dm-ring').forEach(e=>e.classList.remove('dm-ring'));
+  if(S.started)return;
+  if(S.comp&&S.comp.isConnected&&S.ti<S.turns.length)S.comp.classList.add('dm-ring');
+  else if(S.primary)S.primary.classList.add('dm-ring');}
+function prepGeneric(){
+  const b=S.body,ph=S.phone;
+  b.querySelectorAll('.tbl tr').forEach(tr=>{if(tr.querySelector('td'))tr.addEventListener('click',()=>{const t=tr.closest('table');t.querySelectorAll('tr.dm-sel').forEach(x=>x.classList.remove('dm-sel'));tr.classList.add('dm-sel')})});
+  b.querySelectorAll('.sf-tab').forEach(t=>t.addEventListener('click',()=>{t.parentElement.querySelectorAll('.sf-tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+  b.querySelectorAll('.cb:not([data-dec]):not([data-a]):not([data-c]):not([data-f5]):not([data-s]):not([data-d]):not([data-o]),.sfb:not([data-s])').forEach(x=>x.addEventListener('click',()=>toast('Action recorded in the audit trail (illustrative)')));
+  if(!ph)return;
+  ph.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')}));
+  ph.querySelectorAll('.acct').forEach(a=>a.addEventListener('click',()=>{const r=a.querySelector('.radio');
+    if(r){a.parentElement.querySelectorAll('.acct').forEach(x=>{x.classList.remove('on');const q=x.querySelector('.radio');if(q)q.classList.remove('on')});a.classList.add('on');r.classList.add('on')}else a.classList.toggle('on')}));
+  ph.querySelectorAll('.cbx').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+  ph.querySelectorAll('.fld > div').forEach(d=>{if(!d.querySelector('*')){d.contentEditable='plaintext-only';d.classList.add('dm-edit');d.spellcheck=false}});
 }
+function show(e){e.style.display='';e.classList.add('dm-new');}
+function prepPhone(){const ph=S.phone;if(!ph)return;
+  const btns=[...ph.querySelectorAll('.ph-btn')];S.primary=btns.find(b=>!b.classList.contains('ghost'))||null;
+  btns.forEach(b=>{b.classList.add('dm-tap');b.addEventListener('click',()=>{b.classList.add('dm-press');setTimeout(()=>b.classList.remove('dm-press'),200);
+    if(b===S.primary)startReveal();else toast('Noted — recorded as the customer’s choice');});});
+  const bubs=[...ph.querySelectorAll('.bub')],fm=bubs.findIndex(b=>b.classList.contains('me'));
+  if(fm>=0){let cur=null;bubs.forEach((b,i)=>{if(i<fm)return;if(b.classList.contains('me')){cur={me:b,as:[]};S.turns.push(cur)}else cur.as.push(b);b.style.display='none'});
+    const c=mk('div','dm-comp','<input type="text" autocomplete="off" spellcheck="false" aria-label="Customer message"><button type="button" aria-label="Send">➤</button>');
+    bubs[bubs.length-1].after(c);S.comp=c;const inp=c.querySelector('input');
+    const sug=()=>S.turns[S.ti]?S.turns[S.ti].me.textContent.trim():'';inp.placeholder=sug();
+    const send=async()=>{if(S.busy||S.ti>=S.turns.length)return;const t=S.turns[S.ti],txt=inp.value.trim()||sug(),T=S.T;inp.value='';S.busy=true;
+      t.me.textContent=txt;show(t.me);S.ti++;inp.placeholder='';ring();
+      for(const a of t.as){const d=mk('div','bub a dm-typing','<i></i><i></i><i></i>');a.before(d);await sleep(900);d.remove();if(T!==tok)return;show(a);}
+      S.busy=false;if(S.ti>=S.turns.length){c.remove();ring();}else{inp.placeholder=sug();inp.focus();}};
+    inp.addEventListener('keydown',e=>{if(e.key==='Tab'&&!inp.value){e.preventDefault();inp.value=sug()}if(e.key==='Enter'){e.preventDefault();send()}});
+    c.querySelector('button').onclick=send;setTimeout(()=>{if(S&&S.comp===c)inp.focus()},60);}
+  ring();}
+function prepTranscripts(){
+  S.tr=[...S.body.querySelectorAll('.bub')].filter(b=>!S.phone||!S.phone.contains(b));
+  S.tr.forEach(b=>b.style.display='none');}
+async function playTranscript(T){
+  for(const b of S.tr){if(T!==tok)return;if(b.classList.contains('a')){const d=mk('div','bub a dm-typing','<i></i><i></i><i></i>');b.before(d);await sleep(700);d.remove();}else await sleep(500);if(T!==tok)return;show(b);await sleep(650);}}
+async function startReveal(){
+  if(S.started)return;S.started=true;const T=S.T;
+  if(S.act){S.act.remove();S.act=null}if(S.first)S.first.classList.remove('dm-focus');ring();
+  const n=Math.max(S.pend.length,1),gap=Math.max(220,Math.min(600,3600/n));
+  for(const u of S.pend){if(T!==tok)return;await revealUnit(u,T);await sleep(gap*.5);}
+  if(T!==tok)return;await playTranscript(T);if(T!==tok)return;finish();}
+async function revealUnit(u,T){
+  const ai=u.classList.contains('ai');
+  const items=ai?[...u.querySelectorAll(':scope > .ai-b > *')]:[...u.querySelectorAll('tr,.li,.flag,.hb')].filter(e=>e.tagName!=='TR'||e.querySelector('td'));
+  items.slice(0,40).forEach(e=>e.classList.add('dm-h'));
+  const ms=[...u.querySelectorAll('.meter i')];ms.forEach(i=>{i.dataset.w=i.style.width;i.style.width='0'});
+  const em=ai?u.querySelector('.ai-h em'):null,old=em?em.textContent:'';if(em){em.textContent='Analysing…';u.classList.add('dm-work')}
+  u.classList.remove('dm-pend');u.classList.add('dm-in');
+  requestAnimationFrame(()=>ms.forEach(i=>i.style.width=i.dataset.w));
+  const d=ai?300:Math.max(35,Math.min(120,1100/Math.max(items.length,1)));
+  for(const e of items.slice(0,40)){if(T!==tok)return;e.classList.add('dm-show');await sleep(d);}
+  items.forEach(e=>e.classList.add('dm-show'));
+  if(em){em.textContent=old;u.classList.remove('dm-work')}}
+function finish(){
+  if(S.done)return;S.done=true;
+  if(S.body.querySelector('.ai'))buildAsk();
+  const n=nextInfo(),p=$('#nextPill');p.innerHTML=n.lab;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');}
+function nextInfo(){const u=UC[cu];
+  if(cs<u.steps.length-1)return{lab:`<small>Next</small> ${esc(u.steps[cs+1].t)} →`};
+  if(cu<UC.length-1)return{lab:`<small>Next use case</small> ${UC[cu+1].id} · ${esc(UC[cu+1].name)} →`};
+  return{lab:'Restart the demo ↺'};}
 
-/* Wiring */
-buildNav();
-$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-$('#sPrev').onclick=()=>step(-1);$('#sNext').onclick=()=>step(1);
-$('#shotBtn').onclick=()=>shot(true);$('#sExit').onclick=()=>shot(false);
-$('#pngBtn').onclick=savePng;$('#sPng').onclick=savePng;$('#allBtn').onclick=saveAll;
-$('#copyCap').onclick=()=>{const t=$('#capText').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Caption copied'),()=>toast(t));};
-addEventListener('keydown',e=>{
-  if(e.target.closest('input,textarea'))return;
+/* ---------- ask the AI (answers come from what is on screen) ---------- */
+const STOP=new Set('the and for with what why how does did this that are was were from about tell show can you please its not has have been will into than then them they their there which who whom when where your our out any all but'.split(' '));
+const toks=s=>(s.toLowerCase().match(/[a-z0-9₹]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w));
+function corpus(){const it=[],b=S.body;
+  const add=(title,text)=>{text=text.replace(/\s+/g,' ').trim();if(text.length>8)it.push({title:title.trim(),text})};
+  b.querySelectorAll('.ai-sec').forEach(e=>{const h=e.querySelector(':scope > b');const t=h?h.textContent:'AI finding';add(t,e.innerText.replace(t,''))});
+  b.querySelectorAll('.flag').forEach(e=>{const h=e.querySelector('b');const t=h?h.textContent:'Flag';add(t,e.innerText.replace(t,''))});
+  b.querySelectorAll('tr').forEach(r=>{if(r.querySelector('td')){const c=[...r.children].map(x=>x.innerText.trim());add(c[0]||'Row',c.join(' · '))}});
+  b.querySelectorAll('.li').forEach(e=>add('Item',e.innerText));
+  b.querySelectorAll('.ai-b > *').forEach(e=>{if(!e.matches('.ai-sec,.flag'))add('AI finding',e.innerText)});
+  return it;}
+function suggestion(){const f=S.body.querySelector('.ai .flag b');if(f)return`Tell me about “${f.textContent.trim()}”`;
+  const s=S.body.querySelector('.ai .ai-sec > b');return s?`Explain: ${s.textContent.trim()}`:'Summarise what the AI found';}
+function answer(q){const qt=new Set(toks(q));let best=null,bs=0;
+  corpus().forEach(i=>{let s=0;toks(i.title+' '+i.text).forEach(w=>{if(qt.has(w))s+=i.title.toLowerCase().includes(w)?2:1});if(s>bs){bs=s;best=i}});
+  if(best&&bs>=1&&(bs>=2||toks(q).length<=3)){const t=best.text.length>260?best.text.slice(0,257)+'…':best.text;return`${esc(t)}<span class="src">From this screen · ${esc(best.title)}</span>`}
+  const c=S.st.ctl||{};return`On this screen the AI is doing this: ${esc(c.ai||'assisting the officer')}. ${esc(c.bank||'')} Try asking about a flag, a field or a figure you can see.`;}
+function buildAsk(){
+  const L=S.layer;if(L.querySelector('.dm-fab'))return;
+  const fab=mk('button','dm-fab','✦ Ask the AI'),pop=mk('div','dm-pop','<div class="dm-pop-h"><span>✦ Ask about this screen</span><button aria-label="Close">×</button></div><div class="dm-pop-b"></div><div class="dm-pop-i"><input type="text" autocomplete="off" spellcheck="false"><button aria-label="Ask">➤</button></div>');
+  L.append(pop,fab);const inp=pop.querySelector('input'),bd=pop.querySelector('.dm-pop-b'),T=S.T;
+  inp.placeholder=suggestion();
+  fab.onclick=()=>{pop.classList.toggle('on');if(pop.classList.contains('on'))inp.focus()};
+  pop.querySelector('.dm-pop-h button').onclick=()=>pop.classList.remove('on');
+  const ask=async()=>{const q=inp.value.trim()||inp.placeholder;inp.value='';
+    bd.appendChild(mk('div','bub me',esc(q)));const d=mk('div','bub a dm-typing','<i></i><i></i><i></i>');bd.appendChild(d);bd.scrollTop=1e5;
+    await sleep(800);if(T!==tok)return;d.remove();bd.appendChild(mk('div','bub a','<span class="who">✦ AI</span>'+answer(q)));bd.scrollTop=1e5;inp.placeholder='Ask another question…';};
+  inp.addEventListener('keydown',e=>{if(e.key==='Tab'&&!inp.value){e.preventDefault();inp.value=inp.placeholder}if(e.key==='Enter'){e.preventDefault();ask()}});
+  pop.querySelector('.dm-pop-i button').onclick=ask;}
+
+/* ---------- chat experience for customer-facing steps ---------- */
+const kv=r=>`<dl class="mc-kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+const mc=(h,c='')=>`<div class="mc ${c}">${h}</div>`;
+const acct=(t,d,tag,on)=>mc(`<b>${t}</b><div class="mc-s">${d}</div>${tag?`<span class="mc-tag">${tag}</span>`:''}`,on?'on':'');
+const txn=(n,a,c,w)=>`<div class="mc-txn"><div><b>${n}</b><span class="mc-s">${c}${w?'':''}</span></div><b>${a}</b></div>`;
+const CHAT={
+'U1.1':{time:'10:42',sub:'Open an account',nodes:[
+ {t:'sys',x:'Today'},
+ {t:'bot',x:`Namaste! I’m the Indian Bank assistant. I can help you open an account in a few minutes. What would you like to do?`},
+ {t:'ask',s:'I want to open an account for my textile shop',chips:['Open a business account','Open a savings account'],r:`Happy to help with your shop. Are you applying as an individual, or as a business?`},
+ {t:'ask',s:'Sole proprietor',chips:['Individual','Sole proprietor','Partnership firm','Company or LLP'],r:`Thank you. For your textile shop, a Current Account handles business collections and GST payments. I’d suggest Business Plus.`},
+ {t:'card',x:acct('Current Account – Business Plus','Business collections, GST payments, cash deposits at any branch','✦ Suggested for your business',1)},
+ {t:'ask',s:'Yes, open the Current Account',chips:['Yes, open the Current Account','Show me the Savings Account'],br:[[/saving/i,`A Savings Account is meant for personal use, with a digital debit card and UPI. For business collections and GST payments, Business Plus fits better. You can still choose either one.`]],r:`Good choice. Before we begin, I need your consent to process your details.`},
+ {t:'card',x:mc(`<div class="mc-s">Consent</div><b>I consent to Indian Bank processing my details.</b>`)},
+ {t:'ask',s:'I agree',chips:['I agree'],r:`Thank you. Your application <b>IB-CA-2026-0048213</b> has started. Next, I’ll collect your details and documents.`}]},
+'U1.2':{time:'10:51',sub:'Application IB-CA-2026-0048213',nodes:[
+ {t:'bot',x:`Hi Ananya. Please share these documents. I’ll read them and fill in your details, so you don’t have to type them.`},
+ {t:'docs',items:[['PAN card','Upload a photo','Uploaded photo'],['Aadhaar','Fetch from DigiLocker','Fetched from DigiLocker'],['GST certificate (REG-06)','Upload the PDF','Uploaded PDF, 3 pages']]},
+ {t:'bot',x:`Thank you. I’ve read your documents and filled in your details. Please check them and correct anything that’s wrong.`},
+ {t:'form',btn:'These details are correct',fields:[['Full name','Ananya Raghavan','✦ from PAN'],['Date of birth','14 Aug 1989','✦ from PAN'],['Mobile','+91 98400 •••21','✓ OTP verified',1],['Business name','Raghavan Textiles','✦ from GST, you confirmed'],['Business address (declared)','Shop No. 41, Ranganathan Street, T. Nagar, Chennai 600017','']]},
+ {t:'bot',x:`Thank you, Ananya. Your documents are now with the Bank for verification. I’ll message you as soon as each check is done.`}]},
+'U1.6':{time:'12:31',sub:'Welcome, Ananya',nodes:[
+ {t:'notif',x:`<b>Indian Bank</b><span>now</span><p>Your Current Account XXXX8842 is active. Welcome to Indian Bank, Ananya.</p>`},
+ {t:'bot',x:`Welcome to Indian Bank, Ananya. Your account is ready.`},
+ {t:'card',x:`<div class="mc-bal"><div class="mc-s">Raghavan Textiles · Current – Business Plus</div><div class="mono">XXXX XXXX 8842</div><div class="mc-s">Available balance</div><div class="big">₹10,000.00</div><span class="mc-act">● Active</span></div>`},
+ {t:'bot',x:`What would you like to do first?`},
+ {t:'ask',s:'Show my Business UPI QR',chips:['Business UPI QR','Pay GST','Statements'],br:[[/gst/i,`I can take you to GST payment. Your GSTIN from the certificate is already linked, so you only need to enter the amount.`],[/statement/i,`Your statements will appear here from your first transaction. You can also get them by email each month.`]],r:`Your Business UPI QR is ready to share. Customers can pay you directly into this account.`},
+ {t:'card',x:mc(`<b>Getting started</b><div class="mc-li ok">✓ Debit card on its way, 5–7 days</div><div class="mc-li">○ Cheque book dispatch in 3 days</div>`)},
+ {t:'bot',x:`Once your GST address update is approved, upload the new certificate here. I’ll remind you on 20 Dec.`}]},
+'U3.1':{time:'09:15',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'sys',x:'Today'},
+ {t:'bot',x:`Hi Priya. I’m your IB Money Assistant. I can help you track spending, plan goals and make payments.`},
+ {t:'bot',x:`To give you a full picture, I can include your accounts at other banks through the Account Aggregator.`},
+ {t:'card',x:mc(`<div class="mc-s">Accounts I can include</div><div class="mc-row"><b>Indian Bank Savings ••4417</b><span class="mc-ok">✓ Primary</span></div><div class="mc-row"><span><b>Other bank Savings ••2290</b><span class="mc-s">Via Account Aggregator</span></span><span class="mc-ok">✓ Linked</span></div><div class="mc-row"><span><b>Credit card ••8013</b><span class="mc-s">Via Account Aggregator</span></span><span class="mc-ok">✓ Linked</span></div>`)},
+ {t:'ask',s:'Yes, include my other accounts',chips:['Yes, include my other accounts','Only my Indian Bank account'],r:`Sure. I need your approval first, and you stay in control of it.`},
+ {t:'card',x:mc(`<div class="mc-s">Consent</div><b>I approve sharing for personal finance insights until 25 May 2027.</b><div class="mc-s">You can withdraw this any time in Settings.</div>`)},
+ {t:'ask',s:'I approve',chips:['I approve'],r:`Thank you. Your accounts are linked. Ask me anything about your money.`}]},
+'U3.2':{time:'09:18',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'bot',x:`Here are your recent transactions. I’ve sorted them into categories automatically.`},
+ {t:'card',x:mc(txn('BrewHouse Cafe','₹640','Dining out · ✦ auto')+txn('Metro card top-up','₹1,000','Travel · ✦ auto')+txn('Daily Needs Mart','₹2,315','Groceries · ✦ auto')+txn('Sharma Medicals','₹1,860','Shopping · ✦ auto'))},
+ {t:'bot',x:`Sharma Medicals looks like Shopping to me. Is that right?`},
+ {t:'ask',s:'Change it to Health',chips:['Change it to Health','Keep Shopping'],br:[[/keep|shopping/i,`Okay, I’ll keep Sharma Medicals under Shopping.`]],r:`Done. I’ll file Sharma Medicals under Health from now on.`},
+ {t:'card',x:mc(txn('Sharma Medicals','₹1,860','Health · updated by you'))}]},
+'U3.3':{time:'20:04',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'bot',x:`Good evening, Priya. Ask me anything about your spending.`},
+ {t:'ask',s:'Why did I spend more this month?',chips:['Why did I spend more this month?','How much did I save?'],r:[{t:'bot',x:`You’ve spent <b>₹86,450</b> so far, ₹9,200 more than your October average. Most of the increase is <b>dining out</b>, up 38% to ₹14,820.`},{t:'card',x:mc(`<div class="mc-chart">${[['Jun',60.7],['Jul',69.3],['Aug',65.3],['Sep',72.7],['Oct',71.3],['Nov',98.7,1]].map(b=>`<div><i class="${b[2]?'hi':''}" style="height:${b[1]}%"></i>${b[0]}</div>`).join('')}</div><div class="mc-s">Based on 214 transactions in 3 linked accounts, 1–24 Nov.</div>`)}]},
+ {t:'ask',s:'Where did the dining money go?',chips:['Where did the dining money go?'],r:`11 weekend orders and 4 restaurant visits. BrewHouse Cafe alone was ₹3,840.`},
+ {t:'bot',x:`Would you like me to set a dining budget?`},
+ {t:'ask',s:'Set a dining budget',chips:['Set a dining budget','Show all'],r:`Done. I’ll let you know when dining gets close to your limit this month.`}]},
+'U3.4':{time:'09:02',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'notif',x:`<b>Indian Bank</b><span>now</span><p>Salary of ₹1,42,000 received. Move ₹18,700 to your Home goal?</p>`},
+ {t:'bot',x:`Your salary of ₹1,42,000 has arrived. Here’s where your Home goal stands.`},
+ {t:'card',x:mc(`<b>Home down payment</b><div class="big">₹1,32,000 <small>of ₹6,00,000</small></div><div class="mc-meter"><i style="width:22%"></i></div><div class="mc-row mc-s"><span>22% saved</span><span>Dec 2028</span></div>`)},
+ {t:'bot',x:`Saving ₹18,700 a month keeps you on track. If you cut dining out to ₹10,000, you could reach it 3 months earlier.`},
+ {t:'ask',s:'Move ₹18,700 now',chips:['Move ₹18,700 now','Remind me later'],br:[[/later|remind/i,`No problem. I’ll remind you this evening.`]],r:[{t:'bot',x:`Done. ₹18,700 has moved to your Home goal.`},{t:'card',x:mc(`<b>Home down payment</b><div class="big">₹1,50,700 <small>of ₹6,00,000</small></div><div class="mc-meter"><i style="width:25%"></i></div><div class="mc-row mc-s"><span>25% saved</span><span>Dec 2028</span></div>`)}]}]},
+'U3.5':{time:'09:05',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'bot',x:`Based on your Home goal and regular salary, two things may help.`},
+ {t:'card',x:acct('Recurring Deposit for your Home goal','Earn more than savings on your ₹18,700 a month','✦ Why: active goal and regular salary',1)},
+ {t:'card',x:acct('Home loan eligibility check','See an indicative amount. No impact on credit score','✦ Why: home goal, no existing loans')},
+ {t:'bot',x:`Would you like to talk to a relationship manager about buying a home?`},
+ {t:'ask',s:'Open Recurring Deposit',chips:['Open Recurring Deposit','Request a call from an RM'],br:[[/rm|call|manager/i,`Done. A relationship manager will call you. You can choose a time that suits you.`]],r:`I’ve prepared a Recurring Deposit of ₹18,700 a month for your Home goal. Nothing is opened until you confirm with your MPIN.`}]},
+'U3.6':{time:'18:42',sub:'Money Assistant',bot:'IB Money Assistant',nodes:[
+ {t:'bot',x:`What can I do for you?`},
+ {t:'ask',s:'Pay my electricity bill',chips:['Pay my electricity bill','Send money'],r:[{t:'bot',x:`Here is your bill. Please check and confirm.`},{t:'card',x:mc(kv([['Biller','Electricity, Bengaluru'],['Consumer no.','••••6621'],['Amount','₹2,380'],['Due','28 Nov 2026'],['From','IB Savings ••4417']]))}]},
+ {t:'ask',s:'Confirm payment',chips:['Confirm payment','Cancel'],r:`Please verify with your MPIN.`},
+ {t:'pin'},
+ {t:'card',x:mc(`<div class="mc-s">Bank authentication</div><b>MPIN verified ✓</b>`,'on')},
+ {t:'card',x:mc(`<div class="mc-row"><b>Payment successful</b><span class="mc-ok">✓ BBPS</span></div><div class="mc-s">Ref BBPS-26112612841 · 26 Nov, 18:42</div>`,'okc')},
+ {t:'bot',x:`Your electricity bill is paid. Anything else I can help with?`}]},
+'F1.6':{time:'19:12',sub:'Offers',nodes:[
+ {t:'sys',x:'Today'},
+ {t:'bot',x:`Hello. Your Fixed Deposit ••0391 of ₹5,00,000 matures on 15 Dec. Here is an offer to renew it.`},
+ {t:'card',x:mc(`<b>Renew your fixed deposit</b><div class="mc-s">FD ••0391 · ₹5,00,000 · matures 15 Dec</div>${kv([['Tenure','18 months'],['Rate','As per card rate on renewal date'],['Payout','Cumulative'],['Premature withdrawal','Allowed, as per terms']])}<div class="mc-s">Product facts are taken from the Bank’s current deposit terms.</div>`,'on')},
+ {t:'ask',s:'I’m interested',chips:['I’m interested','More details','Not interested'],br:[[/detail/i,`The renewal is for 18 months with cumulative payout. The rate is the Bank’s card rate on the renewal date, and premature withdrawal is allowed as per terms.`],[/not/i,`Understood. I won’t send you this offer again.`]],r:`Thank you. I’ve noted your interest. Your relationship manager will confirm the renewal with you, and nothing changes on your deposit until you approve it.`}]},
+'F5.5':{time:'23:44',sub:'Security check',nodes:[
+ {t:'notif',x:`<b>Indian Bank · Security</b><span>now</span><p>Confirm a payment of ₹48,000 from your account.</p>`},
+ {t:'bot',x:`We noticed a payment that needs your confirmation.`},
+ {t:'card',x:mc(`<b>Confirm this payment</b>${kv([['To','new payee ••ybl'],['Amount','₹48,000'],['From','Savings ••6620'],['Time','23:42']])}`)},
+ {t:'bot',x:`Only confirm if you started this payment. Indian Bank will never ask you to share your PIN.`},
+ {t:'ask',s:'No, I didn’t make this payment',chips:['Yes, it was me','No, I didn’t make this payment'],br:[[/yes|me/i,`Thank you for confirming. The payment will go through.`]],r:[{t:'card',x:mc(`<b>Payment stopped</b><div class="mc-s">Payment not made. No money left your account.</div>`,'errc')},{t:'bot',x:`Would you like to report a problem so the Bank can look into it?`}]},
+ {t:'ask',s:'Report a problem',chips:['Report a problem'],r:`I’ve raised a report and a Bank officer will contact you. Please don’t share your PIN or OTP with anyone.`}]}
+};
+
+function chatShell(sp){return `<div class="mph"><div class="mph-in">
+ <div class="mph-status"><span>${sp.time}</span><span>5G · 82%</span></div>
+ <div class="mph-notch"></div>
+ <div class="mph-head"><span class="mph-back">‹</span><span class="mark">IB</span><div><b>${sp.bot||'IB Assistant'}</b><span><i></i>${sp.sub==='Money Assistant'?'Online':sp.sub} · AI assistant</span></div></div>
+ <div class="mph-body" id="chat"></div>
+ <div class="mph-chips" id="chips"></div>
+ <div class="mph-comp"><input id="cin" type="text" autocomplete="off" spellcheck="false" placeholder="Type a message" disabled><button id="csend" type="button" aria-label="Send">➤</button></div>
+ <div class="mph-home"></div></div></div>`}
+function setupChat(sp){
+  const T=tok,chat=$('#chat'),chips=$('#chips'),inp=$('#cin');
+  S={T,chat:true,fast:false,started:true,done:false,layer:$('#dm-layer'),body:cv.querySelector('.cv-body'),uc:UC[cu],st:UC[cu].steps[cs],input:inp,pend:[],tr:[]};
+  const scroll=()=>setTimeout(()=>chat.scrollTo({top:1e5,behavior:'smooth'}),30);
+  const add=(h,c)=>{const d=mk('div',c,h);chat.appendChild(d);scroll();return d};
+  const typing=async(ms)=>{const d=add('<i></i><i></i><i></i>','mb bot mph-typing');await sleep(ms);d.remove();};
+  const norm=r=>typeof r==='string'?[{t:'bot',x:r}]:r;
+  let waiter=null;
+  const send=txt=>{if(!waiter)return;const w=waiter;waiter=null;inp.value='';inp.disabled=true;chips.innerHTML='';add(esc(txt),'mb me');w(txt)};
+  const lock=ph=>{inp.disabled=true;inp.placeholder=ph||'…'};
+  const turn=n=>new Promise(res=>{
+    waiter=res;inp.disabled=false;inp.placeholder=n.s||'Type a message';inp.value='';
+    chips.innerHTML='';(n.chips||[]).forEach((c,i)=>{const b=mk('button','mph-chip'+(i===0?' dm-ring':''),esc(c));b.onclick=()=>send(c);chips.appendChild(b)});
+    ring2(true);setTimeout(()=>inp.focus(),60);});
+  const ring2=on=>inp.parentElement.classList.toggle('dm-ring',on);
+  inp.addEventListener('keydown',e=>{if(e.key==='Tab'&&!inp.value){e.preventDefault();inp.value=inp.placeholder}if(e.key==='Enter'){e.preventDefault();ring2(false);send(inp.value.trim()||inp.placeholder)}});
+  $('#csend').onclick=()=>{ring2(false);send(inp.value.trim()||inp.placeholder)};
+  chat.addEventListener('click',e=>{});
+  const play=async n=>{
+    if(T!==tok)return;
+    if(n.t==='sys'){add(esc(n.x),'mph-sys');await sleep(250)}
+    else if(n.t==='bot'){await typing(Math.min(1400,550+n.x.length*7));if(T!==tok)return;add(n.x,'mb bot');await sleep(250)}
+    else if(n.t==='card'){await typing(600);if(T!==tok)return;add(n.x,'mcw');await sleep(300)}
+    else if(n.t==='notif'){const d=mk('div','mph-notif',n.x);$('.mph-in').appendChild(d);setTimeout(()=>d.classList.add('in'),50);setTimeout(()=>d.classList.remove('in'),5200);setTimeout(()=>d.remove(),5800);await sleep(900)}
+    else if(n.t==='ask'){const txt=await turn(n);if(T!==tok)return;const br=(n.br||[]).find(b=>b[0].test(txt));for(const r of norm(br?br[1]:n.r||[]))await play(r)}
+    else if(n.t==='docs')await docs(n);
+    else if(n.t==='form')await form(n);
+    else if(n.t==='pin')await pin();
+  };
+  const docs=n=>new Promise(res=>{lock('Tap a document above');
+    const d=add(mc(`<b>Your documents</b>`+n.items.map((it,i)=>`<div class="mc-doc" data-i="${i}"><span class="ic">▤</span><span class="tx"><b>${it[0]}</b><span class="mc-s">${it[1]}</span></span><button type="button" class="mc-btn${i===0?' dm-ring':''}">${/Fetch/.test(it[1])?'Fetch':'Upload'}</button></div>`).join('')),'mcw');
+    let left=n.items.length;
+    d.querySelectorAll('.mc-doc').forEach(r=>{const b=r.querySelector('button'),i=+r.dataset.i;b.onclick=async()=>{if(b.disabled)return;b.disabled=true;b.classList.remove('dm-ring');b.innerHTML='Reading…';await sleep(1100);if(T!==tok)return;r.classList.add('ok');r.querySelector('.ic').textContent='✓';r.querySelector('.mc-s').textContent=n.items[i][2]+' · read by AI';b.remove();
+      const nx=d.querySelector('.mc-doc:not(.ok) button:not(:disabled)');if(nx)nx.classList.add('dm-ring');if(--left===0){await sleep(500);res()}}});});
+  const form=n=>new Promise(res=>{lock('Check your details above');
+    const d=add(mc(`<b>Your details</b>`+n.fields.map(f=>`<div class="mc-fld"><label>${f[0]} ${f[2]?`<span class="mc-aim">${f[2]}</span>`:''}</label><div ${f[3]?'':'contenteditable="plaintext-only" class="ed" spellcheck="false"'}>${esc(f[1])}</div></div>`).join('')+`<button type="button" class="mc-btn big dm-ring">${n.btn}</button>`),'mcw');
+    d.querySelector('.mc-btn').onclick=e=>{e.target.disabled=true;e.target.classList.remove('dm-ring');add(esc(n.btn),'mb me');res()};});
+  const pin=()=>new Promise(res=>{lock('Enter your MPIN above');
+    const d=add(mc(`<b>Enter your MPIN</b><div class="mc-s">Only you know it. The Bank never asks for it by phone or chat.</div><input class="mc-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button type="button" class="mc-btn big dm-ring">Verify</button>`),'mcw');
+    const i=d.querySelector('input'),b=d.querySelector('button');setTimeout(()=>i.focus(),80);
+    i.addEventListener('keydown',e=>{if(e.key==='Tab'&&!i.value){e.preventDefault();i.value='2580'}if(e.key==='Enter'){e.preventDefault();b.click()}});
+    b.onclick=()=>{b.disabled=true;i.disabled=true;b.classList.remove('dm-ring');res()};});
+  (async()=>{for(const n of sp.nodes){if(T!==tok)return;await play(n)}if(T!==tok)return;lock('Conversation complete');await sleep(400);finish()})();}
+
+/* ---------- wiring ---------- */
+$('#nextPill').onclick=()=>{if(cu===UC.length-1&&cs===UC[cu].steps.length-1)go(0,0);else step(1)};
+$('#restart').onclick=render;
+$('#hideRail').onclick=()=>{document.body.classList.add('rail-off');setTimeout(fit,260)};
+$('#showRail').onclick=()=>{document.body.classList.remove('rail-off');setTimeout(fit,260)};
+document.addEventListener('keydown',e=>{
+  const a=document.activeElement,typing=a&&(a.tagName==='INPUT'||a.isContentEditable);
+  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
-  else if(e.key==='s'||e.key==='S')shot(!document.body.classList.contains('shot'));
-  else if(e.key==='Escape')shot(false);
-});
-addEventListener('resize',fit);
-let mvT;addEventListener('mousemove',()=>{if(!document.body.classList.contains('shot'))return;document.body.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>document.body.classList.remove('mv'),1800);});
-(function(){const m=location.hash.match(/^#([a-z]\d)-s(\d+)$/i);if(m){const k=UC.findIndex(u=>u.id===m[1].toUpperCase());if(k>=0&&+m[2]>=1&&+m[2]<=UC[k].steps.length){cu=k;cs=+m[2]-1;}}})();
-render();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  else if(e.key==='r'||e.key==='R')render();
+  else if(e.key===' '){if(S)S.fast=true;e.preventDefault()}
+  else if(e.key.length===1&&S&&S.input&&!S.input.disabled){S.input.focus()}});
+window.addEventListener('resize',fit);
+buildRail();
+function fromHash(){const m=location.hash.match(/^#([a-z]\d)-s(\d+)$/i);let u=0,s=0;if(m){const k=UC.findIndex(x=>x.id===m[1].toUpperCase());if(k>=0){u=k;s=Math.min(Math.max(+m[2]-1,0),UC[k].steps.length-1)}}go(u,s)}
+window.addEventListener('hashchange',fromHash);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fromHash);
 </script>
 </body>
 </html>
